@@ -1,5 +1,6 @@
 package com.org.pattern.microservicepattern.circuitbreaker.service;
 
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -22,6 +23,7 @@ import io.github.resilience4j.retry.annotation.Retry;
  * fallback answers immediately.
  */
 @Service
+@RequiredArgsConstructor
 public class QuoteService {
 
     public static final String BACKEND = "quoteService";
@@ -29,10 +31,6 @@ public class QuoteService {
     private static final Logger log = LoggerFactory.getLogger(QuoteService.class);
 
     private final FlakyQuoteClient flakyQuoteClient;
-
-    public QuoteService(FlakyQuoteClient flakyQuoteClient) {
-        this.flakyQuoteClient = flakyQuoteClient;
-    }
 
     @CircuitBreaker(name = BACKEND)
     @Retry(name = BACKEND, fallbackMethod = "quoteFallback")

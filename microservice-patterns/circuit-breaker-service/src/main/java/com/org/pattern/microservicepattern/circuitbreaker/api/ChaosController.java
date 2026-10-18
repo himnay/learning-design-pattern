@@ -2,6 +2,7 @@ package com.org.pattern.microservicepattern.circuitbreaker.api;
 
 import java.util.Map;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,14 +23,11 @@ import com.org.pattern.microservicepattern.circuitbreaker.downstream.FlakyQuoteC
  * </pre>
  */
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/chaos")
 public class ChaosController {
 
     private final FlakyQuoteClient flakyQuoteClient;
-
-    public ChaosController(FlakyQuoteClient flakyQuoteClient) {
-        this.flakyQuoteClient = flakyQuoteClient;
-    }
 
     /** Returns the current chaos. */
     @GetMapping
