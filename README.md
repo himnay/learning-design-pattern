@@ -1,6 +1,7 @@
 # <span style="color:hsl(0,80%,58%)">Learning Design Patterns</span>
 
-## <span style="color:hsl(138,80%,58%)">Table of contents</span>
+<a id="table-of-contents"></a>
+## <span style="color:hsl(138,80%,58%)"><a name="h-00-table-of-contents"><img src="images/icons/heading/README/00-table-of-contents.svg" height="36" align="middle" alt="Table of contents"></a></span>
 
 1. 🏗️ [Layout & modules](#layout--modules)
 2. 🧩 [Why two categories of patterns](#why-two-categories-of-patterns)
@@ -10,7 +11,7 @@
 ---
 
 <a id="layout--modules"></a>
-## <span style="color:hsl(275,80%,58%)">1. 🏗️ Layout & modules</span>
+## <span style="color:hsl(275,80%,58%)">1. 🏗️ <a name="h-01-layout-modules"><img src="images/icons/heading/README/01-layout-modules.svg" height="36" align="middle" alt="Layout &amp; modules"></a></span>
 
 A Java / Spring Boot repository for studying software design patterns by implementing them, not just reading about them. It is organized as **two independent Maven projects** living side by side in one git repository (there is no aggregator/reactor `pom.xml` at the root — each module is built and run on its own):
 
@@ -28,7 +29,7 @@ learning-design-pattern/
 ---
 
 <a id="why-two-categories-of-patterns"></a>
-## <span style="color:hsl(53,80%,50%)">2. 🧩 Why two categories of patterns</span>
+## <span style="color:hsl(53,80%,50%)">2. 🧩 <a name="h-02-why-two-categories-of-patterns"><img src="images/icons/heading/README/02-why-two-categories-of-patterns.svg" height="36" align="middle" alt="Why two categories of patterns"></a></span>
 
 Design patterns are usually taught as one flat list, but they solve problems at two different scales, which is why this repository keeps them in separate modules:
 
@@ -66,7 +67,7 @@ flowchart TB
 ---
 
 <a id="getting-started"></a>
-## <span style="color:hsl(190,80%,58%)">3. 🚀 Getting started</span>
+## <span style="color:hsl(190,80%,58%)">3. 🚀 <a name="h-03-getting-started"><img src="images/icons/heading/README/03-getting-started.svg" height="36" align="middle" alt="Getting started"></a></span>
 
 Each module is a self-contained Spring Boot / Maven project with its own wrapper. From the module directory:
 

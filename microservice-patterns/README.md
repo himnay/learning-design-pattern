@@ -15,7 +15,8 @@ own `mvn spring-boot:run`.
 
 ---
 
-## <span style="color:hsl(318,80%,58%)">Table of Contents</span>
+<a id="table-of-contents"></a>
+## <span style="color:hsl(318,80%,58%)"><a name="h-00-table-of-contents"><img src="images/icons/heading/README/00-table-of-contents.svg" height="36" align="middle" alt="Table of Contents"></a></span>
 
 - [1. Circuit Breaker — `circuit-breaker-service`](#1-circuit-breaker--circuit-breaker-service) — *implemented*
 - [2. API Gateway — `gateway-service`](#2-api-gateway--gateway-service) — *implemented*
@@ -26,7 +27,8 @@ own `mvn spring-boot:run`.
 
 ---
 
-## <span style="color:hsl(95,80%,58%)">1. Circuit Breaker — `circuit-breaker-service`</span>
+<a id="1-circuit-breaker--circuit-breaker-service"></a>
+## <span style="color:hsl(95,80%,58%)">1. <a name="h-01-circuit-breaker-circuit-breaker-service"><img src="images/icons/heading/README/01-circuit-breaker-circuit-breaker-service.svg" height="36" align="middle" alt="Circuit Breaker — circuit-breaker-service"></a></span>
 
 **Intent:** Prevent a failing downstream service from being called repeatedly, giving it
 time to recover and giving the caller a fast, predictable failure instead of hanging on
@@ -84,7 +86,8 @@ fires.
 
 ---
 
-## <span style="color:hsl(10,80%,58%)">2. API Gateway — `gateway-service`</span>
+<a id="2-api-gateway--gateway-service"></a>
+## <span style="color:hsl(10,80%,58%)">2. <a name="h-02-api-gateway-gateway-service"><img src="images/icons/heading/README/02-api-gateway-gateway-service.svg" height="36" align="middle" alt="API Gateway — gateway-service"></a></span>
 
 **Intent:** Give clients a single, stable entry point into a system made of many
 independently deployable services, so cross-cutting concerns (routing, correlation,
@@ -140,7 +143,8 @@ happy path, and a connection-reset fault to prove the route-level breaker's fall
 
 ---
 
-## <span style="color:hsl(285,80%,58%)">3. Service Discovery</span>
+<a id="3-service-discovery"></a>
+## <span style="color:hsl(285,80%,58%)">3. <a name="h-03-service-discovery"><img src="images/icons/heading/README/03-service-discovery.svg" height="36" align="middle" alt="Service Discovery"></a></span>
 
 > **Status: roadmap — not yet implemented.**
 
@@ -170,7 +174,8 @@ sequenceDiagram
     GW->>CB: GET /api/quotes (load-balanced pick)
 ```
 
-## <span style="color:hsl(63,80%,50%)">4. Saga</span>
+<a id="4-saga"></a>
+## <span style="color:hsl(63,80%,50%)">4. <a name="h-04-saga"><img src="images/icons/heading/README/04-saga.svg" height="36" align="middle" alt="Saga"></a></span>
 
 > **Status: roadmap — not yet implemented.**
 
@@ -208,7 +213,8 @@ sequenceDiagram
     Order->>Payment: RefundPayment
 ```
 
-## <span style="color:hsl(200,80%,58%)">5. Externalized Configuration</span>
+<a id="5-externalized-configuration"></a>
+## <span style="color:hsl(200,80%,58%)">5. <a name="h-05-externalized-configuration"><img src="images/icons/heading/README/05-externalized-configuration.svg" height="36" align="middle" alt="Externalized Configuration"></a></span>
 
 > **Status: roadmap — not yet implemented.**
 
@@ -222,7 +228,8 @@ composed property source is fetched remotely rather than only from local files.
 
 ---
 
-## <span style="color:hsl(338,80%,58%)">Running both services together</span>
+<a id="running-both-services-together"></a>
+## <span style="color:hsl(338,80%,58%)"><a name="h-00-running-both-services-together"><img src="images/icons/heading/README/00-running-both-services-together.svg" height="36" align="middle" alt="Running both services together"></a></span>
 
 ```bash
 cd circuit-breaker-service && mvn spring-boot:run &    # :8081

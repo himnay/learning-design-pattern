@@ -9,7 +9,8 @@
 
 ---
 
-## <span style="color:hsl(198,80%,58%)">GoF → Spring Boot / Spring Cloud Mapping</span>
+<a id="gof--spring-boot--spring-cloud-mapping"></a>
+## <span style="color:hsl(198,80%,58%)"><a name="h-00-gof-spring-boot-spring-cloud-mapping"><img src="images/icons/heading/README/00-gof-spring-boot-spring-cloud-mapping.svg" height="36" align="middle" alt="GoF → Spring Boot / Spring Cloud Mapping"></a></span>
 
 | GoF Pattern                 | Category   | Spring / Spring Cloud usage                                                                                                                                                                                                                                                                |
 |-----------------------------|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -29,7 +30,8 @@
 
 ---
 
-## <span style="color:hsl(335,80%,58%)">Table of Contents</span>
+<a id="table-of-contents"></a>
+## <span style="color:hsl(335,80%,58%)"><a name="h-00-table-of-contents"><img src="images/icons/heading/README/00-table-of-contents.svg" height="36" align="middle" alt="Table of Contents"></a></span>
 
 - [Creational Patterns](#creational-patterns)
   - [Singleton](#1-singleton)
@@ -60,7 +62,8 @@
 
 ---
 
-## <span style="color:hsl(113,80%,58%)">Creational Patterns</span>
+<a id="creational-patterns"></a>
+## <span style="color:hsl(113,80%,58%)"><a name="h-00-creational-patterns"><img src="images/icons/heading/README/00-creational-patterns.svg" height="36" align="middle" alt="Creational Patterns"></a></span>
 
 - Deal with **object creation**, abstracting the instantiation process
 - Make a system independent of how its objects are created, composed, and represented
@@ -777,7 +780,8 @@ ShoppingCart fresh = cartProvider.get();  // new instance each time
 
 ---
 
-## <span style="color:hsl(238,80%,58%)">Structural Patterns</span>
+<a id="structural-patterns"></a>
+## <span style="color:hsl(238,80%,58%)"><a name="h-00-structural-patterns"><img src="images/icons/heading/README/00-structural-patterns.svg" height="36" align="middle" alt="Structural Patterns"></a></span>
 
 - Deal with **object composition**, creating relationships between objects to form larger structures
 - Keep structures flexible and efficient while allowing parts to vary independently
@@ -1374,7 +1378,8 @@ class OrderService {
 
 ---
 
-## <span style="color:hsl(258,80%,58%)">Behavioral Patterns</span>
+<a id="behavioral-patterns"></a>
+## <span style="color:hsl(258,80%,58%)"><a name="h-00-behavioral-patterns"><img src="images/icons/heading/README/00-behavioral-patterns.svg" height="36" align="middle" alt="Behavioral Patterns"></a></span>
 
 - Deal with **communication between objects**, defining how objects interact and distribute responsibility
 - Eleven patterns covering request routing, state change notification, algorithm selection, and more
@@ -2261,7 +2266,8 @@ Context: ADMIN SUSPENDED       -> Access: false
 
 ---
 
-## <span style="color:hsl(108,80%,58%)">Pattern Summary Table</span>
+<a id="pattern-summary-table"></a>
+## <span style="color:hsl(108,80%,58%)"><a name="h-00-pattern-summary-table"><img src="images/icons/heading/README/00-pattern-summary-table.svg" height="36" align="middle" alt="Pattern Summary Table"></a></span>
 
 | #   | Pattern                 | Category   | Key Intent                               |
 |-----|-------------------------|------------|------------------------------------------|
@@ -2291,7 +2297,8 @@ Context: ADMIN SUSPENDED       -> Access: false
 
 ---
 
-## <span style="color:hsl(245,80%,58%)">Running the Examples</span>
+<a id="running-the-examples"></a>
+## <span style="color:hsl(245,80%,58%)"><a name="h-00-running-the-examples"><img src="images/icons/heading/README/00-running-the-examples.svg" height="36" align="middle" alt="Running the Examples"></a></span>
 
 Each pattern class has a static `demo()` method. You can invoke them from `GangOfFourApplication`:
 
