@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           java-version: '27'
-          distribution: 'temurin'
+          distribution: 'zulu'
           cache: maven
       - run: mvn -B verify
         working-directory: gang-of-four-patterns
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           java-version: '27'
-          distribution: 'temurin'
+          distribution: 'zulu'
           cache: maven
       - run: mvn -B verify
         working-directory: microservice-patterns
