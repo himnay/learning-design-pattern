@@ -8,7 +8,9 @@ import java.util.List;
 /**
  * Spring Boot — Template Method Pattern
  *
- * Spring's *Template classes ARE the Template Method pattern.
+ * Spring's *Template classes keep the idea of Template Method and change the mechanism:
+ * the variable step is passed in as a callback instead of being overridden in a subclass.
+ * (OncePerRequestFilter.doFilterInternal() is the classic subclass form.)
  * They define the fixed algorithm skeleton (connection handling, error translation,
  * resource cleanup) and expose callback hooks for the variable parts (SQL, mapping).
  *
@@ -115,13 +117,6 @@ public class SpringTemplateMethod {
               );
               // framework handles: URL resolution, serialization, error handling, connection cleanup
               // you provide: URL + response type
-
-            Spring Cloud OpenFeign wraps the same template approach declaratively:
-              @FeignClient(name="order-service")
-              interface OrderClient {
-                  @GetMapping("/orders/{id}")
-                  Order findById(@PathVariable String id);
-              }
             """);
     }
 }

@@ -1,7 +1,13 @@
 package com.org.pattern.structural.proxy.spring;
 
+import org.springframework.cache.CacheManager;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.EnableCaching;
+import org.springframework.cache.concurrent.ConcurrentMapCacheManager;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.Async;
+import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,8 +24,8 @@ import java.util.concurrent.CompletableFuture;
  * BEFORE and/or AFTER delegating to the real object — exactly the Proxy pattern.
  *
  * Spring supports two proxy mechanisms:
- *   JDK Dynamic Proxy  → used when the bean implements an interface
- *   CGLIB Proxy        → used when the bean is a concrete class (subclass-based)
+ *   JDK Dynamic Proxy  → implements the bean's interfaces
+ *   CGLIB Proxy        → generates a subclass of the bean's class; Spring Boot's default
  *
  * Real examples:
  *   @Transactional  → proxy opens/commits/rolls back a DB transaction
@@ -30,7 +36,20 @@ import java.util.concurrent.CompletableFuture;
  *   @Retry          → Resilience4j proxy retries on exception
  */
 
-// ── Service interface (enables JDK dynamic proxy) ────────────────────────────
+// ── The switches: without them @Async and @Cacheable are silently ignored ─────
+// (Spring Boot switches @Transactional on by itself when there is a DataSource.)
+@Configuration
+@EnableAsync
+@EnableCaching
+class ProxyConfig {
+
+    @Bean
+    public CacheManager cacheManager() {
+        return new ConcurrentMapCacheManager("orders");
+    }
+}
+
+// ── Subject ───────────────────────────────────────────────────────────────────
 interface OrderService {
     void placeOrder(String orderId);
     CompletableFuture<String> processAsync(String orderId);
@@ -41,7 +60,7 @@ interface OrderService {
 @Service
 class OrderServiceImpl implements OrderService {
 
-    // @Transactional — Spring generates a CGLIB/JDK proxy that wraps this method
+    // @Transactional — the proxy wraps this method
     // with: begin → execute → commit (or rollback on RuntimeException)
     @Override
     @Transactional
@@ -53,7 +72,7 @@ class OrderServiceImpl implements OrderService {
     // @Async — proxy submits this to the configured Executor thread pool.
     // Caller gets the CompletableFuture immediately; work runs on another thread.
     @Override
-    @Async("taskExecutor")
+    @Async
     public CompletableFuture<String> processAsync(String orderId) {
         System.out.println("Processing " + orderId + " on " + Thread.currentThread().getName());
         return CompletableFuture.completedFuture("PROCESSED:" + orderId);
@@ -126,13 +145,11 @@ public class SpringAopProxy {
               //   → proxy calls real.placeOrder()
               //   → proxy commits (or rolls back)
 
-            Resilience4j adds more proxy layers (decorator chain):
-              /** Calls downstream. */
+            More annotations do not mean more proxies: one proxy runs a chain of interceptors.
               @Retry(name="orders")
               @RateLimiter(name="orders")
               @CircuitBreaker(name="orders")
               public String callDownstream() { ... }
-              // Each annotation wraps the method in another proxy layer
             """);
     }
 }

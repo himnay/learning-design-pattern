@@ -69,7 +69,7 @@ class PaymentService {
 
     private final Map<String, PaymentStrategy> strategies;
 
-    // Spring injects ALL PaymentStrategy beans — Map key = bean name
+    // Spring injects ALL PaymentStrategy beans; we key them by getType()
     @Autowired
     public PaymentService(List<PaymentStrategy> strategyList) {
         this.strategies = strategyList.stream()
@@ -135,7 +135,7 @@ public class SpringConditionalStrategy {
               http.authenticationProvider(jwtProvider)
                   .authenticationProvider(daoProvider)
                   .authenticationProvider(oauth2Provider)
-              // Spring tries each provider in order — first one that succeeds wins
+              // Spring asks each provider that supports the credentials — first success wins
 
             Spring @Profile as strategy selector:
               @Profile("prod")  → wires RealPaymentGateway

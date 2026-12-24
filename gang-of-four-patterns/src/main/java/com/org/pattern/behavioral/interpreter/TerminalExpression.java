@@ -1,5 +1,7 @@
 package com.org.pattern.behavioral.interpreter;
 
+import java.util.List;
+
 public class TerminalExpression implements Expression {
 
     private final String data;
@@ -10,6 +12,7 @@ public class TerminalExpression implements Expression {
 
     @Override
     public boolean interpret(String context) {
-        return context.contains(data);
+        // whole words only: a plain context.contains("ACTIVE") would also accept INACTIVE
+        return List.of(context.split("\\s+")).contains(data);
     }
 }

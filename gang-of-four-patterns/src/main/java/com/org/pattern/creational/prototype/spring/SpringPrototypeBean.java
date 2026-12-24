@@ -3,8 +3,6 @@ package com.org.pattern.creational.prototype.spring;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.config.ConfigurableBeanFactory;
 import org.springframework.context.ApplicationContext;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
@@ -12,17 +10,16 @@ import org.springframework.stereotype.Service;
 /**
  * Spring Boot — Prototype Pattern
  *
- * Spring's @Scope("prototype") IS the Prototype pattern.
- * Every call to getBean() (or every injection) returns a FRESH instance —
- * Spring uses the existing bean definition as the prototype and creates a copy.
+ * Spring's @Scope("prototype") shares the name and the goal (a new object for every caller)
+ * but not the mechanism: nothing is copied. Every getBean() call, and every injection point,
+ * makes Spring build a new instance from the bean definition.
  *
  * Use cases:
  *   - Stateful beans (shopping cart, request context, user session data)
- *   - Expensive-to-configure objects that need independent state per caller
  *   - Report generators, batch job steps, connection wrappers
  *
  * Gotcha: injecting a prototype into a singleton via @Autowired only creates
- * ONE prototype at startup. Use ApplicationContext.getBean() or a Provider<T>
+ * ONE prototype at startup. Use ApplicationContext.getBean() or an ObjectProvider<T>
  * to get a fresh instance on each use.
  */
 
@@ -41,18 +38,6 @@ class ShoppingCart {
     }
 
     public long getId() { return id; }
-}
-
-// ── Configuration-style prototype ────────────────────────────────────────────
-@Configuration
-class CartConfig {
-
-    /** Defines the cart bean. */
-    @Bean
-    @Scope("prototype")
-    public ShoppingCart cart() {
-        return new ShoppingCart();
-    }
 }
 
 // ── Correct way: inject ApplicationContext to pull a fresh prototype each time ─
@@ -91,9 +76,9 @@ public class SpringPrototypeBean {
                   @Autowired ShoppingCart cart; // same cart forever — WRONG
               }
 
-            Fix — use ApplicationContext or javax.inject.Provider<T>:
-              @Autowired Provider<ShoppingCart> cartProvider;
-              ShoppingCart fresh = cartProvider.get(); // new instance each call
+            Fix — use ApplicationContext or Spring's ObjectProvider<T>:
+              @Autowired ObjectProvider<ShoppingCart> cartProvider;
+              ShoppingCart fresh = cartProvider.getObject(); // new instance each call
             """);
     }
 }

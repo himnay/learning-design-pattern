@@ -1,5 +1,7 @@
 package com.org.pattern.structural.bridge;
 
+import java.util.List;
+
 public class CircleShape extends Shape {
 
     private double x, y, radius;
@@ -24,13 +26,14 @@ public class CircleShape extends Shape {
     /** Demoes. */
     public static void demo() {
         System.out.println("=== Bridge Pattern Demo ===");
-        Shape svgCircle = new CircleShape(10, 20, 5, new SvgDrawingAPI());
-        Shape canvasCircle = new CircleShape(10, 20, 5, new CanvasDrawingAPI());
+        // two shapes x two APIs, without a class for each combination
+        for (DrawingAPI api : List.of(new SvgDrawingAPI(), new CanvasDrawingAPI())) {
+            new CircleShape(10, 20, 5, api).draw();
+            new RectangleShape(0, 0, 40, 30, api).draw();
+        }
 
-        svgCircle.draw();
-        canvasCircle.draw();
-
-        svgCircle.resize(2);
-        svgCircle.draw();
+        Shape circle = new CircleShape(10, 20, 5, new SvgDrawingAPI());
+        circle.resize(2);
+        circle.draw();
     }
 }

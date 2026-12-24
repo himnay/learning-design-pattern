@@ -7,17 +7,14 @@ public class Rectangle extends Shape {
 
     public Rectangle(Rectangle source) {
         super(source);
-        if (source != null) {
-            this.width = source.width;
-            this.height = source.height;
-        }
+        this.width = source.width;
+        this.height = source.height;
     }
 
     public Rectangle(double width, double height, String color) {
-        super(null);
+        super(color);
         this.width = width;
         this.height = height;
-        this.color = color;
     }
 
     @Override

@@ -5,21 +5,22 @@ package com.org.pattern.creational.prototype;
  *
  * Real-world analogy: Duplicating graphic design shapes.
  */
-public abstract class Shape implements Cloneable {
+public abstract class Shape {
 
     protected String color;
     protected int x;
     protected int y;
 
-    public Shape(Shape source) {
-        if (source != null) {
-            this.color = source.color;
-            this.x = source.x;
-            this.y = source.y;
-        }
+    protected Shape(String color) {
+        this.color = color;
     }
 
-    /** Returns the clone. */
+    protected Shape(Shape source) {
+        this.color = source.color;
+        this.x = source.x;
+        this.y = source.y;
+    }
+
     public abstract Shape clone();
     /** Returns the area. */
     public abstract double area();

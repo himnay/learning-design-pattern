@@ -9,13 +9,13 @@ import org.springframework.stereotype.Component;
 /**
  * Spring Boot — Factory Method Pattern
  *
- * Spring's entire ApplicationContext / BeanFactory IS the Factory Method pattern.
- * - BeanFactory   → the core factory interface (lazy bean creation)
- * - ApplicationContext → extends BeanFactory (eager, event-aware, i18n)
- * - @Configuration + @Bean → user-defined factory methods
+ * A @Bean method is a factory method in the everyday sense: callers ask for the interface,
+ * and this one method decides which concrete class they get (by profile, property, classpath...).
+ * - BeanFactory        → the interface callers ask: getBean(type)
+ * - ApplicationContext → extends BeanFactory (creates singletons at startup, adds events, i18n)
  *
- * The @Bean method IS the factory method: it decides which concrete class
- * to instantiate based on conditions (profile, properties, classpath, etc.).
+ * The GoF form, where a subclass overrides the creating method, is in Spring too:
+ * AbstractFactoryBean.createInstance().
  */
 
 // ── Product interface ─────────────────────────────────────────────────────────
@@ -40,7 +40,7 @@ class SmsSender implements NotificationSender {
 @Configuration
 class NotificationConfig {
 
-    // @Bean method = Factory Method: the caller asks for NotificationSender,
+    // The caller asks for NotificationSender,
     // this method decides WHICH concrete type to return.
     /** Defines the notification sender bean. */
     @Bean
@@ -67,7 +67,7 @@ class AlertDispatcher {
 
     /** Dispatches. */
     public void dispatch(String message) {
-        // getBean() is the factory method call — Spring decides the concrete type
+        // the caller names the interface only; notificationSender() above decided the class
         NotificationSender sender = beanFactory.getBean(NotificationSender.class);
         sender.send(message);
     }
@@ -79,19 +79,17 @@ public class SpringBeanFactory {
     public static void demo() {
         System.out.println("=== Spring Factory Method Pattern Demo ===");
         System.out.println("""
-            BeanFactory / ApplicationContext IS the Factory Method pattern:
+            The caller asks for the interface:
               NotificationSender sender = context.getBean(NotificationSender.class);
               // Spring returns EmailSender or SmsSender based on config — caller never knows which
 
-              /** Defines the notification sender bean. */
             @Bean factory methods make the decision:
               @Bean
               public NotificationSender notificationSender() {
                   return channel.equals("sms") ? new SmsSender() : new EmailSender();
               }
 
-            Spring Cloud adds conditional factories:
-              /** Defines the feature service bean. */
+            Spring Boot makes the choice declarative with conditions:
               @Bean @ConditionalOnProperty(name="feature.x", havingValue="true")
               public FeatureService featureService() { return new FeatureServiceImpl(); }
             """);

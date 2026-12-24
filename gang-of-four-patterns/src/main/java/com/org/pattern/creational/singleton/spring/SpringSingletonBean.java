@@ -1,7 +1,5 @@
 package com.org.pattern.creational.singleton.spring;
 
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
@@ -12,10 +10,12 @@ import org.springframework.stereotype.Service;
  * @Service, @Repository, and @Controller is a singleton within the ApplicationContext
  * unless explicitly scoped otherwise.
  *
- * You never manage the instance — the IoC container does.
+ * You never manage the instance — the IoC container does. The promise is one instance per bean
+ * definition per container, not one per JVM as in the GoF pattern. All threads share that instance,
+ * so keep its fields immutable.
  */
 
-// ── Approach 1: @Component (classpath scanning) ──────────────────────────────
+// ── The singleton bean (a @Bean method in a @Configuration class works the same) ─
 @Component
 class EmailService {
 
@@ -26,17 +26,6 @@ class EmailService {
     /** Sends. */
     public void send(String to, String body) {
         System.out.println("Email -> " + to + ": " + body);
-    }
-}
-
-// ── Approach 2: @Bean in @Configuration (explicit factory method) ─────────────
-@Configuration
-class AppConfig {
-
-    /** Defines the email service bean. */
-    @Bean   // singleton by default — same instance returned on every injection
-    public EmailService emailService() {
-        return new EmailService();
     }
 }
 
@@ -72,7 +61,7 @@ public class SpringSingletonBean {
               @Autowired EmailService b;
               System.out.println(a == b); // true — same instance from ApplicationContext
 
-            Spring IoC guarantees one instance per context, thread-safe,
+            Spring creates it once per context, safely, even with many threads,
             without any volatile / synchronized / double-check boilerplate.
             """);
     }

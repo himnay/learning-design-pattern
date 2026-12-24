@@ -1,13 +1,8 @@
 package com.org.pattern.structural.adapter;
 
-public class Mp4Player implements AdvancedMediaPlayer {
+/** Adaptee: does the work, but not through the {@link MediaPlayer} interface. */
+public class Mp4Player {
 
-    @Override
-    public void playVlc(String fileName) {
-        // not supported
-    }
-
-    @Override
     public void playMp4(String fileName) {
         System.out.println("Playing MP4 file: " + fileName);
     }

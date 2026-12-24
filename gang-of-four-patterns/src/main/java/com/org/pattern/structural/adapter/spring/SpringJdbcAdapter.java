@@ -10,7 +10,9 @@ import java.util.List;
 /**
  * Spring Boot — Adapter Pattern
  *
- * JdbcTemplate IS the Adapter pattern.
+ * JdbcTemplate read as an adapter: it turns the calls you want to make into the calls JDBC needs.
+ * (It hides several classes, not one, so "facade" fits as well, and its callbacks make it a
+ * template method: see SpringTemplateMethod. Spring MVC's HandlerAdapter is the purest adapter.)
  * - Target interface : the clean API your code calls (query, update, execute)
  * - Adaptee         : raw JDBC (Connection, PreparedStatement, ResultSet)
  * - Adapter         : JdbcTemplate — translates your clean calls into JDBC ceremony
@@ -27,7 +29,7 @@ import java.util.List;
  *   RedisTemplate        → adapts Jedis / Lettuce
  *   KafkaTemplate        → adapts Kafka Producer API
  *   AmqpTemplate         → adapts RabbitMQ Channel API
- *   RestTemplate         → adapts Apache HttpClient / OkHttp
+ *   RestTemplate         → adapts the JDK or Apache HttpClient
  */
 
 // ── Domain model ──────────────────────────────────────────────────────────────

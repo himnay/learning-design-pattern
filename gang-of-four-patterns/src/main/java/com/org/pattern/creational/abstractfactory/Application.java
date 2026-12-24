@@ -1,5 +1,7 @@
 package com.org.pattern.creational.abstractfactory;
 
+import java.util.List;
+
 public class Application {
 
     private final Button button;
@@ -19,16 +21,8 @@ public class Application {
     /** Demoes. */
     public static void demo() {
         System.out.println("=== Abstract Factory Pattern Demo ===");
-        String os = System.getProperty("os.name", "Windows").toLowerCase();
-
-        GUIFactory factory = os.contains("mac") ? new MacFactory() : new WindowsFactory();
-        Application app = new Application(factory);
-        app.render();
-
-        System.out.println("-- Forcing Windows factory --");
-        new Application(new WindowsFactory()).render();
-
-        System.out.println("-- Forcing Mac factory --");
-        new Application(new MacFactory()).render();
+        for (GUIFactory factory : List.of(new WindowsFactory(), new MacFactory())) {
+            new Application(factory).render();
+        }
     }
 }

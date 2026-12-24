@@ -15,8 +15,8 @@ import reactor.core.publisher.Mono;
  * Cross-cutting edge concern: every request that passes through the gateway carries an
  * {@code X-Correlation-Id}. If the client already sent one it is propagated unchanged;
  * otherwise a fresh UUID is generated. The id is forwarded to the downstream service
- * <em>and</em> echoed back on the response, so one id ties client, gateway and backend
- * logs together. Being a {@link GlobalFilter}, it applies to every route without any
+ * <em>and</em> echoed back on the response, so services that log it can be matched up
+ * request by request. Being a {@link GlobalFilter}, it applies to every route without any
  * per-route configuration.
  */
 @Component

@@ -50,7 +50,7 @@ public enum SingletonEnum {
         try {
             var ctor = SingletonEnum.class.getDeclaredConstructors()[0];
             ctor.setAccessible(true);
-            ctor.newInstance("INSTANCE");
+            ctor.newInstance("SECOND", 1); // the compiler adds (name, ordinal) to every enum constructor
             System.out.println("Reflection succeeded (SINGLETON BROKEN!)");
         } catch (Exception e) {
             System.out.println("Reflection blocked by JVM: " + e.getClass().getSimpleName());

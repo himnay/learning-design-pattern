@@ -106,7 +106,6 @@ public class SpringApplicationEventObserver {
               @Service class OrderService {
                   @Autowired ApplicationEventPublisher publisher;
 
-                  /** Handles place order. */
                   public void placeOrder(String id) {
                       // ... business logic ...
                       publisher.publishEvent(new OrderPlacedEvent(this, id, customerId));
@@ -114,14 +113,12 @@ public class SpringApplicationEventObserver {
               }
 
               // Observer A — reacts to the event
-                  /** Handles. */
               @Component class EmailListener {
                   @EventListener
                   public void handle(OrderPlacedEvent e) { sendEmail(e.getCustomerId()); }
               }
 
               // Observer B — also reacts, independently
-                  /** Handles. */
               @Component class InventoryListener {
                   @EventListener
                   public void handle(OrderPlacedEvent e) { reserveStock(e.getOrderId()); }
@@ -130,7 +127,6 @@ public class SpringApplicationEventObserver {
             The publisher has NO knowledge of the listeners.
             Adding a new observer requires ZERO changes to OrderService.
 
-              /** Handles. */
             @Async + @EventListener = non-blocking observers:
               @Async
               @EventListener

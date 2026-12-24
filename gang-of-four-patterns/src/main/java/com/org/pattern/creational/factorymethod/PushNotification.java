@@ -6,9 +6,4 @@ public class PushNotification implements Notification {
     public void send(String recipient, String message) {
         System.out.println("Push notification to device [" + recipient + "]: " + message);
     }
-
-    @Override
-    public String getType() {
-        return "PUSH";
-    }
 }

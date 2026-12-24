@@ -6,13 +6,12 @@ public class Circle extends Shape {
 
     public Circle(Circle source) {
         super(source);
-        if (source != null) this.radius = source.radius;
+        this.radius = source.radius;
     }
 
     public Circle(double radius, String color) {
-        super(null);
+        super(color);
         this.radius = radius;
-        this.color = color;
     }
 
     @Override

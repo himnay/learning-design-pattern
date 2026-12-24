@@ -11,20 +11,20 @@ import java.io.IOException;
 /**
  * Spring Boot — Chain of Responsibility Pattern
  *
- * Spring Security's filter chain IS the Chain of Responsibility pattern.
- * Each filter handles one specific concern and calls chain.doFilter() to
- * pass the request to the next handler — or short-circuits if it rejects it.
+ * Spring Security's filter chain is the pipeline form of Chain of Responsibility.
+ * Each filter handles one specific concern and calls chain.doFilter() to pass the request
+ * to the next handler — or short-circuits if it rejects it. In the GoF form the first handler
+ * that can deal with the request ends the chain; here a request normally visits every filter.
  *
  * Spring Security default filter order (simplified):
- *   SecurityContextPersistenceFilter   → load/save SecurityContext from session
+ *   SecurityContextHolderFilter        → load the SecurityContext, clear it afterwards
  *   UsernamePasswordAuthenticationFilter → handle form login
  *   BearerTokenAuthenticationFilter    → validate JWT Bearer tokens
  *   BasicAuthenticationFilter          → validate HTTP Basic credentials
  *   ExceptionTranslationFilter         → translate auth/access exceptions to HTTP
- *   FilterSecurityInterceptor          → check method/URL access rules
+ *   AuthorizationFilter                → check URL access rules
  *
- * Spring Cloud Gateway uses the same pattern for route filters:
- *   AuthFilter → RateLimitFilter → CircuitBreakerFilter → RouteFilter
+ * Spring Cloud Gateway uses the same pattern for its route filters.
  *
  * Servlet @Component filters registered with @Order also form a chain.
  */
@@ -67,7 +67,7 @@ class AuthenticationFilter extends SecurityFilter {
     }
 }
 
-// ── Filter 2 — Rate Limiting (too many requests?) ─────────────────────────────
+// ── Filter 2 — Rate Limiting (simplified: counts forever, a real one resets per time window) ─
 class RateLimitFilter extends SecurityFilter {
 
     private int requestCount = 0;
@@ -114,12 +114,10 @@ class JwtAuthenticationFilter implements Filter {
             return; // short-circuit — do NOT call chain.doFilter()
         }
 
-        // token valid — let the request proceed down the chain
+        // DEMO ONLY: any "Bearer x" gets through. A real filter verifies the token's signature,
+        // expiry and issuer here (or leaves that to Spring Security's BearerTokenAuthenticationFilter).
         chain.doFilter(req, res);
     }
-
-    @Override public void init(FilterConfig cfg) {}
-    @Override public void destroy() {}
 }
 
 public class SpringSecurityFilterChain {
@@ -148,7 +146,6 @@ public class SpringSecurityFilterChain {
         System.out.println("""
 
             Spring Security HttpSecurity configuration (SecurityFilterChain bean):
-              /** Defines the filter chain bean. */
               @Bean
               public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
                   return http
@@ -161,11 +158,11 @@ public class SpringSecurityFilterChain {
               }
 
             Spring Cloud Gateway route filters (another chain):
-              spring.cloud.gateway.routes:
+              spring.cloud.gateway.server.webflux.routes:
                 - id: orders
                   filters:
-                    - AuthenticationFilter
-                    - RateLimiter=10,1
+                    - StripPrefix=1
+                    - AddRequestHeader=X-Source, gateway
                     - CircuitBreaker=inventoryCB
             """);
     }

@@ -1,23 +1,17 @@
 package com.org.pattern.structural.adapter;
 
+/** Adapter: looks like a {@link MediaPlayer}, and translates each call for the player that can do it. */
 public class MediaAdapter implements MediaPlayer {
 
-    private final AdvancedMediaPlayer advancedPlayer;
-
-    public MediaAdapter(String audioType) {
-        this.advancedPlayer = switch (audioType.toLowerCase()) {
-            case "vlc" -> new VlcPlayer();
-            case "mp4" -> new Mp4Player();
-            default    -> throw new IllegalArgumentException("Unsupported type: " + audioType);
-        };
-    }
+    private final VlcPlayer vlcPlayer = new VlcPlayer();
+    private final Mp4Player mp4Player = new Mp4Player();
 
     @Override
     public void play(String audioType, String fileName) {
-        if (audioType.equalsIgnoreCase("vlc")) {
-            advancedPlayer.playVlc(fileName);
-        } else if (audioType.equalsIgnoreCase("mp4")) {
-            advancedPlayer.playMp4(fileName);
+        switch (audioType.toLowerCase()) {
+            case "vlc" -> vlcPlayer.playVlc(fileName);
+            case "mp4" -> mp4Player.playMp4(fileName);
+            default    -> System.out.println("Unsupported format: " + audioType);
         }
     }
 }

@@ -1,7 +1,10 @@
 package com.org.pattern.behavioral.memento;
 
+import com.org.pattern.behavioral.memento.TextEditor.EditorMemento;
+
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.Optional;
 
 public class EditorHistory {
 
@@ -12,9 +15,9 @@ public class EditorHistory {
         history.push(memento);
     }
 
-    /** Pops. */
-    public EditorMemento pop() {
-        return history.isEmpty() ? null : history.pop();
+    /** Empty when there is nothing left to undo. */
+    public Optional<EditorMemento> pop() {
+        return Optional.ofNullable(history.poll());
     }
 
     /** Demoes. */
@@ -34,12 +37,12 @@ public class EditorHistory {
         editor.type("!!!");
         System.out.println("After '!!!': " + editor);
 
-        System.out.println("Undo -> ");
-        editor.restore(history.pop());
+        System.out.print("Undo -> ");
+        history.pop().ifPresent(editor::restore);
         System.out.println(editor);
 
-        System.out.println("Undo -> ");
-        editor.restore(history.pop());
+        System.out.print("Undo -> ");
+        history.pop().ifPresent(editor::restore);
         System.out.println(editor);
     }
 }

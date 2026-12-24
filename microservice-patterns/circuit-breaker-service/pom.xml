@@ -26,8 +26,8 @@
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
         <!-- Resilience4j's @CircuitBreaker/@Retry aspects are @Aspect classes — need aspectjweaver
-             for pointcut parsing (still proxy-based, not real weaving). Boot 4 dropped the
-             standalone spring-boot-starter-aop wrapper; the BOM still manages this version. -->
+             for pointcut parsing (still proxy-based, not real weaving). Boot 4 renamed
+             spring-boot-starter-aop to spring-boot-starter-aspectj; the BOM manages this version. -->
         <dependency>
             <groupId>org.aspectj</groupId>
             <artifactId>aspectjweaver</artifactId>

@@ -1,5 +1,5 @@
 package com.org.pattern.behavioral.visitor;
 
-interface VisitableShape {
+public interface VisitableShape {
     void accept(ShapeVisitor visitor);
 }

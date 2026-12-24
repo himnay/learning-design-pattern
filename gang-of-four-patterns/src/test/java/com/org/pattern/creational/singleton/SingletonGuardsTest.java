@@ -8,6 +8,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -64,6 +65,22 @@ class SingletonGuardsTest {
         }
         try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
             assertThat(in.readObject()).isSameAs(original);
+        }
+    }
+
+    @Test
+    @DisplayName("Deserialization works in a JVM where nobody has called getInstance() yet")
+    void deserializationCreatesTheInstanceWhenNoneExists() throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(SerializationSafeSingleton.getInstance());
+        }
+        Field instance = SerializationSafeSingleton.class.getDeclaredField("instance");
+        instance.setAccessible(true);
+        instance.set(null, null); // what a fresh JVM looks like
+
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            assertThat(in.readObject()).isNotNull().isSameAs(SerializationSafeSingleton.getInstance());
         }
     }
 

@@ -1,228 +1,119 @@
 # <span style="color:hsl(60,80%,50%)">Gang of Four — Design Patterns in Java</span>
 
-- Implements all **23 classic GoF design patterns** organized into three categories
-- Each pattern includes a real-world analogy, a working Java example, and a `demo()` method you can run
-- Patterns actively used by Spring Boot / Spring Cloud are shown in a **Spring Boot in Practice** subsection with a dedicated `spring/` subpackage
+All **23 classic design patterns** from the Gang of Four book, each as a small Java example. Every section takes the same path: the problem, the idea, the code, and when to use the pattern or leave it alone. Where Spring already uses the pattern, the section shows how.
 
-**Base package:** `com.org.pattern.gangoffour`  
-**Java version:** 27 | **Spring Boot:** 4.1.1 (as of Sep 2026)
-
----
-
-<a id="gof--spring-boot--spring-cloud-mapping"></a>
-## <span style="color:hsl(198,80%,58%)"><a name="h-00-gof-spring-boot-spring-cloud-mapping"><img src="images/icons/heading/README/00-gof-spring-boot-spring-cloud-mapping.svg" height="36" align="middle" alt="GoF → Spring Boot / Spring Cloud Mapping"></a></span>
-
-| GoF Pattern                 | Category   | Spring / Spring Cloud usage                                                                                                                                                                                                                                                                |
-|-----------------------------|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Singleton**               | Creational | Default [`@Bean`][Bean] / [`@Component`][Component] scope in [`ApplicationContext`][ApplicationContext]                                                                                                                                                                                    |
-| **Factory Method**          | Creational | [`BeanFactory`][BeanFactory], `ApplicationContext`, `@Bean` factory methods, `@ConditionalOnXxx`                                                                                                                                                                                           |
-| **Builder**                 | Creational | [`UriComponentsBuilder`][UriComponentsBuilder], [`WebClient.Builder`][WebClient], [`RestClient.Builder`][RestClient], [`RestTemplateBuilder`][RestTemplateBuilder], [`SpringApplicationBuilder`][SpringApplicationBuilder], [`AuthenticationManagerBuilder`][AuthenticationManagerBuilder] |
-| **Prototype**               | Creational | [`@Scope("prototype")`][Scope] beans, `Provider<T>` injection                                                                                                                                                                                                                              |
-| **Adapter**                 | Structural | [`JdbcTemplate`][JdbcTemplate], [`MongoTemplate`][MongoTemplate], [`RedisTemplate`][RedisTemplate], [`KafkaTemplate`][KafkaTemplate], [`AmqpTemplate`][AmqpTemplate], [`RestTemplate`][RestTemplate]                                                                                       |
-| **Composite**               | Structural | [`CompositePropertySource`][CompositePropertySource], Spring Environment property hierarchy, Spring Cloud Config                                                                                                                                                                           |
-| **Decorator**               | Structural | Resilience4j ([`@CircuitBreaker`][CircuitBreaker], [`@Retry`][Retry], [`@RateLimiter`][RateLimiter], [`@Bulkhead`][Bulkhead]), `java.io.*` streams                                                                                                                                         |
-| **Proxy**                   | Structural | Spring AOP — [`@Transactional`][Transactional], [`@Async`][Async], [`@Cacheable`][Cacheable], [`@Secured`][Secured], CGLIB / JDK dynamic proxies                                                                                                                                           |
-| **Chain of Responsibility** | Behavioral | Spring Security filter chain, Spring Cloud Gateway route filters, Servlet [`Filter`][Filter] chain                                                                                                                                                                                         |
-| **Observer**                | Behavioral | [`ApplicationEvent`][ApplicationEvent], [`@EventListener`][EventListener], [`ApplicationListener`][ApplicationListener], Spring Cloud Bus                                                                                                                                                  |
-| **State**                   | Behavioral | Spring State Machine (`spring-statemachine`)                                                                                                                                                                                                                                               |
-| **Strategy**                | Behavioral | [`@ConditionalOnProperty`][ConditionalOnProperty], [`@Profile`][Profile], injecting [`List<Strategy>`][List], Spring Security auth providers                                                                                                                                               |
-| **Template Method**         | Behavioral | `JdbcTemplate`, `RestTemplate`, [`TransactionTemplate`][TransactionTemplate], [`JmsTemplate`][JmsTemplate], `MongoTemplate`, `RedisTemplate`                                                                                                                                               |
+**Base package:** `com.org.pattern`  
+**Java version:** 27 | **Spring Boot:** 4.1.1 (as of 2026)
 
 ---
 
 <a id="table-of-contents"></a>
 ## <span style="color:hsl(335,80%,58%)"><a name="h-00-table-of-contents"><img src="images/icons/heading/README/00-table-of-contents.svg" height="36" align="middle" alt="Table of Contents"></a></span>
 
-- [Creational Patterns](#creational-patterns)
-  - [Singleton](#1-singleton)
-  - [Factory Method](#2-factory-method)
-  - [Abstract Factory](#3-abstract-factory)
-  - [Builder](#4-builder)
-  - [Prototype](#5-prototype)
-- [Structural Patterns](#structural-patterns)
-  - [Adapter](#6-adapter)
-  - [Bridge](#7-bridge)
-  - [Composite](#8-composite)
-  - [Decorator](#9-decorator)
-  - [Facade](#10-facade)
-  - [Flyweight](#11-flyweight)
-  - [Proxy](#12-proxy)
-- [Behavioral Patterns](#behavioral-patterns)
-  - [Chain of Responsibility](#13-chain-of-responsibility)
-  - [Command](#14-command)
-  - [Iterator](#15-iterator)
-  - [Mediator](#16-mediator)
-  - [Memento](#17-memento)
-  - [Observer](#18-observer)
-  - [State](#19-state)
-  - [Strategy](#20-strategy)
-  - [Template Method](#21-template-method)
-  - [Visitor](#22-visitor)
-  - [Interpreter](#23-interpreter)
+1. [Running the examples](#running-the-examples)
+2. [Creational patterns](#creational-patterns): how objects are created
+   - [1. Singleton](#1-singleton)
+   - [2. Factory Method](#2-factory-method)
+   - [3. Abstract Factory](#3-abstract-factory)
+   - [4. Builder](#4-builder)
+   - [5. Prototype](#5-prototype)
+3. [Structural patterns](#structural-patterns): how objects are combined
+   - [6. Adapter](#6-adapter)
+   - [7. Bridge](#7-bridge)
+   - [8. Composite](#8-composite)
+   - [9. Decorator](#9-decorator)
+   - [10. Facade](#10-facade)
+   - [11. Flyweight](#11-flyweight)
+   - [12. Proxy](#12-proxy)
+4. [Behavioral patterns](#behavioral-patterns): how objects work together
+   - [13. Chain of Responsibility](#13-chain-of-responsibility)
+   - [14. Command](#14-command)
+   - [15. Iterator](#15-iterator)
+   - [16. Mediator](#16-mediator)
+   - [17. Memento](#17-memento)
+   - [18. Observer](#18-observer)
+   - [19. State](#19-state)
+   - [20. Strategy](#20-strategy)
+   - [21. Template Method](#21-template-method)
+   - [22. Visitor](#22-visitor)
+   - [23. Interpreter](#23-interpreter)
+5. [Pattern summary table](#pattern-summary-table)
+6. [GoF → Spring Boot / Spring Cloud mapping](#gof--spring-boot--spring-cloud-mapping)
+
+---
+
+<a id="running-the-examples"></a>
+## <span style="color:hsl(245,80%,58%)"><a name="h-00-running-the-examples"><img src="images/icons/heading/README/00-running-the-examples.svg" height="36" align="middle" alt="Running the Examples"></a></span>
+
+Each pattern has one class with a static `demo()` method that prints what happens. The section names it. To run one, compile once and call it from `jshell`:
+
+```bash
+./mvnw -q compile
+echo 'com.org.pattern.behavioral.strategy.Sorter.demo()' | jshell --class-path target/classes -s -
+```
+
+The classes in the `spring/` subpackages have a `demo()` as well, but need the Spring jars. Let Maven write the list of jars to a file first:
+
+```bash
+./mvnw -q dependency:build-classpath -Dmdep.outputFile=target/cp.txt
+echo 'com.org.pattern.structural.decorator.spring.SpringResilience4jDecorator.demo()' \
+  | jshell --class-path "target/classes:$(cat target/cp.txt)" -s -
+```
+
+`./mvnw test` runs the tests for both kinds.
 
 ---
 
 <a id="creational-patterns"></a>
 ## <span style="color:hsl(113,80%,58%)"><a name="h-00-creational-patterns"><img src="images/icons/heading/README/00-creational-patterns.svg" height="36" align="middle" alt="Creational Patterns"></a></span>
 
-- Deal with **object creation**, abstracting the instantiation process
-- Make a system independent of how its objects are created, composed, and represented
-- Five patterns covering the full spectrum from single-instance control to complex family-based creation
+Calling `new SomeClass()` ties the caller to that class and to the way it is built. The five creational patterns move that decision somewhere else.
 
 ---
 
 ### <span style="color:hsl(250,80%,58%)">1. Singleton</span>
 
-**Intent:** Ensure a class has only one instance and provide a global access point to it.
-
-**Analogy:** A shared database connection pool — there must be exactly one pool managing all connections.
-
-**When to use:**
-- Configuration managers
-- Connection pools
-- Logging services
-- Thread pools
-
-> **Spring note:** Spring IoC manages beans in singleton scope by default ([`@Bean`][Bean], [`@Component`][Component]). Understanding the four ways a singleton can be broken — and how to defend against each — is essential when implementing your own.
-
-**Package:** `creational/singleton`
-
-| File                              | Role                                                              |
-|-----------------------------------|-------------------------------------------------------------------|
-| `DatabaseConnection.java`         | Basic thread-safe singleton — double-checked locking + `volatile` |
-| `ReflectionSafeSingleton.java`    | Guard against Reflection attack                                   |
-| `ThreadSafeSingleton.java`        | Double-checked locking + `volatile`                               |
-| `HolderSingleton.java`            | Initialization-on-Demand Holder idiom (lazy, no locking)          |
-| `SerializationSafeSingleton.java` | Guard against Serialization attack via `readResolve()`            |
-| `CloneSafeSingleton.java`         | Guard against Cloning attack                                      |
-| `SingletonEnum.java`              | Enum-based singleton — immune to all four attacks                 |
-
-**Structure:**
+**The problem.** Some things must exist only once, such as a connection pool or an ID generator. If every caller writes `new`, you get many. A "create it if it isn't there yet" check looks like the answer, but it fails as soon as two threads arrive together:
 
 ```mermaid
-classDiagram
-    class DatabaseConnection {
-        -static volatile DatabaseConnection instance
-        -String url
-        -DatabaseConnection(String url)
-        +static getInstance() DatabaseConnection
-        +executeQuery(String sql) String
-    }
-    class ReflectionSafeSingleton {
-        -static ReflectionSafeSingleton instance
-        -ReflectionSafeSingleton() : throws if instance != null
-        +static getInstance() ReflectionSafeSingleton
-    }
-    class ThreadSafeSingleton {
-        -static volatile ThreadSafeSingleton instance
-        +static getInstance() ThreadSafeSingleton
-    }
-    class HolderSingleton {
-        -HolderSingleton() : throws if Holder.INSTANCE != null
-        +static getInstance() HolderSingleton
-        -static class Holder
-    }
-    class SerializationSafeSingleton {
-        -static volatile SerializationSafeSingleton instance
-        +static getInstance() SerializationSafeSingleton
-        #readResolve() Object
-    }
-    class CloneSafeSingleton {
-        -static volatile CloneSafeSingleton instance
-        +static getInstance() CloneSafeSingleton
-        #clone() Object : throws CloneNotSupportedException
-    }
-    class SingletonEnum {
-        <<enumeration>>
-        INSTANCE
-        +doWork() void
-    }
-    note for DatabaseConnection "Double-checked locking + volatile"
-    note for SingletonEnum "JVM-guaranteed safe against\nreflection, serialization, cloning"
+sequenceDiagram
+    participant A as Thread A
+    participant S as unguarded getInstance()
+    participant B as Thread B
+    A->>S: instance == null?
+    S-->>A: yes
+    B->>S: instance == null?
+    S-->>B: yes
+    A->>S: instance = new (object 1)
+    B->>S: instance = new (object 2)
+    Note over A,B: two "single" instances
 ```
 
-- All six variants share the same shape: a **private constructor**, a **static self-reference**, and a **static accessor** — they differ only in how they defend that accessor against reentry
-- `SingletonEnum` needs no explicit guards because the JVM enforces all four properties as part of the enum contract
+**The idea.** Make the constructor private and give the class one static method that returns the instance. What is left is to make the first creation safe.
 
----
+**Code:** [`creational/singleton`](src/main/java/com/org/pattern/creational/singleton)
 
-#### <span style="color:hsl(28,80%,58%)">Core implementation — Double-Checked Locking</span>
+| Class | What it shows |
+|---|---|
+| `DatabaseConnection` | the basic pattern, thread-safe through double-checked locking |
+| `ThreadSafeSingleton` | double-checked locking, step by step |
+| `HolderSingleton` | the same guarantee with no lock in the code |
+| `SingletonEnum` | an enum with one constant: the shortest and safest version |
+| `ReflectionSafeSingleton`, `SerializationSafeSingleton`, `CloneSafeSingleton` | one way to break a singleton each, and the defence |
 
-```java
-private static volatile DatabaseConnection instance;
+Each class except `HolderSingleton` has its own `demo()`.
 
-public static DatabaseConnection getInstance() {
-    if (instance == null) {
-        synchronized (DatabaseConnection.class) {
-            if (instance == null) {
-                instance = new DatabaseConnection("...");
-            }
-        }
-    }
-    return instance;
-}
-```
+#### <span style="color:hsl(28,80%,58%)">Three safe ways to create it</span>
 
-- `volatile` prevents the JIT/CPU from publishing the reference before the constructor completes
-- The outer null-check avoids acquiring the lock on every call after the first initialization
-- The inner null-check inside `synchronized` handles the race between threads that both passed the outer check
-
----
-
-#### <span style="color:hsl(165,80%,58%)">Singleton Hacks & How to Defend Against Them</span>
-
-- A naive singleton can be broken in four ways
-- In production code you must guard against all four
-- The Enum singleton handles all four by default — no explicit guards needed
-
----
-
-##### <span style="color:hsl(303,80%,58%)">Hack 1 — Reflection (`ReflectionSafeSingleton.java`)</span>
-
-**The attack:** `getDeclaredConstructors()[0].setAccessible(true)` bypasses the `private` modifier and calls the constructor a second time, creating a second instance.
-
-```java
-Constructor[] ctors = Singleton.class.getDeclaredConstructors();
-ctors[0].setAccessible(true);
-Singleton second = (Singleton) ctors[0].newInstance(); // breaks naive singleton
-```
-
-**The fix:** Guard inside the private constructor — throw [`IllegalStateException`][IllegalStateException] if the instance already exists.
-
-```java
-private ReflectionSafeSingleton() {
-    if (instance != null) {
-        throw new IllegalStateException("Instance already created — reflection attack blocked.");
-    }
-}
-```
-
-- The guard fires on the second invocation of the constructor
-- The first call (legitimate) passes; any subsequent reflective call throws
-- Does not require any change to the `getInstance()` method
-
-**Demo output:**
-```
-Instance 1: 123456789
-Attempting reflection attack...
-Attack blocked: Instance already created — reflection attack blocked.
-```
-
----
-
-##### <span style="color:hsl(80,80%,58%)">Hack 2 — Multi-Threading (`ThreadSafeSingleton.java`)</span>
-
-**The attack:** Without synchronization, two threads can both pass the `if (instance == null)` check simultaneously and each create their own instance.
-
-**Fix A — Double-Checked Locking + `volatile`:**
+**Double-checked locking** takes a lock only while the instance doesn't exist yet:
 
 ```java
 private static volatile ThreadSafeSingleton instance;
 
 public static ThreadSafeSingleton getInstance() {
-    if (instance == null) {                          // outer check — no lock needed after init
+    if (instance == null) {                      // skips the lock once the instance exists
         synchronized (ThreadSafeSingleton.class) {
-            if (instance == null) {                  // inner check — handles the race
+            if (instance == null) {              // a second thread may have waited here
                 instance = new ThreadSafeSingleton();
             }
         }
@@ -231,11 +122,15 @@ public static ThreadSafeSingleton getInstance() {
 }
 ```
 
-**Fix B — Initialization-on-Demand Holder (`HolderSingleton.java`, preferred, no `volatile` needed):**
+Making the whole `getInstance()` method `synchronized`, as `ReflectionSafeSingleton` does, is also safe, but then every call takes the lock.
+
+`volatile` is required. Without it, another thread may see the reference before the constructor has finished, and use a half-built object.
+
+**The holder idiom** leaves the work to the JVM. It initialises a class once, on first use, even when many threads arrive together:
 
 ```java
 public static HolderSingleton getInstance() {
-    return Holder.INSTANCE;
+    return Holder.INSTANCE;                      // first use initialises Holder
 }
 
 private static final class Holder {
@@ -243,365 +138,214 @@ private static final class Holder {
 }
 ```
 
-- The JVM guarantees that the `Holder` inner class is only initialized once, even under concurrent access
-- The class loader handles the synchronization — no `synchronized` block or `volatile` required
-- This is the cleanest thread-safe approach short of using an enum
-- It lives in its own class on purpose: two creation paths for one class would trip the constructor's
-  "already created" guard — whichever path ran second failed (the holder's initializer threw
-  [`ExceptionInInitializerError`][ExceptionInInitializerError])
-
-**Demo output** (the holder variant is a different class, so a different instance):
-```
-Thread-1 got: 987654321
-Thread-2 got: 987654321
-Thread-3 got: 987654321
-Holder variant (HolderSingleton): 123456789
-```
-
-`SingletonGuardsTest` checks every variant: 32 concurrent callers see one instance (DCL and holder), reflection is
-refused, deserialization returns the existing object, `clone()` throws, and enum constants cannot be created
-reflectively.
-
----
-
-##### <span style="color:hsl(218,80%,58%)">Hack 3 — Serialization (`SerializationSafeSingleton.java`)</span>
-
-**The attack:** When a [`Serializable`][Serializable] singleton is deserialized, Java bypasses the constructor and creates a fresh object — a different instance from the original.
-
-```java
-ObjectOutputStream out = new ObjectOutputStream(...);
-out.writeObject(singleton);
-
-ObjectInputStream in = new ObjectInputStream(...);
-Singleton deserialized = (Singleton) in.readObject(); // NEW instance — singleton broken!
-```
-
-**The fix:** Implement `readResolve()`. After deserialization, Java calls this method and uses its return value instead of the freshly created object. The fresh object is then garbage collected.
-
-```java
-public final class SerializationSafeSingleton implements Serializable {
-    @Serial
-    protected Object readResolve() {
-        return instance; // return the existing singleton, discard the deserialized copy
-    }
-}
-```
-
-**Demo output:**
-```
-Original    : 111222333
-Deserialized: 111222333
-Same instance? true
-```
-
----
-
-##### <span style="color:hsl(355,80%,58%)">Hack 4 — Cloning (`CloneSafeSingleton.java`)</span>
-
-**The attack:** If the singleton class implements [`Cloneable`][Cloneable] (or inherits it), `clone()` bypasses the constructor and produces a shallow copy — a second independent instance.
-
-```java
-CloneSafeSingleton cloned = (CloneSafeSingleton) original.clone(); // second instance
-```
-
-**The fix:** Override `clone()` and throw [`CloneNotSupportedException`][CloneNotSupportedException] unconditionally — even if the class implements `Cloneable`.
-
-```java
-@Override
-protected Object clone() throws CloneNotSupportedException {
-    throw new CloneNotSupportedException("Cloning a Singleton is not allowed.");
-}
-```
-
-**Demo output:**
-```
-Original: 444555666
-Attempting clone...
-Attack blocked: Cloning a Singleton is not allowed.
-```
-
----
-
-##### <span style="color:hsl(133,80%,58%)">Alternative — Enum Singleton (`SingletonEnum.java`)</span>
-
-- Best Singleton implementation in Java, as recommended by Joshua Bloch (*Effective Java*, Item 3)
-- The JVM gives you all four guarantees for free
-
-| Threat          | How enum handles it                                                                                              |
-|-----------------|------------------------------------------------------------------------------------------------------------------|
-| Reflection      | JVM throws [`IllegalArgumentException`][IllegalArgumentException] if you try to reflectively instantiate an enum |
-| Multi-threading | Enum constants are class-loaded once; JVM class loading is thread-safe                                           |
-| Serialization   | Java serializes enums by name and always returns the existing constant on deserialization                        |
-| Cloning         | [`java.lang.Enum`][Enum] does not implement [`Cloneable`][Cloneable]; `clone()` throws unconditionally           |
+**An enum with one constant** uses the same JVM guarantee and also resists the attacks below. *Effective Java* (Item 3) recommends it:
 
 ```java
 public enum SingletonEnum {
-
     INSTANCE;
-
-    private int someValue;
-
-    public void doWork() { /* business logic */ }
-    public int getSomeValue() { return someValue; }
-    public void setSomeValue(int value) { this.someValue = value; }
+    // fields and methods as in any class
 }
 
-// Usage
-SingletonEnum.INSTANCE.setSomeValue(42);
 SingletonEnum.INSTANCE.doWork();
 ```
 
-- **Limitation:** An enum cannot extend another class (it implicitly extends `java.lang.Enum`)
-- It can still implement interfaces, which covers most use cases
+An enum can implement interfaces but can't extend a class. If you need to extend one, use the holder idiom.
 
-**Demo output:**
-```
-SingletonEnum initialized once by JVM.
-s1 == s2? true
-Value via s2: 42
-Attempting reflection attack on enum...
-Reflection blocked by JVM: IllegalArgumentException
-```
+#### <span style="color:hsl(165,80%,58%)">How a singleton can still be broken</span>
 
----
+A private constructor is not the only way to get an object. Java has three more:
 
-#### <span style="color:hsl(270,80%,58%)">Singleton Comparison Table</span>
+- **Reflection** can call a private constructor after `setAccessible(true)`. The defence is a check in the constructor that throws if an instance exists. In `ReflectionSafeSingleton` and `ThreadSafeSingleton` that check has a gap: a reflective call made *before* the first `getInstance()` finds nothing and succeeds. `HolderSingleton` has no gap, because its check itself creates the real instance first.
+- **Deserialization** creates an object without calling the constructor. It only matters if the class is [`Serializable`][Serializable]. The defence is a `readResolve()` method, whose return value replaces the new object:
 
-| Variant                      | Thread-safe | Reflection-safe | Serialization-safe | Clone-safe | Notes                                |
-|------------------------------|:-----------:|:---------------:|:------------------:|:----------:|--------------------------------------|
-| Naive (no sync)              |     No      |       No        |         No         |     No     | Never use in production              |
-| `synchronized getInstance()` |     Yes     |       No        |         No         |     No     | Works but slow — locks every call    |
-| Double-Checked Locking       |     Yes     |    Partial*     |         No         |     No     | Add constructor guard for reflection |
-| Holder idiom                 |     Yes     |    Partial*     |         No         |     No     | Cleanest non-enum approach           |
-| Enum                         |     Yes     |     **Yes**     |      **Yes**       |  **Yes**   | Recommended default                  |
+  ```java
+  @Serial
+  protected Object readResolve() {
+      return getInstance();   // not the field: in a fresh JVM it is still null
+  }
+  ```
+- **Cloning** copies an object without the constructor. It only matters if the class, or a parent, is [`Cloneable`][Cloneable]. The defence is to override `clone()` and throw [`CloneNotSupportedException`][CloneNotSupportedException].
 
-\* Reflection-safe only if you add the `if (instance != null) throw` guard in the constructor.
+| | Safe with threads | Reflection | Deserialization and cloning |
+|---|---|---|---|
+| No synchronization | no | open | |
+| Double-checked locking | yes | constructor check, with the gap above | add the defence if the class allows them |
+| Holder idiom | yes | constructor check, no gap | add the defence if the class allows them |
+| Enum | yes | refused by Java ([`IllegalArgumentException`][IllegalArgumentException]) | handled by Java |
 
----
+`SingletonGuardsTest` checks each of these defences.
 
-**Demo output (basic):**
-```
-DatabaseConnection created: jdbc:postgresql://localhost:5432/appdb
-Same instance? true
-[Query #1] on [jdbc:postgresql://localhost:5432/appdb]: SELECT * FROM users
-[Query #2] on [jdbc:postgresql://localhost:5432/appdb]: SELECT * FROM orders
-```
+**Use it when** two instances would be wrong, not merely wasteful.
 
-**Spring Boot in Practice** — `creational/singleton/spring/SpringSingletonBean.java`
+**Don't use it** as a handy global variable. Callers hide the dependency, and tests can't replace it or start with a clean one. In a Spring application, let the container do it.
 
-- Spring's IoC container IS the Singleton pattern
-- Every [`@Bean`][Bean], [`@Component`][Component], [`@Service`][Service] is singleton-scoped by default — no `volatile`, `synchronized`, or double-check needed
-- The container handles thread-safe instantiation and lifecycle management automatically
+**In Spring** ([`SpringSingletonBean`](src/main/java/com/org/pattern/creational/singleton/spring/SpringSingletonBean.java)). Beans are singletons by default, and you write no locking:
 
 ```java
-@Service                          // one instance created and reused everywhere
-class EmailService {
-    public void send(String to, String body) { ... }
-}
+@Component
+class EmailService { ... }
 
-// Spring injects the same instance into every dependent bean
-@Service
+@Service("singletonDemoOrderService")
 class OrderService {
-    public OrderService(EmailService emailService) { ... }
+    public OrderService(EmailService emailService) { ... }   // always the same EmailService
 }
 ```
+
+The promise is different, though: one instance **per bean definition per container**, not one per JVM. All request threads share that instance, so don't keep changing data in its fields.
 
 ---
 
 ### <span style="color:hsl(48,80%,50%)">2. Factory Method</span>
 
-**Intent:** Define an interface for creating an object, but let subclasses (or a factory class) decide which class to instantiate.
+**The problem.** The steps "create a notification, then send it" are the same for email, SMS and push. Only the class after `new` differs. Written directly, the steps are copied for each channel, or fill up with `if` statements.
 
-**Analogy:** A notification service that creates Email, SMS, or Push notifications based on a channel type.
+**The idea.** Write the steps once in a base class and let it call a method to get the object. Each subclass overrides that one method, and so decides which class is created. The overridden method is the factory method.
 
-**When to use:**
-- When the exact type of object to create isn't known until runtime
-- When you want to decouple creation from usage
-- Payment gateways, logger providers, serializers
+**Code:** [`creational/factorymethod`](src/main/java/com/org/pattern/creational/factorymethod) · demo: `Notifier.demo()`
 
-**Package:** `creational/factorymethod`
-
-| File                       | Role                                         |
-|----------------------------|----------------------------------------------|
-| `Notification.java`        | Product interface                            |
-| `EmailNotification.java`   | Concrete product                             |
-| `SmsNotification.java`     | Concrete product                             |
-| `PushNotification.java`    | Concrete product                             |
-| `NotificationFactory.java` | Factory with static `create(channel)` method |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Product, the interface callers use | `Notification` |
+| Concrete products | `EmailNotification`, `SmsNotification`, `PushNotification` |
+| Creator, holds the steps | `Notifier` |
+| Concrete creators | `EmailNotifier`, `SmsNotifier`, `PushNotifier` |
 
 ```mermaid
 classDiagram
+    class Notifier {
+        <<abstract>>
+        +notifyUser(recipient, message) void
+        #createNotification()* Notification
+    }
+    class EmailNotifier {
+        #createNotification() Notification
+    }
+    class SmsNotifier {
+        #createNotification() Notification
+    }
     class Notification {
         <<interface>>
-        +send(String recipient, String message) void
-        +getType() String
+        +send(recipient, message) void
     }
-    class EmailNotification
-    class SmsNotification
-    class PushNotification
-    class NotificationFactory {
-        +static create(String channel) Notification
-    }
+    Notifier <|-- EmailNotifier
+    Notifier <|-- SmsNotifier
+    Notifier ..> Notification : uses
     Notification <|.. EmailNotification
     Notification <|.. SmsNotification
-    Notification <|.. PushNotification
-    NotificationFactory ..> Notification : creates
+    EmailNotifier ..> EmailNotification : creates
+    SmsNotifier ..> SmsNotification : creates
 ```
 
-**Key implementation detail:**
+(The push classes look the same.)
+
 ```java
-public static Notification create(String channel) {
-    return switch (channel.toUpperCase()) {
-        case "EMAIL" -> new EmailNotification();
-        case "SMS"   -> new SmsNotification();
-        case "PUSH"  -> new PushNotification();
-        default      -> throw new IllegalArgumentException("Unknown channel: " + channel);
+public abstract class Notifier {
+
+    public void notifyUser(String recipient, String message) {
+        Notification notification = createNotification();
+        notification.send(recipient, message);
+    }
+
+    protected abstract Notification createNotification();   // the factory method
+}
+
+public class EmailNotifier extends Notifier {
+    @Override
+    protected Notification createNotification() {
+        return new EmailNotification();
+    }
+}
+```
+
+A new channel is two new classes. `Notifier` doesn't change.
+
+**Don't confuse it with a Simple Factory.** `NotificationFactory` in the same package is one: a static `create("EMAIL")` method with a `switch`. It is shorter and often enough, but it isn't this pattern. No subclass decides anything, and each new channel means editing the `switch`.
+
+**Use it when** a base class or framework knows *when* an object is needed but not *which* class.
+
+**Don't use it** when there are no shared steps around the creation. A Simple Factory or a plain constructor is easier to read.
+
+**In Spring** ([`SpringBeanFactory`](src/main/java/com/org/pattern/creational/factorymethod/spring/SpringBeanFactory.java)). A [`@Bean`][Bean] method does the same job without a subclass. Callers ask for the interface, and one method picks the class:
+
+```java
+@Bean
+public NotificationSender notificationSender() {
+    String channel = System.getProperty("notification.channel", "email");
+    return switch (channel) {
+        case "sms"   -> new SmsSender();
+        default      -> new EmailSender();
     };
 }
 ```
 
-**Demo output:**
-```
-Email to [user@example.com]: Your order has been shipped!
-SMS to [user@example.com]: Your order has been shipped!
-Push notification to device [user@example.com]: Your order has been shipped!
-```
-
-**Spring Boot in Practice** — `creational/factorymethod/spring/SpringBeanFactory.java`
-
-- Spring's [`BeanFactory`][BeanFactory] and [`ApplicationContext`][ApplicationContext] ARE the Factory Method pattern
-- [`@Bean`][Bean] methods are factory methods — the caller requests an interface, Spring decides which concrete class to return
-- [`@ConditionalOnProperty`][ConditionalOnProperty] selects the concrete implementation at startup based on configuration
-
-```java
-@Configuration
-class NotificationConfig {
-    @Bean
-    public NotificationSender notificationSender() {
-        // factory method — caller only knows NotificationSender, not the concrete type
-        return channel.equals("sms") ? new SmsSender() : new EmailSender();
-    }
-}
-
-// With Spring Cloud conditions:
-@Bean
-@ConditionalOnProperty(name = "feature.sms", havingValue = "true")
-public NotificationSender smsSender() { return new SmsSender(); }
-```
+Spring Boot can make the same choice from configuration, with [`@ConditionalOnProperty`][ConditionalOnProperty]. The form with subclasses exists too: you extend `AbstractFactoryBean` and override `createInstance()`.
 
 ---
 
 ### <span style="color:hsl(185,80%,58%)">3. Abstract Factory</span>
 
-**Intent:** Provide an interface for creating **families of related objects** without specifying their concrete classes.
+**The problem.** A user interface needs a button *and* a checkbox, and they must match. If each is chosen separately, one mistake gives you a Windows button next to a macOS checkbox.
 
-**Analogy:** A cross-platform UI toolkit — create Windows-style or macOS-style buttons and checkboxes without the client knowing which platform it's running on.
+**The idea.** Put the creation of the whole family behind one interface. Choosing the factory once chooses every product, and they always belong together.
 
-**When to use:**
-- When a system must be independent of how its products are created
-- When you want to enforce that products from one family are used together
-- Theme systems, cross-platform UI, database driver sets
+**Code:** [`creational/abstractfactory`](src/main/java/com/org/pattern/creational/abstractfactory) · demo: `Application.demo()`
 
-**Package:** `creational/abstractfactory`
-
-| File                                       | Role                         |
-|--------------------------------------------|------------------------------|
-| `GUIFactory.java`                          | Abstract factory interface   |
-| `WindowsFactory.java`                      | Concrete factory for Windows |
-| `MacFactory.java`                          | Concrete factory for macOS   |
-| `Button.java`                              | Abstract product             |
-| `Checkbox.java`                            | Abstract product             |
-| `WindowsButton.java`, `MacButton.java`     | Concrete products            |
-| `WindowsCheckbox.java`, `MacCheckbox.java` | Concrete products            |
-| `Application.java`                         | Client that uses the factory |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Abstract factory | `GUIFactory` |
+| Concrete factories | `WindowsFactory`, `MacFactory` |
+| Abstract products | `Button`, `Checkbox` |
+| Concrete products | `WindowsButton`, `WindowsCheckbox`, `MacButton`, `MacCheckbox` |
+| Client | `Application` |
 
 ```mermaid
 classDiagram
+    class Application {
+        +render() void
+    }
     class GUIFactory {
         <<interface>>
         +createButton() Button
         +createCheckbox() Checkbox
     }
-    class Button { <<interface>> +render() void +onClick() void }
-    class Checkbox { <<interface>> +render() void +toggle() void }
-    class WindowsFactory
-    class MacFactory
-    class WindowsButton
-    class MacButton
-    class WindowsCheckbox
-    class MacCheckbox
-    class Application { +render() void }
-
+    Application ..> GUIFactory : asks for the products
     GUIFactory <|.. WindowsFactory
     GUIFactory <|.. MacFactory
-    Button <|.. WindowsButton
-    Button <|.. MacButton
-    Checkbox <|.. WindowsCheckbox
-    Checkbox <|.. MacCheckbox
     WindowsFactory ..> WindowsButton : creates
     WindowsFactory ..> WindowsCheckbox : creates
     MacFactory ..> MacButton : creates
     MacFactory ..> MacCheckbox : creates
-    Application --> GUIFactory : uses
 ```
 
-- The client (`Application`) depends only on `GUIFactory`, `Button`, and `Checkbox` — never on a concrete `Windows*`/`Mac*` class
-- Swapping the entire UI family is a single-line change: pass a different factory into `Application`'s constructor
+The client names only interfaces:
 
-**Key implementation detail:**
 ```java
-// Client code never imports concrete classes
 public Application(GUIFactory factory) {
     this.button = factory.createButton();
     this.checkbox = factory.createCheckbox();
 }
+
+new Application(new MacFactory()).render();   // everything in macOS style
 ```
 
-**Demo output:**
-```
-Rendering Windows-style button
-Rendering Windows-style checkbox [ ]
-Rendering macOS-style button
-Rendering macOS-style checkbox [ ]
-```
+**How it differs from Factory Method:** a factory method creates *one* product and is overridden in a subclass. An abstract factory is an object you pass in, and it creates a *family*.
+
+**Use it when** several objects must come from the same family: UI themes, or the connection, statement and dialect of one database.
+
+**Don't use it** for a single product, or when you often add new *kinds* of product. A `createSlider()` method means changing the interface and every factory.
 
 ---
 
 ### <span style="color:hsl(323,80%,58%)">4. Builder</span>
 
-**Intent:** Separate the construction of a complex object from its representation, allowing the same construction process to create different representations.
+**The problem.** A pizza has a size, crust, sauce, toppings and two options. As a constructor call that is `new Pizza("Large", "Thin", "Tomato", List.of(), true, false)`. Nobody can tell what `true, false` means, and each optional value needs another constructor.
 
-**Analogy:** Ordering a customized pizza — you specify each attribute step by step and call `build()` at the end.
+**The idea.** Collect the values in a helper object with one named method per value. Its `build()` method checks them and creates the finished object, which can then be immutable.
 
-**When to use:**
-- Objects with many optional parameters (avoid telescoping constructors)
-- When construction involves multiple steps
-- Immutable objects with complex initialization
-
-**Package:** `creational/builder`
-
-| File         | Role                               |
-|--------------|------------------------------------|
-| `Pizza.java` | Product with inner `Builder` class |
-
-**Structure:**
+**Code:** [`creational/builder`](src/main/java/com/org/pattern/creational/builder) · demo: `Pizza.demo()`
 
 ```mermaid
 classDiagram
-    class Pizza {
-        -String size
-        -String crust
-        -String sauce
-        -List~String~ toppings
-        -boolean extraCheese
-        -boolean glutenFree
-        -Pizza(Builder builder)
-        +toString() String
-    }
     class Builder {
         +size(String) Builder
         +crust(String) Builder
@@ -611,87 +355,68 @@ classDiagram
         +glutenFree(boolean) Builder
         +build() Pizza
     }
-    Pizza -- Builder : static nested class
-    Builder ..> Pizza : constructs
+    class Pizza {
+        -String size
+        -String crust
+        -String sauce
+        -List~String~ toppings
+        -boolean extraCheese
+        -boolean glutenFree
+        -Pizza(Builder)
+    }
+    Builder ..> Pizza : build() creates
 ```
 
-- `Pizza`'s constructor is private — the only path to an instance is `new Pizza.Builder()....build()`
-- Each fluent setter returns `this`, letting calls chain; `build()` is the single point where validation and construction happen
+`Builder` is a static class nested in `Pizza`, so it can call the private constructor:
 
-**Key implementation detail:**
 ```java
 Pizza margherita = new Pizza.Builder()
-    .size("Large")
-    .crust("Thin")
-    .sauce("Tomato")
-    .toppings(List.of("Mozzarella", "Basil"))
-    .build();
+        .size("Large")
+        .crust("Thin")
+        .sauce("Tomato")
+        .toppings(List.of("Mozzarella", "Basil"))
+        .build();
 ```
 
-- `Pizza` has a private constructor; the only way to create it is through the `Builder`
-- The `build()` method validates required fields before constructing the object
-- Optional fields retain their defaults when not explicitly set
+Each method returns `this`, so the calls chain. Values you leave out keep their defaults. `build()` refuses a blank size and copies the toppings, so later changes to your list don't reach the pizza.
 
-**Demo output:**
-```
-Pizza{size=Large, crust=Thin, sauce=Tomato, toppings=[Mozzarella, Basil], extraCheese=false, glutenFree=false}
-Pizza{size=Medium, crust=Stuffed, sauce=Pesto, toppings=[Bell Peppers, Mushrooms, Olives], extraCheese=true, glutenFree=true}
-```
+**Use it when** an object has many values, several of them optional, or a rule that involves more than one value.
 
-**Spring Boot in Practice** — `creational/builder/spring/SpringBuilderPatterns.java`
+**Don't use it** for two or three required values. A constructor or a `record` is shorter, and the compiler makes sure nothing is missing. A builder only finds a missing value at runtime, and only if `build()` checks for it.
 
-- Spring uses Builder throughout for safe construction of complex configuration objects
-- Each builder exposes a fluent API that validates and assembles the target object at `build()` time
+**In Spring** ([`SpringBuilderPatterns`](src/main/java/com/org/pattern/creational/builder/spring/SpringBuilderPatterns.java)). You meet builders wherever something has many settings:
 
 ```java
-// UriComponentsBuilder — safe URI construction
 URI uri = UriComponentsBuilder.newInstance()
-    .scheme("https").host("api.example.com")
-    .path("/orders/{id}").queryParam("status", "ACTIVE")
-    .buildAndExpand("ORD-123").toUri();
+        .scheme("https").host("api.example.com")
+        .path("/v1/orders/{orderId}")
+        .queryParam("status", "ACTIVE")
+        .buildAndExpand("ORD-123")
+        .toUri();                                  // https://api.example.com/v1/orders/ORD-123?status=ACTIVE
 
-// WebClient.Builder (Spring WebFlux)
-WebClient client = WebClient.builder()
-    .baseUrl("https://api.example.com")
-    .defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer " + token)
-    .filter(logRequest())
-    .build();
-
-// RestTemplateBuilder
-RestTemplate template = new RestTemplateBuilder()
-    .rootUri("https://api.example.com")
-    .connectTimeout(Duration.ofSeconds(5))
-    .readTimeout(Duration.ofSeconds(10))
-    .build();
-
-// SpringApplicationBuilder — hierarchical contexts
-new SpringApplicationBuilder()
-    .parent(ParentConfig.class).child(ChildConfig.class).run(args);
+RestClient client = RestClient.builder()
+        .baseUrl("https://api.example.com")
+        .defaultHeader("X-Api-Key", apiKey)
+        .build();
 ```
+
+Others are [`WebClient.Builder`][WebClient], [`RestTemplateBuilder`][RestTemplateBuilder] and [`SpringApplicationBuilder`][SpringApplicationBuilder].
 
 ---
 
 ### <span style="color:hsl(100,80%,58%)">5. Prototype</span>
 
-**Intent:** Specify the kinds of objects to create using a prototypical instance, and create new objects by **copying** this prototype.
+**The problem.** You have a finished object and want another like it, slightly changed. Building it again means knowing its class and repeating every setting. If you only hold a `Shape`, you don't even know whether to write `new Circle` or `new Rectangle`.
 
-**Analogy:** A graphics editor that clones existing shapes rather than constructing from scratch — especially useful when construction is expensive.
+**The idea.** Let the object copy itself. The caller asks for `clone()` and gets a new object of the right class with the same values.
 
-**When to use:**
-- When object creation is costly (database lookups, complex initialization)
-- When you need many instances that differ only slightly
-- Copy-on-write scenarios
+**Code:** [`creational/prototype`](src/main/java/com/org/pattern/creational/prototype) · demo: `ShapeRegistry.demo()`
 
-**Package:** `creational/prototype`
-
-| File                 | Role                                     |
-|----------------------|------------------------------------------|
-| `Shape.java`         | Abstract prototype with copy constructor |
-| `Circle.java`        | Concrete prototype                       |
-| `Rectangle.java`     | Concrete prototype                       |
-| `ShapeRegistry.java` | Cache of prototype instances             |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Prototype | `Shape` |
+| Concrete prototypes | `Circle`, `Rectangle` |
+| Registry of ready-made prototypes | `ShapeRegistry` |
 
 ```mermaid
 classDiagram
@@ -700,42 +425,33 @@ classDiagram
         #String color
         #int x
         #int y
-        +Shape(Shape source)
-        +clone() Shape*
-        +area() double*
+        #Shape(Shape source)
+        +clone()* Shape
     }
     class Circle {
         -double radius
-        +Circle(Circle source)
         +clone() Circle
-        +area() double
     }
     class Rectangle {
         -double width
         -double height
-        +Rectangle(Rectangle source)
         +clone() Rectangle
-        +area() double
     }
     class ShapeRegistry {
-        -Map~String,Shape~ cache
         +register(String key, Shape shape) void
         +get(String key) Shape
     }
     Shape <|-- Circle
     Shape <|-- Rectangle
-    ShapeRegistry o--> Shape : caches prototypes
+    ShapeRegistry o--> Shape : keeps prototypes
 ```
 
-- Every concrete shape implements `clone()` via a **copy constructor** (`Circle(Circle source)`), not [`Object.clone()`][Object] — each field is explicitly copied so deep-copy intent is visible in code, not hidden behind bitwise copy semantics
-- `ShapeRegistry.get(key)` returns a fresh clone of the cached prototype, so callers never mutate the shared template
+Each class copies its own fields in a **copy constructor**, and `clone()` just calls it:
 
-**Key implementation detail:**
 ```java
-// Copy constructor — deep clone via constructor, not Object.clone()
 public Circle(Circle source) {
-    super(source);
-    if (source != null) this.radius = source.radius;
+    super(source);                  // copies color, x, y
+    this.radius = source.radius;
 }
 
 @Override
@@ -744,236 +460,183 @@ public Circle clone() {
 }
 ```
 
-- Uses copy constructors instead of [`Cloneable`][Cloneable] to avoid Java's shallow `Object.clone()` pitfalls
-- Each field is explicitly copied, making deep-copy intent visible and verifiable
+The registry copies on the way in and on the way out, so nobody can change the stored prototype by accident:
 
-**Demo output:**
 ```
-Original: Circle{radius=5.0, color=Red, area=78.54}
-Clone (modified): Circle{radius=5.0, color=Green, area=78.54}
-Same instance? false
+Copy 1: Circle{radius=5.0, color=Red, area=78.54}
+Copy 2 (recoloured): Circle{radius=5.0, color=Green, area=78.54}
 ```
 
-**Spring Boot in Practice** — `creational/prototype/spring/SpringPrototypeBean.java`
+The example doesn't use Java's built-in [`Object.clone()`][Object]. That makes a *shallow* copy: a list inside the object would be shared by both copies. In a copy constructor you see how every field is copied, and can copy such a list too.
+
+**Use it when** building an object is slow or takes many settings and you need several similar ones, or when you must copy an object without knowing its class.
+
+**Don't use it** for immutable objects, which can simply be shared. Think twice for objects that point to many others, because you must decide for each one whether to copy it.
+
+**In Spring, the same word means something else** ([`SpringPrototypeBean`](src/main/java/com/org/pattern/creational/prototype/spring/SpringPrototypeBean.java)). [`@Scope("prototype")`][Scope] also gives every caller a new object, but nothing is copied. Spring builds each one from the bean definition.
+
+There is a common mistake here. A prototype bean [`@Autowired`][Autowired] into a singleton is created **once**, when the singleton is. To get a new one each time, ask for it:
 
 ```java
-@Component
-@Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)  // new instance on every getBean()
-class ShoppingCart { ... }
-
-// Correct way to get a fresh prototype inside a singleton:
 @Service
 class CheckoutService {
-    @Autowired ApplicationContext context;
-
     public ShoppingCart createCart() {
-        return context.getBean(ShoppingCart.class);  // brand new each call
+        return context.getBean(ShoppingCart.class);   // a new cart on every call
     }
 }
-
-// Or use Provider<T> (JSR-330):
-@Autowired Provider<ShoppingCart> cartProvider;
-ShoppingCart fresh = cartProvider.get();  // new instance each time
 ```
 
-> **Gotcha:** injecting a [`@Scope("prototype")`][Scope] bean directly via [`@Autowired`][Autowired] into a singleton only creates ONE instance. Always use [`ApplicationContext.getBean()`][ApplicationContext] or `Provider<T>` for true per-call creation.
+Injecting an `ObjectProvider<ShoppingCart>` and calling `getObject()` does the same without the whole context.
 
 ---
-
 <a id="structural-patterns"></a>
 ## <span style="color:hsl(238,80%,58%)"><a name="h-00-structural-patterns"><img src="images/icons/heading/README/00-structural-patterns.svg" height="36" align="middle" alt="Structural Patterns"></a></span>
 
-- Deal with **object composition**, creating relationships between objects to form larger structures
-- Keep structures flexible and efficient while allowing parts to vary independently
-- Seven patterns covering wrapping, bridging, grouping, and access control
+The seven structural patterns answer one question: how do you combine objects into something bigger without tying them tightly together? Several of them wrap one object in another and look alike in code. What differs is why they wrap.
 
 ---
 
 ### <span style="color:hsl(15,80%,58%)">6. Adapter</span>
 
-**Intent:** Convert the interface of a class into another interface that clients expect. Lets incompatible interfaces work together.
+**The problem.** Your code calls `play(type, file)`. The library you want to use offers `playVlc(file)`. The library does the right work but has the wrong method, and you can't change it.
 
-**Analogy:** An audio player that natively plays MP3 but needs to play VLC and MP4 files — the `MediaAdapter` bridges the gap.
+**The idea.** Write a small class that has the interface your code expects and translates each call into the one the library understands.
 
-**When to use:**
-- Integrating legacy code with new interfaces
-- Using third-party libraries with incompatible APIs
-- Wrapping external services
+**Code:** [`structural/adapter`](src/main/java/com/org/pattern/structural/adapter) · demo: `AudioPlayer.demo()`
 
-**Package:** `structural/adapter`
-
-| File                               | Role                                              |
-|------------------------------------|---------------------------------------------------|
-| `MediaPlayer.java`                 | Target interface (client uses this)               |
-| `AdvancedMediaPlayer.java`         | Adaptee interface (incompatible)                  |
-| `VlcPlayer.java`, `Mp4Player.java` | Concrete adaptees                                 |
-| `MediaAdapter.java`                | Adapter — wraps adaptee, implements target        |
-| `AudioPlayer.java`                 | Client — uses `MediaPlayer`, delegates to adapter |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Target, the interface our code uses | `MediaPlayer` |
+| Adaptees, useful but with the wrong methods | `VlcPlayer`, `Mp4Player` |
+| Adapter | `MediaAdapter` |
+| Client | `AudioPlayer`, plays MP3 itself and hands the rest to the adapter |
 
 ```mermaid
 classDiagram
-    class MediaPlayer { <<interface>> +play(String type, String file) void }
-    class AdvancedMediaPlayer { <<interface>> +playVlc(String) void +playMp4(String) void }
-    class VlcPlayer
-    class Mp4Player
-    class MediaAdapter {
-        -AdvancedMediaPlayer advancedPlayer
-        +MediaAdapter(String audioType)
-        +play(String type, String file) void
+    class MediaPlayer {
+        <<interface>>
+        +play(audioType, fileName) void
     }
-    class AudioPlayer { +play(String type, String file) void }
-
-    MediaPlayer <|.. MediaAdapter
+    class VlcPlayer {
+        +playVlc(fileName) void
+    }
+    class Mp4Player {
+        +playMp4(fileName) void
+    }
     MediaPlayer <|.. AudioPlayer
-    AdvancedMediaPlayer <|.. VlcPlayer
-    AdvancedMediaPlayer <|.. Mp4Player
-    MediaAdapter --> AdvancedMediaPlayer : wraps
-    AudioPlayer --> MediaAdapter : delegates to
+    MediaPlayer <|.. MediaAdapter
+    AudioPlayer --> MediaAdapter : other formats
+    MediaAdapter --> VlcPlayer : translates to
+    MediaAdapter --> Mp4Player : translates to
 ```
 
-- `AudioPlayer` only ever calls `MediaPlayer.play(...)` — it has no idea `VlcPlayer`/`Mp4Player` exist
-- `MediaAdapter` is the sole class that knows both interfaces; it translates the `MediaPlayer` call into the matching `AdvancedMediaPlayer` call
-
-**Key implementation detail:**
 ```java
 public class MediaAdapter implements MediaPlayer {
-    private final AdvancedMediaPlayer advancedPlayer;
 
-    public MediaAdapter(String audioType) {
-        this.advancedPlayer = switch (audioType.toLowerCase()) {
-            case "vlc" -> new VlcPlayer();
-            case "mp4" -> new Mp4Player();
-            default    -> throw new IllegalArgumentException("Unsupported: " + audioType);
-        };
+    private final VlcPlayer vlcPlayer = new VlcPlayer();
+    private final Mp4Player mp4Player = new Mp4Player();
+
+    @Override
+    public void play(String audioType, String fileName) {
+        switch (audioType.toLowerCase()) {
+            case "vlc" -> vlcPlayer.playVlc(fileName);
+            case "mp4" -> mp4Player.playMp4(fileName);
+            default    -> System.out.println("Unsupported format: " + audioType);
+        }
     }
 }
 ```
 
-**Demo output:**
-```
-Playing MP3 file: song.mp3
-Playing VLC file: movie.vlc
-Playing MP4 file: video.mp4
-Unsupported format: avi
-```
+`MediaAdapter` is the only class that knows both sides. If the library changes, only the adapter changes.
 
-**Spring Boot in Practice** — `structural/adapter/spring/SpringJdbcAdapter.java`
+**Use it when** you connect code you can't change, such as a third-party library or a legacy system.
 
-- Every Spring `*Template` class is an Adapter — it translates a clean high-level call into a verbose low-level API call
-- Without the adapter, every caller would need to manage connections, statements, and error handling manually
+**Don't use it** between two classes you own. Change one of them instead. And if the two sides differ in *meaning*, not just in method names, an adapter only hides the problem.
+
+**In Spring.** The purest example is Spring MVC's `HandlerAdapter`. The dispatcher knows how to call one method, `handle(request, response, handler)`, and there is one adapter for each kind of handler, such as an `@RequestMapping` method.
+
+[`SpringJdbcAdapter`](src/main/java/com/org/pattern/structural/adapter/spring/SpringJdbcAdapter.java) shows a looser one. [`JdbcTemplate`][JdbcTemplate] turns the call you want to write into the calls JDBC needs:
 
 ```java
-// JdbcTemplate adapts raw JDBC — 15-line boilerplate becomes 1 line
-List<Order> orders = jdbcTemplate.query(
-    "SELECT * FROM orders WHERE status = ?",
-    (rs, row) -> new Order(rs.getLong("id"), rs.getString("status")),
-    "ACTIVE"
-);
-
-// Other template adapters follow the exact same pattern:
-// MongoTemplate  → mongoTemplate.find(query, Order.class)
-// RedisTemplate  → redisTemplate.opsForValue().set(key, value)
-// KafkaTemplate  → kafkaTemplate.send(topic, key, payload)
-// AmqpTemplate   → amqpTemplate.convertAndSend(exchange, routingKey, message)
-// RestTemplate   → restTemplate.getForObject(url, Order.class)
+return jdbc.query("SELECT id, name, price FROM product WHERE price < ?", mapper, maxPrice);
 ```
+
+[`MongoTemplate`][MongoTemplate], [`RedisTemplate`][RedisTemplate], [`KafkaTemplate`][KafkaTemplate] and [`AmqpTemplate`][AmqpTemplate] do this for their drivers. These classes come back under [Template Method](#21-template-method), which explains how they work inside.
 
 ---
 
 ### <span style="color:hsl(153,80%,58%)">7. Bridge</span>
 
-**Intent:** Decouple an abstraction from its implementation so that the two can vary independently.
+**The problem.** You draw circles and rectangles, as SVG or on a canvas. With inheritance alone you need `SvgCircle`, `CanvasCircle`, `SvgRectangle` and `CanvasRectangle`. Every new shape and every new output format multiplies the number of classes.
 
-**Analogy:** Drawing shapes (abstraction) with different rendering APIs like SVG or Canvas (implementation). New shapes and new APIs can be added independently.
+**The idea.** Split the two questions into two hierarchies: *what* is drawn, and *how*. Each shape holds a reference to a drawing API. That reference is the bridge.
 
-**When to use:**
-- When you want to avoid a permanent binding between abstraction and implementation
-- When both abstractions and implementations should be extensible via subclassing
-- Switching between SQL and NoSQL databases, different rendering engines
+**Code:** [`structural/bridge`](src/main/java/com/org/pattern/structural/bridge) · demo: `CircleShape.demo()`
 
-**Package:** `structural/bridge`
-
-| File                                          | Role                                          |
-|-----------------------------------------------|-----------------------------------------------|
-| `DrawingAPI.java`                             | Implementor interface                         |
-| `SvgDrawingAPI.java`, `CanvasDrawingAPI.java` | Concrete implementors                         |
-| `Shape.java`                                  | Abstraction — holds reference to `DrawingAPI` |
-| `CircleShape.java`                            | Refined abstraction                           |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Abstraction, what is drawn | `Shape` |
+| Refined abstractions | `CircleShape`, `RectangleShape` |
+| Implementor, how it is drawn | `DrawingAPI` |
+| Concrete implementors | `SvgDrawingAPI`, `CanvasDrawingAPI` |
 
 ```mermaid
 classDiagram
-    class DrawingAPI {
-        <<interface>>
-        +drawCircle(x, y, radius) void
-        +drawRectangle(x, y, w, h) void
-        +getApiName() String
-    }
-    class SvgDrawingAPI
-    class CanvasDrawingAPI
     class Shape {
         <<abstract>>
         #DrawingAPI drawingAPI
-        +draw() void*
-        +resize(double factor) void*
+        +draw()* void
+        +resize(double factor)* void
     }
-    class CircleShape {
-        +draw() void
-        +resize(double factor) void
+    class DrawingAPI {
+        <<interface>>
+        +drawCircle(x, y, radius) void
+        +drawRectangle(x, y, width, height) void
     }
+    Shape o--> DrawingAPI : the bridge
+    Shape <|-- CircleShape
+    Shape <|-- RectangleShape
     DrawingAPI <|.. SvgDrawingAPI
     DrawingAPI <|.. CanvasDrawingAPI
-    Shape <|-- CircleShape
-    Shape o--> DrawingAPI : bridges to
 ```
 
-- `Shape` (the abstraction hierarchy) and `DrawingAPI` (the implementation hierarchy) vary **independently**: a new shape (e.g. `SquareShape`) or a new rendering API (e.g. `OpenGlDrawingAPI`) can be added without touching the other hierarchy
-- The "bridge" is the `drawingAPI` field — composition instead of inheritance is what decouples the two axes of variation
+Any shape works with any API:
 
-**Key implementation detail:**
 ```java
-// Abstraction holds a reference to the implementor (bridge)
-public abstract class Shape {
-    protected final DrawingAPI drawingAPI;
-    // ...
+for (DrawingAPI api : List.of(new SvgDrawingAPI(), new CanvasDrawingAPI())) {
+    new CircleShape(10, 20, 5, api).draw();
+    new RectangleShape(0, 0, 40, 30, api).draw();
 }
-
-// Client composes abstraction + implementor at runtime
-Shape svgCircle = new CircleShape(10, 20, 5, new SvgDrawingAPI());
-Shape canvasCircle = new CircleShape(10, 20, 5, new CanvasDrawingAPI());
 ```
 
-**Demo output:**
 ```
 SVG: <circle cx='10.0' cy='20.0' r='5.0'/>
+SVG: <rect x='0.0' y='0.0' width='40.0' height='30.0'/>
 Canvas: ctx.arc(10.0, 20.0, 5.0, 0, 2*Math.PI)
-SVG: <circle cx='10.0' cy='20.0' r='10.0'/>
+Canvas: ctx.fillRect(0.0, 0.0, 40.0, 30.0)
 ```
+
+A third output format is one new class, not one per shape. A new shape is one new class too, as long as the existing drawing methods are enough for it. If it needs a new one, such as `drawTriangle`, every `DrawingAPI` implementation has to add it.
+
+**Use it when** something varies in two independent ways and both will grow.
+
+**Don't use it** when only one side varies. A plain interface with several implementations, as in [Strategy](#20-strategy), is enough. An adapter looks similar but comes later: it joins two things that already exist, while a bridge is designed in from the start.
 
 ---
 
 ### <span style="color:hsl(290,80%,58%)">8. Composite</span>
 
-**Intent:** Compose objects into **tree structures** to represent part-whole hierarchies. Lets clients treat individual objects and compositions uniformly.
+**The problem.** A folder contains files and other folders. To add up its size, code has to ask of every entry "are you a file or a folder?" and treat each one differently, at every level.
 
-**Analogy:** A file system — a directory can contain files or other directories; both expose the same `getSize()` and `print()` interface.
+**The idea.** Give the single item and the group the same interface. A group answers by asking its children, and they answer by asking theirs.
 
-**When to use:**
-- Tree structures (org charts, menus, DOM, file systems)
-- When clients should ignore the difference between individual objects and compositions
+**Code:** [`structural/composite`](src/main/java/com/org/pattern/structural/composite) · demo: `Directory.demo()`
 
-**Package:** `structural/composite`
-
-| File                       | Role                               |
-|----------------------------|------------------------------------|
-| `FileSystemComponent.java` | Component interface                |
-| `File.java`                | Leaf node                          |
-| `Directory.java`           | Composite node — contains children |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Component, the common interface | `FileSystemComponent` |
+| Leaf, has no children | `File` |
+| Composite, holds children | `Directory` |
 
 ```mermaid
 classDiagram
@@ -985,32 +648,25 @@ classDiagram
     }
     class File {
         -long size
-        +getSize() long
     }
     class Directory {
-        -List~FileSystemComponent~ children
         +add(FileSystemComponent) void
         +remove(FileSystemComponent) void
-        +getSize() long
     }
     FileSystemComponent <|.. File
     FileSystemComponent <|.. Directory
-    Directory o--> "many" FileSystemComponent : children
+    Directory o--> FileSystemComponent : children
 ```
 
-- `Directory` implements the same `FileSystemComponent` interface as `File`, and can itself hold other `Directory` instances — this is what makes the structure recursive
-- `getSize()` on a `Directory` doesn't know or care whether each child is a `File` or another `Directory`; it just sums `child.getSize()` for all children, and the recursion falls out naturally
+`Directory` never checks what a child is:
 
-**Key implementation detail:**
 ```java
-// Directory's size is the recursive sum of all children
 @Override
 public long getSize() {
     return children.stream().mapToLong(FileSystemComponent::getSize).sum();
 }
 ```
 
-**Demo output:**
 ```
 + root/ (7680 bytes)
   + src/ (2560 bytes)
@@ -1019,96 +675,72 @@ public long getSize() {
   + test/ (1024 bytes)
     - MainTest.java (1024 bytes)
   - pom.xml (4096 bytes)
-Total size: 7680 bytes
 ```
 
-**Spring Boot in Practice** — `structural/composite/spring/SpringCompositePropertySource.java`
+**Use it when** your data is a tree and callers want to treat a branch like a leaf: menus, organisation charts, nested product bundles.
 
-- Spring's [`Environment`][Environment] IS a Composite of [`PropertySource`][PropertySource] leaves
-- Spring Boot merges many sources transparently — application code just calls `env.getProperty("key")`
-- Sources are checked in priority order; first match wins
+**Don't use it** when items and groups have little in common. You would end up with methods that make no sense for half of the classes.
+
+**In Spring** ([`SpringCompositePropertySource`](src/main/java/com/org/pattern/structural/composite/spring/SpringCompositePropertySource.java)). [`CompositePropertySource`][CompositePropertySource] *is* a [`PropertySource`][PropertySource] and *holds* other property sources. It asks them in order, and the first one that knows the key wins. So the override must be added first:
 
 ```java
-// Spring checks sources in priority order — first match wins:
-// 1. Command-line args      --server.port=9090
-// 2. System env vars        SERVER_PORT=9090
-// 3. application-prod.yml  server.port: 9090
-// 4. application.yml       server.port: 8080  ← overridden by above
+composite.addPropertySource(new MapPropertySource("env-overrides", Map.of("app.timeout", "10s")));
+composite.addPropertySource(new MapPropertySource("defaults", Map.of("app.timeout", "30s", "app.retries", "3")));
 
-// Spring Cloud Config adds a remote CompositePropertySource at priority #2:
-// → all properties from the Config Server are merged into the same Environment
-// → no code change needed in any service
-
-// Reading is always the same regardless of source:
-@Value("${server.port}")
-private int port;
+composite.getProperty("app.timeout");   // 10s, from the override
+composite.getProperty("app.retries");   // 3, only the defaults have it
 ```
+
+Spring's [`Environment`][Environment] searches its own list by the same rule. That is why `--server.port=9090` on the command line beats `SERVER_PORT`, which beats `application.yml`, while your code only ever asks for `server.port`.
 
 ---
 
 ### <span style="color:hsl(68,80%,50%)">9. Decorator</span>
 
-**Intent:** Attach additional responsibilities to an object dynamically. Decorators provide a flexible alternative to subclassing for extending functionality.
+**The problem.** Coffee can come with milk, sugar or vanilla, in any combination. One subclass per combination gives you `MilkSugarCoffee`, `MilkVanillaCoffee` and so on, and each new extra doubles the number.
 
-**Analogy:** A coffee shop — start with `SimpleCoffee` and wrap it with `MilkDecorator`, `SugarDecorator`, or `VanillaDecorator`, each adding to the description and cost.
+**The idea.** Make each extra a wrapper. It has the same interface as the coffee, holds a coffee inside, asks it for its answer and adds its own part. As a wrapped coffee is still a coffee, you can wrap it again.
 
-**When to use:**
-- Adding behavior to individual objects without affecting others of the same class
-- When subclassing leads to an explosion of classes
-- Java I/O streams ([`BufferedReader`][BufferedReader] wrapping [`FileReader`][FileReader])
+**Code:** [`structural/decorator`](src/main/java/com/org/pattern/structural/decorator) · demo: `VanillaDecorator.demo()`
 
-**Package:** `structural/decorator`
-
-| File                                                                 | Role                                  |
-|----------------------------------------------------------------------|---------------------------------------|
-| `Coffee.java`                                                        | Component interface                   |
-| `SimpleCoffee.java`                                                  | Concrete component                    |
-| `CoffeeDecorator.java`                                               | Abstract decorator — wraps a `Coffee` |
-| `MilkDecorator.java`, `SugarDecorator.java`, `VanillaDecorator.java` | Concrete decorators                   |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Component | `Coffee` |
+| Concrete component, the innermost object | `SimpleCoffee` |
+| Decorator, holds a `Coffee` and passes calls on | `CoffeeDecorator` |
+| Concrete decorators | `MilkDecorator`, `SugarDecorator`, `VanillaDecorator` |
 
 ```mermaid
 classDiagram
-    class Coffee { <<interface>> +getDescription() String +getCost() double }
-    class SimpleCoffee
-    class CoffeeDecorator {
-        <<abstract>>
-        #Coffee decoratedCoffee
+    class Coffee {
+        <<interface>>
         +getDescription() String
         +getCost() double
     }
-    class MilkDecorator
-    class SugarDecorator
-    class VanillaDecorator
-
+    class CoffeeDecorator {
+        <<abstract>>
+        #Coffee decoratedCoffee
+    }
     Coffee <|.. SimpleCoffee
     Coffee <|.. CoffeeDecorator
+    CoffeeDecorator o--> Coffee : wraps
     CoffeeDecorator <|-- MilkDecorator
     CoffeeDecorator <|-- SugarDecorator
     CoffeeDecorator <|-- VanillaDecorator
-    CoffeeDecorator o--> Coffee : wraps
 ```
 
-- `CoffeeDecorator` implements `Coffee` **and** holds a `Coffee` reference — so decorators can wrap a `SimpleCoffee` or wrap **each other**, stacking arbitrarily deep (`new SugarDecorator(new MilkDecorator(new SimpleCoffee()))`)
-- Each concrete decorator calls through to `decoratedCoffee.getCost()` first, then adds its own delta — the same recursive-delegation shape Java's `java.io` streams use
-
-**Key implementation detail:**
 ```java
-// Decorators wrap the component and delegate, then add their own behavior
 public class MilkDecorator extends CoffeeDecorator {
     @Override
-    public String getDescription() {
-        return decoratedCoffee.getDescription() + ", Milk";
-    }
-    @Override
     public double getCost() {
-        return decoratedCoffee.getCost() + 0.25;
+        return decoratedCoffee.getCost() + 0.25;   // ask the inner coffee, then add
     }
+    // getDescription() works the same way
 }
+
+Coffee coffee = new SugarDecorator(new MilkDecorator(new SimpleCoffee()));
 ```
 
-**Demo output:**
 ```
 Simple Coffee -> $1.00
 Simple Coffee, Milk -> $1.25
@@ -1116,82 +748,53 @@ Simple Coffee, Milk, Sugar -> $1.35
 Simple Coffee, Milk, Sugar, Vanilla -> $1.85
 ```
 
-**Spring Boot in Practice** — `structural/decorator/spring/SpringResilience4jDecorator.java`
+Java's streams work this way: `new BufferedReader(new InputStreamReader(new FileInputStream("data.txt")))`.
 
-- Resilience4j wraps service calls in decorator layers — each annotation stacks another decorator around your method without modifying it
-- Java I/O uses the same pattern: each layer wraps the one inside it and adds one capability
+**Use it when** you want to combine optional extras freely, or add behaviour to one object and not to its whole class.
+
+**Don't use it** when there is only one combination; put the behaviour in the class. Many small wrappers also make debugging harder, and code that checks `instanceof SimpleCoffee` stops working once the coffee is wrapped.
+
+**In Spring** ([`SpringResilience4jDecorator`](src/main/java/com/org/pattern/structural/decorator/spring/SpringResilience4jDecorator.java)). Resilience4j wraps a call with a retry, a circuit breaker and more. The example rebuilds two of those wrappers by hand:
 
 ```java
-@Service
-class InventoryService {
-
-    @CircuitBreaker(name = "inventory", fallbackMethod = "fallback")
-    @Retry(name = "inventory")
-    @RateLimiter(name = "inventory")
-    @Bulkhead(name = "inventory")
-    public String checkStock(String productId) {
-        return downstreamClient.getStock(productId);  // real call
-    }
-
-    // called automatically when circuit is open or retries exhausted
-    public String fallback(String productId, Exception e) {
-        return "UNAVAILABLE";
-    }
-}
-
-// Java I/O uses the same stacking:
-new BufferedReader(new InputStreamReader(new FileInputStream("data.txt")))
-// FileInputStream → InputStreamReader → BufferedReader
-// each layer decorates the one inside it
+InventoryService service = new RetryDecorator(
+        new CircuitBreakerDecorator(new RealInventoryService()), 2);
 ```
+
+**The order matters.** With the retry outside, the breaker sees and counts every attempt. That is also Resilience4j's default order when you use annotations, however you write them. The fallback therefore belongs on [`@Retry`][Retry], the outer one:
+
+```java
+@Retry(name = "inventory", fallbackMethod = "stockFallback")
+@CircuitBreaker(name = "inventory")
+public String checkStock(String productId) { ... }
+```
+
+On [`@CircuitBreaker`][CircuitBreaker], the fallback would answer the first failure, and the retry would never see an error to retry. [`circuit-breaker-service`](../microservice-patterns/README.md#1-circuit-breaker--circuit-breaker-service) runs this setup for real.
 
 ---
 
 ### <span style="color:hsl(205,80%,58%)">10. Facade</span>
 
-**Intent:** Provide a simplified interface to a complex subsystem.
+**The problem.** To watch a film you dim the lights, switch on the projector, set wide screen, switch on the sound, set the volume and start the player. Every caller has to know all the devices and the right order.
 
-**Analogy:** A home theater system with a DVD player, projector, sound system, and lights. Instead of operating each device separately, a `HomeTheaterFacade` provides `watchMovie()` and `endMovie()`.
+**The idea.** Put the steps in one class with a simple method for each thing the user wants to do.
 
-**When to use:**
-- Providing a simple interface to a complex library or framework
-- Layered architecture (service layer as facade over repositories and external APIs)
-- Reducing dependencies between client and subsystem
+**Code:** [`structural/facade`](src/main/java/com/org/pattern/structural/facade) · demo: `HomeTheaterFacade.demo()`
 
-**Package:** `structural/facade`
-
-| File                                                                  | Role                                 |
-|-----------------------------------------------------------------------|--------------------------------------|
-| `DVDPlayer.java`, `Projector.java`, `SoundSystem.java`, `Lights.java` | Complex subsystem components         |
-| `HomeTheaterFacade.java`                                              | Facade — orchestrates all subsystems |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Facade | `HomeTheaterFacade` |
+| Subsystem | `DVDPlayer`, `Projector`, `SoundSystem`, `Lights` |
 
 ```mermaid
-classDiagram
-    class HomeTheaterFacade {
-        -DVDPlayer dvd
-        -Projector projector
-        -SoundSystem sound
-        -Lights lights
-        +watchMovie(String movie) void
-        +endMovie() void
-    }
-    class DVDPlayer
-    class Projector
-    class SoundSystem
-    class Lights
-
-    HomeTheaterFacade --> DVDPlayer
+flowchart LR
+    Client -->|"watchMovie()<br/>endMovie()"| HomeTheaterFacade
+    HomeTheaterFacade --> Lights
     HomeTheaterFacade --> Projector
     HomeTheaterFacade --> SoundSystem
-    HomeTheaterFacade --> Lights
+    HomeTheaterFacade --> DVDPlayer
 ```
 
-- The client calls exactly two methods — `watchMovie()` / `endMovie()` — instead of coordinating four subsystem objects and their correct call order itself
-- The subsystem classes (`DVDPlayer`, `Projector`, `SoundSystem`, `Lights`) are unaware the facade exists — they can still be used directly if fine-grained control is needed
-
-**Key implementation detail:**
 ```java
 public void watchMovie(String movie) {
     lights.dim(10);
@@ -1205,207 +808,160 @@ public void watchMovie(String movie) {
 }
 ```
 
-**Demo output:**
-```
---- Getting ready to watch: Inception ---
-Lights: Dimmed to 10%
-Projector: ON
-...
-DVD Player: Playing 'Inception'
-```
+The devices don't know about the facade. A caller who needs fine control can still use them directly.
+
+**Use it when** most callers need the same few steps from a complicated set of classes. In a layered application, a service class is often a facade over repositories and external APIs.
+
+**Don't use it** as a place for everything. A facade that collects unrelated methods becomes the class every change has to touch. Business rules belong in the classes behind it.
 
 ---
 
 ### <span style="color:hsl(343,80%,58%)">11. Flyweight</span>
 
-**Intent:** Use sharing to efficiently support a large number of **fine-grained objects**. Separates shared intrinsic state from unique extrinsic state.
+**The problem.** A forest has a million trees. If every `Tree` object stores its own name, colour and texture, the same few values take up memory a million times.
 
-**Analogy:** Rendering a forest with thousands of trees — the species/texture (`TreeType`) is shared; position (`x, y`) is per-tree.
+**The idea.** Split the data in two. What is the same for many trees (**intrinsic** state) goes into one shared object. What differs per tree (**extrinsic** state, here the position) stays outside and is passed in when needed.
 
-**When to use:**
-- Large numbers of similar objects consuming too much memory
-- Game engines (particles, tiles, characters)
-- Font glyph rendering, string interning
+**Code:** [`structural/flyweight`](src/main/java/com/org/pattern/structural/flyweight) · demo: `Forest.demo()`
 
-**Package:** `structural/flyweight`
-
-| File               | Role                                                            |
-|--------------------|-----------------------------------------------------------------|
-| `TreeType.java`    | Flyweight — shared intrinsic state (name, color, texture)       |
-| `Tree.java`        | Context — holds extrinsic state (x, y) + reference to flyweight |
-| `TreeFactory.java` | Flyweight factory with cache                                    |
-| `Forest.java`      | Client                                                          |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Flyweight, the shared part | `TreeType` |
+| Context, the part per tree | `Tree` |
+| Flyweight factory, makes sure equal types are shared | `TreeFactory` |
+| Client | `Forest` |
 
 ```mermaid
-classDiagram
-    class TreeType {
-        -String name
-        -String color
-        -String texture
-        +draw(int x, int y) void
-    }
-    class TreeFactory {
-        -static Map~String,TreeType~ cache
-        +static getTreeType(name, color, texture) TreeType
-    }
-    class Tree {
-        -int x
-        -int y
-        -TreeType type
-        +draw() void
-    }
-    class Forest {
-        -List~Tree~ trees
-        +plantTree(x, y, name, color, texture) void
-    }
-    TreeFactory ..> TreeType : caches/creates
-    Tree --> TreeType : extrinsic ref to shared flyweight
-    Forest o--> Tree
+flowchart LR
+    subgraph trees["Tree: one per tree, holds x and y"]
+        T1["(30, 63)"]
+        T2["(48, 84)"]
+        T3["(82, 2)"]
+    end
+    subgraph types["TreeType: shared"]
+        Oak["Oak, Green, rough"]
+        Pine["Pine, DarkGreen, smooth"]
+    end
+    T1 --> Oak
+    T2 --> Oak
+    T3 --> Pine
 ```
 
-- `TreeType` holds only the **intrinsic** state shared across many trees (species, color, texture); `Tree` holds the **extrinsic** state unique per instance (`x`, `y`) plus a reference to its shared `TreeType`
-- `TreeFactory.getTreeType(...)` uses `computeIfAbsent` keyed by `name-color-texture`, so planting 8 trees of 2 species allocates only 2 `TreeType` objects total
+The factory returns an existing object if there is one:
 
-**Key implementation detail:**
 ```java
-// Only 2 TreeType objects created for 8 trees
 public static TreeType getTreeType(String name, String color, String texture) {
-    String key = name + "-" + color + "-" + texture;
-    return cache.computeIfAbsent(key, k -> new TreeType(name, color, texture));
+    return cache.computeIfAbsent(List.of(name, color, texture), key -> new TreeType(name, color, texture));
 }
 ```
 
-**Demo output:**
-```
-TreeType created: Oak
-TreeType created: Pine
-...
-Unique TreeType objects created: 2 (for 8 trees)
-```
+The demo plants eight trees and ends with `Unique TreeType objects created: 2 (for 8 trees)`.
+
+The shared object must be **immutable**, as `TreeType` is. If one tree could change its colour, every tree of that type would change.
+
+**Use it when** you have measured that a very large number of similar objects fills the memory. Java does it for you with string literals and with small `Integer` values from `Integer.valueOf`.
+
+**Don't use it** for a few thousand objects. You pay with a cache that is never emptied and with data split over two classes.
 
 ---
 
 ### <span style="color:hsl(120,80%,58%)">12. Proxy</span>
 
-**Intent:** Provide a surrogate or placeholder for another object to control access to it.
+**The problem.** Loading an image from disk is slow. A page with fifty images should not load them all if the reader only looks at two. But the code that shows an image shouldn't have to think about loading.
 
-**Analogy:** Lazy-loading images — the `ProxyImage` holds the filename and only loads the actual image from disk when `display()` is first called.
+**The idea.** Put a stand-in in front of the real object. It has the same interface, so callers don't notice, and it decides if and when the real object is used.
 
-**When to use:**
-- Virtual proxy: defer expensive initialization (lazy loading)
-- Protection proxy: control access based on permissions
-- Remote proxy: hide remote call complexity
-- Caching proxy: cache results of expensive operations
+**Code:** [`structural/proxy`](src/main/java/com/org/pattern/structural/proxy) · demo: `ProxyImage.demo()`
 
-**Package:** `structural/proxy`
-
-| File              | Role                                            |
-|-------------------|-------------------------------------------------|
-| `Image.java`      | Subject interface                               |
-| `RealImage.java`  | Real subject — expensive to create              |
-| `ProxyImage.java` | Proxy — controls access, lazy-loads `RealImage` |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Subject, the common interface | `Image` |
+| Real subject, slow to create | `RealImage` |
+| Proxy | `ProxyImage` |
 
 ```mermaid
-classDiagram
-    class Image { <<interface>> +display() void }
-    class RealImage {
-        +RealImage(String fileName)
-        -loadFromDisk() void
-        +display() void
-    }
-    class ProxyImage {
-        -RealImage realImage
-        -String fileName
-        +display() void
-    }
-    Image <|.. RealImage
-    Image <|.. ProxyImage
-    ProxyImage --> RealImage : lazily creates & delegates
+sequenceDiagram
+    participant Client
+    participant P as ProxyImage
+    participant R as RealImage
+    Client->>P: getFileName()
+    P-->>Client: photo.jpg (nothing loaded)
+    Client->>P: display()
+    P->>R: new RealImage("photo.jpg")
+    Note over R: loads from disk
+    P->>R: display()
+    Client->>P: display()
+    P->>R: display()
+    Note over P,R: second call: no loading
 ```
 
-- `ProxyImage` implements the same `Image` interface as `RealImage`, so client code is identical whether it holds a proxy or the real subject
-- `RealImage` is only constructed — and only then does the expensive disk load happen — the first time `display()` is called on the proxy; subsequent calls reuse the cached `realImage`
-
-**Key implementation detail:**
 ```java
 @Override
 public void display() {
     if (realImage == null) {
-        realImage = new RealImage(fileName); // loaded only on first call
+        realImage = new RealImage(fileName);
     }
     realImage.display();
 }
 ```
 
-**Demo output:**
-```
-Image object created, but not yet loaded.
-First display call:
-RealImage: Loading 'photo.jpg' from disk...
-RealImage: Displaying 'photo.jpg'
-Second display call (no disk load):
-RealImage: Displaying 'photo.jpg'
-```
+This is a *virtual* proxy, which delays expensive work. The other common kinds have the same shape and a different reason: a *protection* proxy checks permissions, a *caching* proxy remembers results, and a *remote* proxy stands for an object on another machine.
 
-**Spring Boot in Practice** — `structural/proxy/spring/SpringAopProxy.java`
+**Proxy or decorator?** Both wrap an object behind its own interface. A decorator adds to the result, and the caller chooses the wrappers. A proxy controls access, and the caller usually doesn't know it is there.
 
-- Spring AOP IS the Proxy pattern
-- Every [`@Transactional`][Transactional], [`@Async`][Async], [`@Cacheable`][Cacheable], or [`@Aspect`][Aspect] annotation instructs Spring to wrap the bean in a CGLIB or JDK dynamic proxy
-- The proxy intercepts the method call, runs the cross-cutting concern, then delegates to the real object
+**Use it when** access to an object needs a rule that neither the caller nor the object should contain.
+
+**Don't use it** when the caller should know about the cost. A remote call that looks like a local method invites people to call it in a loop.
+
+**In Spring** ([`SpringAopProxy`](src/main/java/com/org/pattern/structural/proxy/spring/SpringAopProxy.java)). This is how Spring's annotations work. Your class only *carries* the annotation. Spring injects a proxy that reads it and acts:
 
 ```java
 @Service
-class OrderService {
+class OrderServiceImpl implements OrderService {
 
-    @Transactional          // proxy: begin → execute → commit/rollback
+    @Transactional                                    // proxy: begin, call, commit or roll back
     public void placeOrder(String orderId) { ... }
 
-    @Async("taskExecutor")  // proxy: submit to thread pool, return CompletableFuture
-    public CompletableFuture<Void> sendConfirmation(String orderId) { ... }
+    @Async                                            // proxy: run on another thread
+    public CompletableFuture<String> processAsync(String orderId) { ... }
 
-    @Cacheable(value = "orders", key = "#orderId")  // proxy: cache hit → skip method body
-    public Order findById(String orderId) { ... }
+    @Cacheable(value = "orders", key = "#orderId")    // proxy: skip the call if cached
+    public String findOrder(String orderId) { ... }
 }
-
-// What Spring injects is NOT OrderService — it's a proxy:
-// orderService.getClass().getName()
-// → "com.example.OrderService$$SpringCGLIB$$0"
 ```
 
----
+The injected object's class is `OrderServiceImpl$$SpringCGLIB$$0`, a generated subclass. There is one proxy for all three annotations, not one each: it runs the step that belongs to the method you call. Your own [`@Aspect`](https://github.com/eclipse-aspectj/aspectj/blob/V1_9_25_1/runtime/src/main/java/org/aspectj/lang/annotation/Aspect.java) classes work through the same kind of proxy. Spring can also build it as a JDK dynamic proxy, which implements the bean's interfaces instead of extending its class; Spring Boot uses the subclass (CGLIB) by default.
 
+Two things follow, and both cause real bugs:
+
+- **The annotation needs its switch.** Without `@EnableAsync` and `@EnableCaching`, [`@Async`][Async] and [`@Cacheable`][Cacheable] do nothing, and there is no warning. Here `ProxyConfig` turns them on.
+- **Calls inside the class skip the proxy.** If `placeOrder` calls `this.findOrder(...)`, the call never leaves the real object, so there is no caching.
+
+`SpringAopProxyTest` proves the first point: it fails when `ProxyConfig` is removed.
+
+---
 <a id="behavioral-patterns"></a>
 ## <span style="color:hsl(258,80%,58%)"><a name="h-00-behavioral-patterns"><img src="images/icons/heading/README/00-behavioral-patterns.svg" height="36" align="middle" alt="Behavioral Patterns"></a></span>
 
-- Deal with **communication between objects**, defining how objects interact and distribute responsibility
-- Eleven patterns covering request routing, state change notification, algorithm selection, and more
+The eleven behavioral patterns are about who does what, and who tells whom. Most of them take a decision out of a long `if` or a tangle of references and give it to an object of its own.
 
 ---
 
 ### <span style="color:hsl(35,80%,58%)">13. Chain of Responsibility</span>
 
-**Intent:** Pass requests along a chain of handlers. Each handler either handles the request or passes it to the next handler.
+**The problem.** A support ticket may be solved by the first line, the second line or engineering. If the sender has to pick, every sender needs to know all the teams and their rules.
 
-**Analogy:** Customer support tiers — a ticket goes to L1; if unresolved, escalates to L2, then L3.
+**The idea.** Line the handlers up. The sender gives the request to the first one. Each handler either deals with it or passes it to the next.
 
-**When to use:**
-- More than one object may handle a request
-- Request handlers are unknown a priori
-- Middleware pipelines, event handling, logging filters
+**Code:** [`behavioral/chainofresponsibility`](src/main/java/com/org/pattern/behavioral/chainofresponsibility) · demo: `Level3Support.demo()`
 
-**Package:** `behavioral/chainofresponsibility`
+| Role | Class |
+|---|---|
+| Handler, knows the next one | `SupportHandler` |
+| Concrete handlers | `Level1Support`, `Level2Support`, `Level3Support` |
+| Request | `SupportTicket` |
 
-| File                                                             | Role                                               |
-|------------------------------------------------------------------|----------------------------------------------------|
-| `SupportHandler.java`                                            | Abstract handler with `setNext()` and `escalate()` |
-| `SupportTicket.java`                                             | Request object                                     |
-| `Level1Support.java`, `Level2Support.java`, `Level3Support.java` | Concrete handlers                                  |
-
-**Structure:**
+This is a ticket of severity 3 on its way through the chain:
 
 ```mermaid
 sequenceDiagram
@@ -1413,114 +969,77 @@ sequenceDiagram
     participant L1 as Level1Support
     participant L2 as Level2Support
     participant L3 as Level3Support
-
     Client->>L1: handle(ticket)
-    alt severity handled at L1
-        L1-->>Client: resolved
-    else escalate
-        L1->>L2: escalate(ticket) -> handle(ticket)
-        alt severity handled at L2
-            L2-->>Client: resolved
-        else escalate
-            L2->>L3: escalate(ticket) -> handle(ticket)
-            L3-->>Client: resolved
-        end
-    end
+    Note over L1: severity 3 is above 1
+    L1->>L2: escalate: handle(ticket)
+    Note over L2: severity 3 is above 2
+    L2->>L3: escalate: handle(ticket)
+    Note over L3: resolves the ticket
 ```
 
-- Each handler only decides two things: "can I resolve this?" and, if not, "who is next?" — it never needs to know the full chain or how many handlers follow it
-- `setNext()` returns the next handler, enabling the fluent `l1.setNext(l2).setNext(l3)` construction seen in the demo
-
-**Key implementation detail:**
 ```java
-// Fluent chaining
-Level1Support l1 = new Level1Support();
-l1.setNext(new Level2Support()).setNext(new Level3Support());
-l1.handle(ticket);
+l1.setNext(l2).setNext(l3);   // setNext returns the next handler, so calls chain
+l1.handle(new SupportTicket(3, "Data corruption in prod", 3));
 ```
 
-**Demo output:**
 ```
-L1 Support resolved ticket #1: Password reset
-L1 escalating ticket #2...
-L2 Support resolved ticket #2: Account billing issue
-L1 escalating ticket #3...
-L2 escalating ticket #3...
+L1 escalating ticket #3 (severity=3)
+L2 escalating ticket #3 (severity=3)
 L3 Engineering resolved ticket #3: Data corruption in prod
 ```
 
-**Spring Boot in Practice** — `behavioral/chainofresponsibility/spring/SpringSecurityFilterChain.java`
+A handler knows its own limit and its successor, nothing more. You can add or reorder handlers without touching the others.
 
-- Spring Security's filter chain IS Chain of Responsibility
-- Each [`Filter`][Filter] handles one concern and calls `chain.doFilter()` to pass the request forward — or short-circuits with an error response
-- Spring Cloud Gateway route filters use the same pattern at the API gateway level
+**Use it when** several handlers might take a request and the list should be easy to change.
+
+**Don't use it** when you already know who handles what. A `Map` from type to handler is faster and clearer. Also decide what happens when nobody handles the request. `SupportHandler.escalate()` prints a message at the end of the chain; without something like that, requests vanish silently.
+
+**In Spring** ([`SpringSecurityFilterChain`](src/main/java/com/org/pattern/behavioral/chainofresponsibility/spring/SpringSecurityFilterChain.java)). Spring Security's filters and Spring Cloud Gateway's route filters are chains with one difference: normally *every* filter runs, does its part and passes the request on. A filter ends the chain only to refuse:
 
 ```java
-@Bean
-public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-    return http
-        .csrf(AbstractHttpConfigurer::disable)
-        .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
-        .authorizeHttpRequests(auth -> auth
-            .requestMatchers("/public/**").permitAll()
-            .anyRequest().authenticated())
-        .build();
-    // Request path: JwtAuthFilter → UsernamePasswordAuthFilter → ExceptionTranslationFilter → endpoint
+if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+    response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Missing token");
+    return;                      // stop here: the endpoint is never reached
 }
-
-// Spring Cloud Gateway route filters — same pattern, different domain:
-// AuthFilter → RateLimitFilter → CircuitBreakerFilter → RouteFilter → downstream service
+chain.doFilter(req, res);        // pass it on
 ```
+
+This demo filter only looks for the word `Bearer` and accepts any token. A real one checks the token's signature and expiry.
 
 ---
 
 ### <span style="color:hsl(173,80%,58%)">14. Command</span>
 
-**Intent:** Encapsulate a request as an object, enabling parameterization, queuing, logging, and undo/redo.
+**The problem.** A remote control has buttons, and the user wants an undo button. If each button calls `light.turnOn()` directly, the remote must know every device, and nothing remembers what was done.
 
-**Analogy:** A smart home remote control — pressing a button executes a `Command`; pressing undo reverses the last command.
+**The idea.** Turn each action into an object with `execute()` and `undo()`. An action that is an object can be stored in a list, sent through a queue, logged or reversed.
 
-**When to use:**
-- Undo/redo functionality
-- Transaction queuing and scheduling
-- Macro recording
-- GUI button actions
+**Code:** [`behavioral/command`](src/main/java/com/org/pattern/behavioral/command) · demo: `RemoteControl.demo()`
 
-**Package:** `behavioral/command`
-
-| File                                          | Role                                            |
-|-----------------------------------------------|-------------------------------------------------|
-| `Command.java`                                | Command interface with `execute()` and `undo()` |
-| `Light.java`                                  | Receiver                                        |
-| `LightOnCommand.java`, `LightOffCommand.java` | Concrete commands                               |
-| `RemoteControl.java`                          | Invoker — maintains command history             |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Command | `Command` |
+| Concrete commands | `LightOnCommand`, `LightOffCommand` |
+| Invoker, runs commands and keeps the history | `RemoteControl` |
+| Receiver, does the work | `Light` |
 
 ```mermaid
 sequenceDiagram
     participant Client
-    participant Remote as RemoteControl
-    participant Cmd as LightOnCommand
-    participant Light
-
-    Client->>Remote: press(lightOnCommand)
-    Remote->>Cmd: execute()
-    Cmd->>Light: turnOn()
-    Remote->>Remote: history.push(command)
-
-    Client->>Remote: undoLast()
-    Remote->>Remote: history.pop()
-    Remote->>Cmd: undo()
-    Cmd->>Light: turnOff()
+    participant R as RemoteControl
+    participant C as LightOnCommand
+    participant L as Light
+    Client->>R: press(command)
+    R->>C: execute()
+    C->>L: turnOn()
+    Note over R: history.push(command)
+    Client->>R: undoLast()
+    Note over R: history.pop()
+    R->>C: undo()
+    C->>L: turnOff()
 ```
 
-- `RemoteControl` (the invoker) never references `Light` (the receiver) directly — it only knows the `Command` interface, so any new command can be added without changing the invoker
-- Each concrete command captures its receiver and the exact action, which is what makes `undo()` possible: the command remembers how to reverse itself
-
-**Key implementation detail:**
 ```java
-// Invoker stores history for undo
 public void press(Command command) {
     command.execute();
     history.push(command);
@@ -1528,533 +1047,394 @@ public void press(Command command) {
 
 public void undoLast() {
     if (!history.isEmpty()) {
-        history.pop().undo();
+        Command last = history.pop();
+        System.out.print("Undo -> ");
+        last.undo();
     }
 }
 ```
 
-**Demo output:**
-```
-Living Room light: ON
-Bedroom light: ON
-Living Room light: OFF
--- Undo --
-Undo -> Living Room light: ON
-Undo -> Bedroom light: OFF
-```
+`RemoteControl` never mentions `Light`. A command for a fan or a door needs no change here.
+
+One simplification to know about: `LightOnCommand.undo()` always switches the light off, even if it was already on before the command. A strict undo stores the old state in `execute()` and restores that.
+
+**Use it when** you need undo, a queue, a schedule or a log of actions.
+
+**Don't use it** when an action is only called and then forgotten. A method call or a `Runnable` does that without a class per action.
 
 ---
 
 ### <span style="color:hsl(310,80%,58%)">15. Iterator</span>
 
-**Intent:** Provide a way to **sequentially access** elements of a collection without exposing its internal representation.
+**The problem.** A collection of books should let callers go through it. If it hands out its internal list, callers can change that list, and you can never store the books in another way.
 
-**Analogy:** A library catalog that can be traversed forward or in reverse, regardless of how books are stored internally.
+**The idea.** Hand out a small object that knows the current position and has two methods: `hasNext()` and `next()`. The caller moves through the books without seeing how they are stored.
 
-**When to use:**
-- Uniform traversal over different collection types
-- Multiple simultaneous traversals needed
-- Supporting different traversal strategies (forward, reverse, filtered)
+**Code:** [`behavioral/iterator`](src/main/java/com/org/pattern/behavioral/iterator) · demo: `BookCollection.demo()`
 
-**Package:** `behavioral/iterator`
+| Role | Class |
+|---|---|
+| Aggregate, creates iterators | `BookCollection`, which implements [`Iterable<Book>`][Iterable] |
+| Iterator | the object returned by `iterator()` or `reverseIterator()` |
+| Element | `Book` |
 
-| File                  | Role                                                                                        |
-|-----------------------|---------------------------------------------------------------------------------------------|
-| `Book.java`           | Element type                                                                                |
-| `BookCollection.java` | Aggregate — implements [`Iterable<Book>`][Iterable], provides forward and reverse iterators |
+`iterator()` returns the list's own iterator. `reverseIterator()` is written out, so you can see what an iterator is:
 
-**Structure:**
-
-```mermaid
-classDiagram
-    class Iterable~Book~ { <<interface>> }
-    class BookCollection {
-        -List~Book~ books
-        +addBook(Book) void
-        +iterator() Iterator~Book~
-        +reverseIterator() Iterator~Book~
-    }
-    class Book {
-        -String title
-        -String author
-        -int year
-    }
-    Iterable <|.. BookCollection
-    BookCollection o--> Book
-```
-
-- `BookCollection` implements `java.lang.Iterable<Book>`, so it plugs directly into Java's for-each syntax while hiding the underlying [`ArrayList<Book>`][ArrayList]
-- `reverseIterator()` returns a second, independent traversal strategy over the same backing list, demonstrating that a single aggregate can expose multiple iteration orders without exposing its storage
-
-**Key implementation detail:**
 ```java
-// Standard iterator — works with for-each
-for (Book book : library) { ... }
+public Iterator<Book> reverseIterator() {
+    return new Iterator<>() {
+        private int next = books.size() - 1;      // the position lives here, not in the collection
 
-// Custom reverse iterator
-var iter = library.reverseIterator();
-while (iter.hasNext()) { System.out.println(iter.next()); }
+        @Override
+        public boolean hasNext() {
+            return next >= 0;
+        }
+
+        @Override
+        public Book next() {
+            if (!hasNext()) throw new NoSuchElementException();
+            return books.get(next--);
+        }
+    };
+}
 ```
+
+Because each iterator keeps its own position, several loops can run over the same collection without disturbing each other. And because `BookCollection` is `Iterable`, the for-each loop works:
+
+```java
+for (Book book : library) { ... }
+```
+
+**Use it when** you write your own collection, or read something too big to load at once, such as the pages of a remote API.
+
+**Don't use it** by hand when a Java collection does the job. `List`, `Set` and `Stream` already have it, and since Java 21 a list also has `reversed()`.
 
 ---
 
 ### <span style="color:hsl(88,80%,58%)">16. Mediator</span>
 
-**Intent:** Define an object that encapsulates how a set of objects interact. Reduces direct references between objects, promoting loose coupling.
+**The problem.** In a group chat, everyone talks to everyone. If each user holds references to all the others, ten users need ninety references, and each new user changes all of them.
 
-**Analogy:** A chat room — users don't send messages directly to each other; they send through the `ChatRoom` mediator, which dispatches to all other participants.
+**The idea.** Put one object in the middle. Users know only the chat room, and the chat room knows the users.
 
-**When to use:**
-- Many-to-many interactions between objects lead to tight coupling
-- Air traffic control systems
-- UI forms where fields interact
+**Code:** [`behavioral/mediator`](src/main/java/com/org/pattern/behavioral/mediator) · demo: `ChatRoom.demo()`
 
-**Package:** `behavioral/mediator`
-
-| File                | Role               |
-|---------------------|--------------------|
-| `ChatMediator.java` | Mediator interface |
-| `ChatRoom.java`     | Concrete mediator  |
-| `ChatUser.java`     | Abstract colleague |
-| `ConcreteUser.java` | Concrete colleague |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Mediator | `ChatMediator` |
+| Concrete mediator | `ChatRoom` |
+| Colleague | `ChatUser` |
+| Concrete colleague | `ConcreteUser` |
 
 ```mermaid
 sequenceDiagram
-    participant Alice as ConcreteUser(Alice)
+    participant Alice as Alice (ConcreteUser)
     participant Room as ChatRoom
-    participant Bob as ConcreteUser(Bob)
-    participant Carol as ConcreteUser(Carol)
-
-    Alice->>Room: send("Hello everyone!")
-    Room->>Room: sendMessage(msg, sender=Alice)
-    Room->>Bob: receive(msg, "Alice")
-    Room->>Carol: receive(msg, "Alice")
+    participant Bob as Bob (ConcreteUser)
+    participant Carol as Carol (ConcreteUser)
+    Note over Alice: send("Hello everyone!")
+    Alice->>Room: sendMessage("Hello everyone!", alice)
+    Room->>Bob: receive("Hello everyone!", "Alice")
+    Room->>Carol: receive("Hello everyone!", "Alice")
 ```
 
-- `ConcreteUser` instances never hold references to each other — only to the shared `ChatMediator` — collapsing what would be N² direct relationships into N relationships with a single mediator
-- `ChatRoom.sendMessage()` filters the sender out of the broadcast (`users.stream().filter(u -> u != sender)`), so a user never receives its own message back
-
-**Key implementation detail:**
 ```java
-// ChatRoom dispatches to everyone except the sender
 @Override
 public void sendMessage(String message, ChatUser sender) {
     users.stream()
-         .filter(u -> u != sender)
-         .forEach(u -> u.receive(message, sender.getName()));
+            .filter(u -> u != sender)                              // not back to the sender
+            .forEach(u -> u.receive(message, sender.getName()));
 }
 ```
 
-**Demo output:**
-```
-[Alice] sends: Hello everyone!
-[Bob] received from [Alice]: Hello everyone!
-[Carol] received from [Alice]: Hello everyone!
-[Bob] sends: Hi Alice!
-[Alice] received from [Bob]: Hi Alice!
-[Carol] received from [Bob]: Hi Alice!
-```
+Rules about the conversation, such as muting a user, now have one obvious place.
+
+**Use it when** many objects react to each other and nobody can follow who calls whom any more. Form fields that switch each other on and off are the classic case.
+
+**Don't use it** for two or three objects. And watch its size: a mediator that takes over the work of its colleagues becomes the class that does everything.
 
 ---
 
 ### <span style="color:hsl(225,80%,58%)">17. Memento</span>
 
-**Intent:** Capture and externalize an object's internal state so it can be restored later, **without violating encapsulation**.
+**The problem.** A text editor needs undo, so something must save old versions of its content and cursor. If the history class reads and writes those fields itself, they are no longer private, and every new field in the editor breaks the history.
 
-**Analogy:** Text editor undo — each save captures a `EditorMemento`; undo pops the stack and restores the previous state.
+**The idea.** Let the editor write its state into a sealed snapshot and read it back later. The history keeps the snapshots but can't look inside.
 
-**When to use:**
-- Undo/redo in editors
-- Transaction rollback
-- Game save states
-- Snapshot-based debugging
+**Code:** [`behavioral/memento`](src/main/java/com/org/pattern/behavioral/memento) · demo: `EditorHistory.demo()`
 
-**Package:** `behavioral/memento`
-
-| File                 | Role                                            |
-|----------------------|-------------------------------------------------|
-| `EditorMemento.java` | Memento — stores `content` and `cursorPosition` |
-| `TextEditor.java`    | Originator — creates and restores mementos      |
-| `EditorHistory.java` | Caretaker — manages the undo stack              |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Originator, creates and restores snapshots | `TextEditor` |
+| Memento, the snapshot | `TextEditor.EditorMemento` |
+| Caretaker, stores snapshots | `EditorHistory` |
 
 ```mermaid
 sequenceDiagram
     participant Client
-    participant Editor as TextEditor (Originator)
-    participant History as EditorHistory (Caretaker)
-    participant Memento as EditorMemento
-
-    Client->>Editor: type("Hello")
-    Client->>Editor: save()
-    Editor->>Memento: new EditorMemento(content, cursor)
-    Editor-->>History: push(memento)
-
-    Client->>Editor: type(", World")
-    Client->>Editor: save()
-    Editor-->>History: push(memento)
-
-    Client->>History: pop()
-    History-->>Client: memento
-    Client->>Editor: restore(memento)
-    Editor->>Editor: content = memento.getContent()
+    participant E as TextEditor
+    participant H as EditorHistory
+    Client->>E: type("Hello")
+    Client->>E: save()
+    E-->>Client: memento
+    Client->>H: push(memento)
+    Client->>E: type(", World")
+    Client->>H: pop()
+    H-->>Client: memento
+    Client->>E: restore(memento)
+    Note over E: content is "Hello" again
 ```
 
-- `EditorHistory` (caretaker) stores `EditorMemento` objects on a [`Deque`][Deque] but never reads or modifies their fields — it only knows how to `push()`/`pop()`, which is what preserves `TextEditor`'s encapsulation
-- Only `TextEditor` (the originator) can create (`save()`) or apply (`restore()`) a memento, since `EditorMemento`'s fields are only accessible to it
+The snapshot is a nested class whose members are all private. In Java the enclosing class may read them, and nobody else:
 
-**Key implementation detail:**
 ```java
-// Originator creates and restores from memento without exposing internals
 public EditorMemento save() {
     return new EditorMemento(content, cursorPosition);
 }
 
 public void restore(EditorMemento memento) {
-    this.content = memento.getContent();
-    this.cursorPosition = memento.getCursorPosition();
+    this.content = memento.content;
+    this.cursorPosition = memento.cursorPosition;
+}
+
+public static final class EditorMemento {
+    private final String content;
+    private final int cursorPosition;
+
+    private EditorMemento(String content, int cursorPosition) { ... }
 }
 ```
 
-**Demo output:**
-```
-After 'Hello': Editor{content='Hello', cursor=5}
-After ', World': Editor{content='Hello, World', cursor=12}
-After '!!!': Editor{content='Hello, World!!!', cursor=15}
-Undo -> Editor{content='Hello, World', cursor=12}
-Undo -> Editor{content='Hello', cursor=5}
-```
+**Memento or command?** Both give you undo. A memento stores the *state* before a change; a [command](#14-command) stores the *action* and how to reverse it. Mementos are simpler and take more memory.
+
+**Use it when** you must be able to return to an earlier state and that state should stay private.
+
+**Don't use it** when snapshots are large and frequent. Store the changes instead. If the state contains mutable objects, copy them into the snapshot, or it will change along with the original.
 
 ---
 
 ### <span style="color:hsl(3,80%,58%)">18. Observer</span>
 
-**Intent:** Define a one-to-many dependency so that when one object changes state, all its dependents are notified and updated automatically.
+**The problem.** When a stock price changes, traders want to know. If they keep asking, most of the questions are wasted. If the market calls each trader's class directly, the market has to change for each new kind of listener.
 
-**Analogy:** Stock market — traders subscribe to a stock's price feed; when the price changes, all subscribed traders are notified.
+**The idea.** Let interested objects sign up through a small interface. When something happens, the subject calls everyone on the list, without knowing who they are.
 
-**When to use:**
-- Event-driven architectures
-- MVC — model notifies views of changes
-- Message brokers, reactive programming
-- Spring [`ApplicationEvent`][ApplicationEvent] system
+**Code:** [`behavioral/observer`](src/main/java/com/org/pattern/behavioral/observer) · demo: `StockTrader.demo()`
 
-**Package:** `behavioral/observer`
-
-| File                 | Role                                                   |
-|----------------------|--------------------------------------------------------|
-| `StockObserver.java` | Observer interface                                     |
-| `StockMarket.java`   | Subject — maintains subscriber list, publishes changes |
-| `StockTrader.java`   | Concrete observer                                      |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Subject, keeps the list and notifies | `StockMarket` |
+| Observer | `StockObserver` |
+| Concrete observer | `StockTrader` |
 
 ```mermaid
 sequenceDiagram
-    participant Market as StockMarket (Subject)
-    participant Alice as StockTrader(Alice)
-    participant Bob as StockTrader(Bob)
-
-    Alice->>Market: subscribe(this)
-    Bob->>Market: subscribe(this)
-
-    Market->>Market: setPrice(183.50)
-    Market->>Alice: onPriceChanged(symbol, price, change)
-    Market->>Bob: onPriceChanged(symbol, price, change)
-    Bob-->>Bob: ALERT if |change| significant
+    participant Client
+    participant M as StockMarket
+    participant A as Alice (StockTrader)
+    participant B as Bob (StockTrader)
+    Client->>M: subscribe(alice)
+    Client->>M: subscribe(bob)
+    Client->>M: setPrice(183.50)
+    M->>A: onPriceChanged("AAPL", 183.50, +3.50)
+    M->>B: onPriceChanged("AAPL", 183.50, +3.50)
+    Client->>M: unsubscribe(bob)
+    Client->>M: setPrice(190.00)
+    M->>A: onPriceChanged("AAPL", 190.00, +6.50)
 ```
 
-- `StockMarket` only depends on the `StockObserver` interface, never on `StockTrader` directly — new observer types can subscribe without any change to the subject
-- `setPrice()` computes the delta once, then fans it out to every subscriber via `notifyObservers()`, so all observers see a consistent view of the same price change
-
-**Key implementation detail:**
 ```java
 public void setPrice(double newPrice) {
     double change = newPrice - price;
     this.price = newPrice;
+    notifyObservers(change);
+}
+
+private void notifyObservers(double change) {
     observers.forEach(o -> o.onPriceChanged(symbol, price, change));
 }
 ```
 
-**Demo output:**
-```
-[Alice] AAPL price: $183.50 (+3.50)
-[Bob] AAPL price: $183.50 (+3.50)
-  *** ALERT: significant move of 3.50!
-[Alice] AAPL price: $175.00 (-8.50)
-  *** ALERT: significant move of -8.50!
--- Bob unsubscribes --
-[Alice] AAPL price: $190.00 (+15.00)
-  *** ALERT: significant move of 15.00!
-```
+The list is a `CopyOnWriteArrayList`, because an observer may well unsubscribe *while* it is being notified. With an `ArrayList`, that ends in a `ConcurrentModificationException`.
 
-**Spring Boot in Practice** — `behavioral/observer/spring/SpringApplicationEventObserver.java`
+**Use it when** one change interests several objects, and the list of those objects changes.
 
-- Spring's `ApplicationEvent` / [`@EventListener`][EventListener] IS the Observer pattern
-- Publishers have zero knowledge of their listeners — adding a new listener requires no change to the publisher
-- Spring Cloud Bus extends this across services via Kafka/RabbitMQ
+**Don't use it** when the steps must happen in a certain order or all succeed together. Call them directly, so that a reader can see the sequence. And remember to unsubscribe: the subject's list keeps every observer in memory.
+
+**In Spring** ([`SpringApplicationEventObserver`](src/main/java/com/org/pattern/behavioral/observer/spring/SpringApplicationEventObserver.java)). Spring keeps the list for you. A service publishes an event, and every method with [`@EventListener`][EventListener] for that type is called:
 
 ```java
-// Subject — publishes events
-@Service class OrderService {
-    @Autowired ApplicationEventPublisher publisher;
+// OrderService, the subject
+publisher.publishEvent(new OrderPlacedEvent(this, orderId, customerId));
 
-    public void placeOrder(String orderId) {
-        // ... persist order ...
-        publisher.publishEvent(new OrderPlacedEvent(this, orderId, customerId));
-    }
-}
-
-// Observer A — reacts asynchronously, no coupling to OrderService
-@Component class EmailListener {
-    @Async @EventListener
-    public void onOrderPlaced(OrderPlacedEvent e) { sendEmail(e.getCustomerId()); }
-}
-
-// Observer B — another independent listener
-@Component class InventoryListener {
-    @EventListener
-    public void onOrderPlaced(OrderPlacedEvent e) { reserveStock(e.getOrderId()); }
-}
-
-// Built-in Spring events:
-@EventListener(ApplicationReadyEvent.class)
-public void onReady() { /* app fully started */ }
-
-// Spring Cloud Bus — cross-service observer over Kafka/RabbitMQ:
-// publisher.publishEvent(new RefreshRemoteApplicationEvent(...))
-// → sent to message broker → ALL service instances refresh their @RefreshScope beans
+// EmailNotificationListener, an observer; InventoryListener is another
+@EventListener
+public void onOrderPlaced(OrderPlacedEvent event) { ... }
 ```
+
+By default, listeners run **on the publisher's thread, one after another**. A slow listener slows down `placeOrder`, and an exception in a listener reaches it. Add [`@Async`][Async] to a listener that shouldn't hold up the caller.
+
+Events stay inside one application. Spring Cloud Bus sends them to other instances through Kafka or RabbitMQ.
 
 ---
 
 ### <span style="color:hsl(140,80%,58%)">19. State</span>
 
-**Intent:** Allow an object to alter its behavior when its internal state changes. The object will appear to change its class.
+**The problem.** What a traffic light does next depends on its colour. The first version is an `if` on the colour. Then every method gets the same `if`, and a new colour means finding all of them.
 
-**Analogy:** A traffic light — its behavior (what to show next) depends on its current color (state).
+**The idea.** Make each state a class that contains the behaviour for that state. The light holds its current state object and passes the call to it. To change state, it swaps the object.
 
-**When to use:**
-- Object behavior depends on its state and must change at runtime
-- Large conditional statements based on object state
-- Order lifecycle, vending machine states, TCP connection states
+**Code:** [`behavioral/state`](src/main/java/com/org/pattern/behavioral/state) · demo: `TrafficLight.demo()`
 
-**Package:** `behavioral/state`
-
-| File                                                   | Role                                          |
-|--------------------------------------------------------|-----------------------------------------------|
-| `TrafficLightState.java`                               | State interface                               |
-| `RedState.java`, `GreenState.java`, `YellowState.java` | Concrete states                               |
-| `TrafficLight.java`                                    | Context — delegates behavior to current state |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Context | `TrafficLight` |
+| State | `TrafficLightState` |
+| Concrete states | `RedState`, `GreenState`, `YellowState` |
 
 ```mermaid
 stateDiagram-v2
-    [*] --> RED
-    RED --> GREEN: handle() [RedState]
-    GREEN --> YELLOW: handle() [GreenState]
-    YELLOW --> RED: handle() [YellowState]
+    direction LR
+    [*] --> RedState
+    RedState --> GreenState: change()
+    GreenState --> YellowState: change()
+    YellowState --> RedState: change()
 ```
 
-- `TrafficLight.change()` doesn't contain any conditional logic about colors — it simply calls `state.handle(this)` and lets the **current state object** decide both what happens now and what the next state is
-- Each concrete state (`RedState`, `GreenState`, `YellowState`) calls `light.setState(new NextState())` at the end of `handle()`, so the transition table lives inside the states themselves rather than in the context
-
-**Key implementation detail:**
 ```java
-// Context delegates all behavior to its current state
+// TrafficLight: no colours, no conditions
 public void change() {
-    state.handle(this); // state transitions itself
+    state.handle(this);
 }
 
-// Each state knows its successor
-public class GreenState implements TrafficLightState {
-    public void handle(TrafficLight light) {
-        System.out.println("GREEN: Go! Switching to YELLOW.");
-        light.setState(new YellowState());
-    }
+// GreenState: does its work and names the next state
+@Override
+public void handle(TrafficLight light) {
+    System.out.println("GREEN: Go! Switching to YELLOW.");
+    light.setState(new YellowState());
 }
 ```
 
-**Demo output:**
-```
-Initial: RED
-RED: Stop! Switching to GREEN.
-GREEN: Go! Switching to YELLOW.
-YELLOW: Caution! Switching to RED.
-...
+**Use it when** several methods behave differently depending on the same status field.
+
+**Don't use it** for two states and one method; an `if` is easier to read. When the states only form a table ("in state A, event X leads to B"), an enum or a map shows the whole table at a glance, while state classes spread it over many files.
+
+**In Spring** ([`SpringStateMachineDemo`](src/main/java/com/org/pattern/behavioral/state/spring/SpringStateMachineDemo.java)). The example runs an order through its life with hand-written state classes:
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> PENDING
+    PENDING --> PAID: PAY
+    PAID --> PROCESSING: START_PROCESSING
+    PROCESSING --> SHIPPED: SHIP
+    SHIPPED --> DELIVERED: DELIVER
+    PENDING --> CANCELLED: CANCEL
+    PAID --> CANCELLED: CANCEL
 ```
 
-**Spring Boot in Practice** — `behavioral/state/spring/SpringStateMachineDemo.java`
+An event that a state doesn't accept leaves the order where it is. `SHIP` in `PAID`, for example, only prints `[PAID] invalid event: SHIP`.
 
-- Spring State Machine (`spring-statemachine`) implements State pattern declaratively
-- Manages order lifecycle, workflow approvals, or any multi-step process with guards and transition actions
-- States and transitions are defined in configuration classes, not scattered across business logic
+The Spring Statemachine library describes the same thing as configuration, one line per arrow:
 
 ```java
-@Configuration @EnableStateMachine
-public class OrderStateMachineConfig
-        extends StateMachineConfigurerAdapter<OrderState, OrderEvent> {
-
-    @Override
-    public void configure(StateMachineStateConfigurer<OrderState, OrderEvent> states) {
-        states.withStates()
-            .initial(OrderState.PENDING)
-            .end(OrderState.DELIVERED).end(OrderState.CANCELLED)
-            .states(EnumSet.allOf(OrderState.class));
-    }
-
-    @Override
-    public void configure(StateMachineTransitionConfigurer<OrderState, OrderEvent> transitions) {
-        transitions
-            .withExternal().source(PENDING).target(PAID).event(PAY).action(sendReceipt())
-            .and()
-            .withExternal().source(PAID).target(PROCESSING).event(START_PROCESSING)
-            .and()
-            .withExternal().source(PROCESSING).target(SHIPPED).event(SHIP)
-            .and()
-            .withExternal().source(SHIPPED).target(DELIVERED).event(DELIVER);
-    }
-}
-
-// Usage
-stateMachine.sendEvent(OrderEvent.PAY);         // PENDING → PAID
-stateMachine.sendEvent(OrderEvent.SHIP);        // PAID → PROCESSING → SHIPPED
+transitions
+    .withExternal().source(PENDING).target(PAID).event(PAY)
+    .and()
+    .withExternal().source(PAID).target(PROCESSING).event(START_PROCESSING);
 ```
+
+It is not a dependency here, and think before you add it: its open-source line ended with 4.0.x, which is built on Spring Framework 6.2, not on Boot 4 (as of 2026).
 
 ---
 
 ### <span style="color:hsl(278,80%,58%)">20. Strategy</span>
 
-**Intent:** Define a family of algorithms, encapsulate each one, and make them interchangeable. Lets the algorithm vary independently from the clients that use it.
+**The problem.** There are several ways to do one job: sort with one algorithm or another, pay by card or by PayPal. With a `switch` inside the class, every new way means changing and retesting that class.
 
-**Analogy:** Choosing a sorting algorithm at runtime — `BubbleSort` for small arrays, `QuickSort` for general use, `MergeSort` for stable sorts.
+**The idea.** Put each way in its own class behind a common interface. The class that needs the job done holds one of them and doesn't care which.
 
-**When to use:**
-- Multiple variants of an algorithm
-- Replacing conditionals that select behavior
-- Payment processing strategies, compression algorithms, validation rules
+**Code:** [`behavioral/strategy`](src/main/java/com/org/pattern/behavioral/strategy) · demo: `Sorter.demo()`
 
-**Package:** `behavioral/strategy`
-
-| File                      | Role                            |
-|---------------------------|---------------------------------|
-| `SortStrategy.java`       | Strategy interface              |
-| `BubbleSortStrategy.java` | Concrete strategy               |
-| `QuickSortStrategy.java`  | Concrete strategy               |
-| `MergeSortStrategy.java`  | Concrete strategy               |
-| `Sorter.java`             | Context — uses a `SortStrategy` |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Context | `Sorter` |
+| Strategy | `SortStrategy` |
+| Concrete strategies | `BubbleSortStrategy`, `QuickSortStrategy`, `MergeSortStrategy` |
 
 ```mermaid
 classDiagram
-    class SortStrategy { <<interface>> +sort(int[] array) void +getName() String }
-    class BubbleSortStrategy
-    class QuickSortStrategy
-    class MergeSortStrategy
     class Sorter {
         -SortStrategy strategy
         +setStrategy(SortStrategy) void
         +sort(int[] array) void
     }
+    class SortStrategy {
+        <<interface>>
+        +sort(int[] array) void
+        +getName() String
+    }
+    Sorter o--> SortStrategy : delegates to
     SortStrategy <|.. BubbleSortStrategy
     SortStrategy <|.. QuickSortStrategy
     SortStrategy <|.. MergeSortStrategy
-    Sorter o--> SortStrategy : delegates to
 ```
 
-- `Sorter` (the context) holds a `SortStrategy` reference and delegates `sort()` to it — swapping algorithms at runtime is a single `setStrategy()` call, with zero changes to `Sorter` itself
-- Each concrete strategy (`BubbleSortStrategy`, `QuickSortStrategy`, `MergeSortStrategy`) is fully interchangeable because they all satisfy the same `sort(int[])` contract, regardless of internal algorithmic complexity
-
-**Key implementation detail:**
 ```java
-// Strategy can be swapped at runtime
 Sorter sorter = new Sorter(new BubbleSortStrategy());
-sorter.sort(data);
+sorter.sort(data1);
 
-sorter.setStrategy(new QuickSortStrategy());
-sorter.sort(data);
+sorter.setStrategy(new QuickSortStrategy());   // same Sorter, different algorithm
+sorter.sort(data2);
 ```
 
-**Demo output:**
-```
-Using: BubbleSort
-BubbleSort result: [1, 2, 3, 5, 8, 9]
-Using: QuickSort
-QuickSort result: [1, 2, 3, 5, 8, 9]
-Using: MergeSort
-MergeSort result: [1, 2, 3, 5, 8, 9]
-```
+**Strategy or state?** The classes look the same. In Strategy, someone *outside* chooses, and the strategies don't know each other. In [State](#19-state), the states *themselves* move the object from one to the next.
 
-**Spring Boot in Practice** — `behavioral/strategy/spring/SpringConditionalStrategy.java`
+**Use it when** there are several ways to do the same job and the choice is made at runtime or by configuration.
 
-- Spring uses Strategy in two ways: selecting an implementation at startup via [`@Conditional`][Conditional], or injecting ALL implementations as [`List<T>`][List] and selecting at runtime by type
-- The runtime selection approach (inject all, pick by key) is the most flexible and common in enterprise Spring code
+**Don't use it** for one way that might someday become two. And if a strategy is a single small function, pass a lambda: `list.sort(comparator)` is this pattern without extra classes.
+
+**In Spring** ([`SpringConditionalStrategy`](src/main/java/com/org/pattern/behavioral/strategy/spring/SpringConditionalStrategy.java)). The choice can be made in two places.
+
+*For each request:* inject all implementations as a list and pick one by its key. A new payment type is one new bean:
 
 ```java
-// Runtime strategy selection — inject all implementations, pick by key
-@Service
-class PaymentService {
-    private final Map<String, PaymentStrategy> strategies;
-
-    // Spring injects ALL PaymentStrategy beans automatically
-    public PaymentService(List<PaymentStrategy> list) {
-        this.strategies = list.stream()
-            .collect(Collectors.toMap(PaymentStrategy::getType, s -> s));
-    }
-
-    public String pay(String type, double amount) {
-        return strategies.get(type).pay(amount);  // select strategy at runtime
-    }
+public PaymentService(List<PaymentStrategy> strategyList) {      // Spring passes in every one
+    this.strategies = strategyList.stream()
+            .collect(Collectors.toMap(PaymentStrategy::getType, Function.identity()));
 }
 
-// Startup-time strategy selection via @ConditionalOnProperty:
-@Bean @ConditionalOnProperty(name = "cache.strategy", havingValue = "redis")
-public CacheManager redisCacheManager(RedisConnectionFactory cf) { ... }
-
-@Bean @ConditionalOnProperty(name = "cache.strategy", havingValue = "caffeine", matchIfMissing = true)
-public CacheManager caffeineCacheManager() { ... }
-
-// Spring Security auth strategies — tried in order, first success wins:
-http.authenticationProvider(jwtProvider)
-    .authenticationProvider(ldapProvider)
-    .authenticationProvider(daoProvider);
+public String processPayment(String type, double amount) {
+    PaymentStrategy strategy = strategies.get(type.toUpperCase());
+    if (strategy == null) throw new IllegalArgumentException("Unknown payment type: " + type);
+    return strategy.pay(amount);
+}
 ```
+
+*Once, at startup:* [`@ConditionalOnProperty`][ConditionalOnProperty] or [`@Profile`][Profile] decides which bean exists at all. In the example, `cache.strategy=redis` creates one bean, and `caffeine` or no setting at all creates the other.
 
 ---
 
 ### <span style="color:hsl(55,80%,50%)">21. Template Method</span>
 
-**Intent:** Define the **skeleton of an algorithm** in a base class, deferring some steps to subclasses. Subclasses redefine certain steps without changing the algorithm's structure.
+**The problem.** Reading a CSV file and reading a PDF go through the same steps: extract, parse, analyse, report. Only two of the steps differ. Two separate classes copy the rest, and the copies drift apart.
 
-**Analogy:** A data mining pipeline — extract, parse, analyze, report. The structure is always the same; what changes per format (CSV vs PDF) are the `extractData` and `parseData` steps.
+**The idea.** Write the order of the steps once, in a method of the base class, and leave the varying steps to subclasses.
 
-**When to use:**
-- Multiple classes share the same algorithm structure but differ in certain steps
-- Preventing code duplication in related classes
-- Frameworks that define invariant parts and let users hook into specific steps
+**Code:** [`behavioral/templatemethod`](src/main/java/com/org/pattern/behavioral/templatemethod) · demo: `PdfDataMiner.demo()`
 
-**Package:** `behavioral/templatemethod`
-
-| File                | Role                                                           |
-|---------------------|----------------------------------------------------------------|
-| `DataMiner.java`    | Abstract class with `mine()` template method                   |
-| `CsvDataMiner.java` | Overrides `extractData` and `parseData` for CSV                |
-| `PdfDataMiner.java` | Overrides `extractData`, `parseData`, and `sendReport` for PDF |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Abstract class with the template method `mine()` | `DataMiner` |
+| Concrete classes | `CsvDataMiner`, `PdfDataMiner` |
 
 ```mermaid
 classDiagram
     class DataMiner {
         <<abstract>>
         +mine(String path) void
-        #extractData(String path) String*
-        #parseData(String rawData) String*
+        #extractData(String path)* String
+        #parseData(String rawData)* String
         #analyzeData(String data) String
         #sendReport(String analysis) void
     }
@@ -2069,256 +1449,184 @@ classDiagram
     }
     DataMiner <|-- CsvDataMiner
     DataMiner <|-- PdfDataMiner
-    note for DataMiner "mine() is final -\nalgorithm skeleton\ncannot be altered"
 ```
 
-- `mine()` is declared `final` — subclasses are structurally prevented from changing the sequence of steps (extract → parse → analyze → report), only the individual step implementations
-- `analyzeData()` and `sendReport()` have sensible defaults in the base class ("hook" steps), while `extractData()`/`parseData()` are abstract ("must-override" steps) — `PdfDataMiner` shows a subclass overriding both a required step and a hook (`sendReport`, to email instead of print)
-
-**Key implementation detail:**
 ```java
-// Template method — final prevents subclasses from altering the algorithm structure
-public final void mine(String path) {
-    String rawData = extractData(path);   // abstract — must override
-    String parsed  = parseData(rawData);  // abstract — must override
-    String analysis = analyzeData(parsed); // has default, can override
-    sendReport(analysis);                  // has default, can override
+public final void mine(String path) {          // final: nobody changes the order
+    String rawData = extractData(path);        // abstract: every subclass must write it
+    String parsedData = parseData(rawData);    // abstract
+    String analysis = analyzeData(parsedData); // has a default, may be overridden
+    sendReport(analysis);                      // has a default; PdfDataMiner overrides it
 }
 ```
 
-**Demo output:**
-```
-CSV: Reading file data.csv
-CSV: Parsing comma-separated data
-Report: Analysis of [parsed-csv-rows]: found 42 patterns
+A step with a default that subclasses *may* override is called a **hook**.
 
-PDF: Extracting text from report.pdf
-PDF: Parsing PDF structure
-PDF Report (emailed): Analysis of [parsed-pdf-text]: found 42 patterns
-```
+**Use it when** several classes follow the same steps and differ only in some of them.
 
-**Spring Boot in Practice** — `behavioral/templatemethod/spring/SpringTemplateMethod.java`
+**Don't use it** when the steps vary independently of each other. A class can only extend one base class, so combinations don't work. Pass the varying steps in as objects instead, which is [Strategy](#20-strategy).
 
-- Every Spring `*Template` class defines an algorithm skeleton (connection, error handling, resource cleanup) and lets you provide only the variable step (SQL, URL, message)
-- This pattern eliminates the most common source of bugs: forgetting to close connections or roll back transactions
+**In Spring** ([`SpringTemplateMethod`](src/main/java/com/org/pattern/behavioral/templatemethod/spring/SpringTemplateMethod.java)). The form with subclasses is alive in `OncePerRequestFilter`: it makes sure that a filter runs once per request, and you write `doFilterInternal()`.
+
+The `*Template` classes keep the idea but drop the subclass. The fixed steps are in the template, and you pass the varying step in as a lambda, a **callback**:
 
 ```java
-// JdbcTemplate — you provide SQL + RowMapper; Spring handles everything else
-List<Order> orders = jdbcTemplate.query(
-    "SELECT * FROM orders WHERE status = ?",
-    (rs, rowNum) -> new Order(rs.getLong("id"), rs.getString("status")),
-    "ACTIVE"
-);
+RowMapper<String> mapper = (rs, rowNum) -> rs.getString("order_id");   // the only step that is yours
 
-// TransactionTemplate — you provide the business logic lambda
-transactionTemplate.execute(status -> {
-    orderRepo.save(order);        // variable step
-    inventoryRepo.reduce(order);  // variable step
-    return order.getId();
-    // Spring handles: begin, commit, rollback, connection cleanup
-});
-
-// RestTemplate — you provide URL + return type
-String response = restTemplate.getForObject(
-    "https://api.example.com/orders/{id}", String.class, orderId
-);
-
-// Spring Cloud OpenFeign wraps the same pattern declaratively:
-@FeignClient(name = "order-service")
-interface OrderClient {
-    @GetMapping("/orders/{id}")
-    Order findById(@PathVariable String id);  // no boilerplate needed
-}
+List<String> orders = jdbc.query(
+        "SELECT order_id FROM orders WHERE status = ?", mapper, "ACTIVE");
 ```
+
+[`JdbcTemplate`][JdbcTemplate] opens the connection, runs the statement, translates the exceptions and closes everything, also when something fails. [`TransactionTemplate`][TransactionTemplate] does the same around a transaction, and [`JmsTemplate`][JmsTemplate] around a messaging session.
 
 ---
 
 ### <span style="color:hsl(193,80%,58%)">22. Visitor</span>
 
-**Intent:** Represent an operation to be performed on elements of an object structure. Visitor lets you define a new operation **without changing** the classes of the elements on which it operates.
+**The problem.** You have circles, rectangles and triangles, and keep needing new operations on them: area, perimeter, export. Adding each one as a method means changing every shape class every time, and the shapes fill up with things that have little to do with being a shape.
 
-**Analogy:** Computing area and perimeter for shapes — instead of adding `computeArea()` and `computePerimeter()` to each shape class, visitors encapsulate these operations externally.
+**The idea.** Turn it round. Each *operation* becomes a class with one method per shape. The shapes get a single method, `accept`, which lets an operation in.
 
-**When to use:**
-- Many distinct and unrelated operations need to be performed on an object structure
-- The object structure rarely changes but you often need to add new operations
-- AST traversal in compilers, tax calculation systems, document export
+**Code:** [`behavioral/visitor`](src/main/java/com/org/pattern/behavioral/visitor) · demo: `PerimeterCalculatorVisitor.demo()`
 
-**Package:** `behavioral/visitor`
-
-| File                                             | Role                                          |
-|--------------------------------------------------|-----------------------------------------------|
-| `ShapeVisitor.java`                              | Visitor interface                             |
-| `VisitableShape.java`                            | Element interface with `accept(ShapeVisitor)` |
-| `Circle.java`, `Rectangle.java`, `Triangle.java` | Concrete elements                             |
-| `AreaCalculatorVisitor.java`                     | Concrete visitor                              |
-| `PerimeterCalculatorVisitor.java`                | Concrete visitor                              |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Visitor, one method per shape | `ShapeVisitor` |
+| Concrete visitors, one per operation | `AreaCalculatorVisitor`, `PerimeterCalculatorVisitor` |
+| Element | `VisitableShape` |
+| Concrete elements | `Circle`, `Rectangle`, `Triangle` |
 
 ```mermaid
-classDiagram
-    class ShapeVisitor { <<interface>> +visit(Circle) void +visit(Rectangle) void +visit(Triangle) void }
-    class VisitableShape { <<interface>> +accept(ShapeVisitor) void }
-    class Circle { +accept(ShapeVisitor v) void }
-    class Rectangle { +accept(ShapeVisitor v) void }
-    class Triangle { +accept(ShapeVisitor v) void }
-    class AreaCalculatorVisitor
-    class PerimeterCalculatorVisitor
-
-    VisitableShape <|.. Circle
-    VisitableShape <|.. Rectangle
-    VisitableShape <|.. Triangle
-    ShapeVisitor <|.. AreaCalculatorVisitor
-    ShapeVisitor <|.. PerimeterCalculatorVisitor
-    Circle ..> ShapeVisitor : accept() double-dispatches to visit(Circle)
+sequenceDiagram
+    participant Client
+    participant C as Circle
+    participant V as AreaCalculatorVisitor
+    Client->>C: accept(visitor)
+    Note over C: "I am a Circle"
+    C->>V: visit(this), the Circle version
+    V->>C: getRadius()
+    C-->>V: 5.0
+    Note over V: prints the area, 78.54
 ```
 
-- Two independent hierarchies exist side by side: shapes (`Circle`/`Rectangle`/`Triangle`) and operations (`AreaCalculatorVisitor`/`PerimeterCalculatorVisitor`) — adding a new operation (e.g. a `PerimeterCalculatorVisitor`) requires zero changes to any shape class
-- **Double dispatch** is the mechanism that makes this work: `shape.accept(visitor)` calls back `visitor.visit(this)`, where `this`'s static type inside each shape class resolves to the correct overload (`visit(Circle)` vs `visit(Rectangle)`) at compile time — something a single `visit(Shape)` method couldn't do
+Why the detour through `accept`? The client only has a `VisitableShape`, and Java picks an overloaded method by the type the *compiler* sees, so `visitor.visit(shape)` wouldn't even compile. Inside `Circle`, the type of `this` is known:
 
-**Key implementation detail:**
 ```java
-// Double dispatch — shape calls back the visitor with its own type
 public class Circle implements VisitableShape {
+    @Override
     public void accept(ShapeVisitor visitor) {
-        visitor.visit(this); // dispatches to visit(Circle)
+        visitor.visit(this);              // this is a Circle, so visit(Circle) is chosen
     }
 }
 ```
 
-**Demo output:**
-```
--- Area --
-Circle area (r=5.0): 78.54
-Rectangle area (4.0 x 6.0): 24.00
-Triangle area (base=3.0, h=4.0): 6.00
--- Perimeter --
-Circle perimeter (r=5.0): 31.42
-Rectangle perimeter: 20.00
-Triangle perimeter: 12.00
-```
+The method that finally runs depends on two objects, the shape and the visitor. That is called **double dispatch**.
+
+**Use it when** the set of classes is stable and the operations keep growing, as with the syntax tree in a compiler.
+
+**Don't use it** when you often add new shapes. Each one needs a new method in *every* visitor.
+
+Since Java 21 there is often a simpler way. Make the interface `sealed` and write the operation as a `switch` over the types. The compiler tells you if a shape is missing, and you need no `accept` method.
 
 ---
 
 ### <span style="color:hsl(330,80%,58%)">23. Interpreter</span>
 
-**Intent:** Given a language, define a representation for its grammar and provide an interpreter that uses the representation to interpret sentences in that language.
+**The problem.** Access rules such as "(ADMIN or MANAGER) and ACTIVE" change often, and are sometimes made by users. Written as Java conditions, each new rule needs a new release.
 
-**Analogy:** A boolean expression evaluator for access control rules — `(ADMIN OR MANAGER) AND ACTIVE`.
+**The idea.** Give each element of the rule language its own class: one for a word, one for AND, one for OR. A rule is then a tree of small objects that you can put together at runtime, and evaluating the rule means asking the object at the top.
 
-**When to use:**
-- Simple domain-specific languages (DSLs)
-- Query languages, filter expressions, rule engines
-- SQL parsers, regex engines (conceptually)
+**Code:** [`behavioral/interpreter`](src/main/java/com/org/pattern/behavioral/interpreter) · demo: `InterpreterDemo.demo()`
 
-**Package:** `behavioral/interpreter`
-
-| File                      | Role                                      |
-|---------------------------|-------------------------------------------|
-| `Expression.java`         | Abstract expression                       |
-| `TerminalExpression.java` | Leaf — checks if context contains a token |
-| `OrExpression.java`       | Non-terminal — evaluates `left OR right`  |
-| `AndExpression.java`      | Non-terminal — evaluates `left AND right` |
-| `InterpreterDemo.java`    | Builds and evaluates the expression tree  |
-
-**Structure:**
+| Role | Class |
+|---|---|
+| Expression | `Expression` |
+| Terminal expression, a leaf: is this word present? | `TerminalExpression` |
+| Non-terminal expressions, combine two others | `AndExpression`, `OrExpression` |
 
 ```mermaid
-classDiagram
-    class Expression { <<interface>> +interpret(String context) boolean }
-    class TerminalExpression { -String data +interpret(String) boolean }
-    class OrExpression { -Expression left -Expression right +interpret(String) boolean }
-    class AndExpression { -Expression left -Expression right +interpret(String) boolean }
-
-    Expression <|.. TerminalExpression
-    Expression <|.. OrExpression
-    Expression <|.. AndExpression
-    OrExpression o--> Expression : left/right
-    AndExpression o--> Expression : left/right
+flowchart TD
+    AND["canAccess<br/>AndExpression"] --> OR["hasRole<br/>OrExpression"]
+    AND --> ACTIVE["isActive<br/>TerminalExpression: ACTIVE"]
+    OR --> ADMIN["isAdmin<br/>TerminalExpression: ADMIN"]
+    OR --> MANAGER["isManager<br/>TerminalExpression: MANAGER"]
 ```
 
-- `TerminalExpression` is the leaf of the grammar (checks whether a single token is present in the context string); `OrExpression`/`AndExpression` are non-terminals that recursively `interpret()` their `left` and `right` children and combine the booleans
-- Building `canAccess = new AndExpression(new OrExpression(isAdmin, isManager), isActive)` composes a small parse tree by hand — each node's `interpret()` call recurses into its children, exactly like a compiler evaluating an AST
-
-**Key implementation detail:**
 ```java
-// Composing an expression tree
-Expression isAdmin   = new TerminalExpression("ADMIN");
-Expression isManager = new TerminalExpression("MANAGER");
-Expression isActive  = new TerminalExpression("ACTIVE");
-
 Expression hasRole   = new OrExpression(isAdmin, isManager);
 Expression canAccess = new AndExpression(hasRole, isActive);
 
-canAccess.interpret("ADMIN ACTIVE");   // true
-canAccess.interpret("USER ACTIVE");    // false
-canAccess.interpret("ADMIN SUSPENDED"); // false
+canAccess.interpret("ADMIN ACTIVE");      // true
+canAccess.interpret("USER ACTIVE");       // false: no role
+canAccess.interpret("ADMIN SUSPENDED");   // false: not active
 ```
 
-**Demo output:**
-```
-Context: ADMIN ACTIVE          -> Access: true
-Context: MANAGER ACTIVE        -> Access: true
-Context: USER ACTIVE           -> Access: false
-Context: ADMIN SUSPENDED       -> Access: false
-```
+`AndExpression` asks its left and right side and combines the answers. The sides may be trees themselves, so this is a [composite](#8-composite) that can be evaluated.
+
+`TerminalExpression` compares whole words. A simple `contains("ACTIVE")` would let an `INACTIVE` user in.
+
+The example builds the tree by hand. Turning the *text* of a rule into such a tree is the job of a parser, which the pattern doesn't cover.
+
+**Use it when** you have a small language with few rules that are combined in many ways.
+
+**Don't use it** for a language that grows. You get a class for every grammar rule, and still need a parser. Use an existing one, for example Spring's expression language (SpEL).
 
 ---
 
 <a id="pattern-summary-table"></a>
 ## <span style="color:hsl(108,80%,58%)"><a name="h-00-pattern-summary-table"><img src="images/icons/heading/README/00-pattern-summary-table.svg" height="36" align="middle" alt="Pattern Summary Table"></a></span>
 
-| #   | Pattern                 | Category   | Key Intent                               |
-|-----|-------------------------|------------|------------------------------------------|
-| 1   | Singleton               | Creational | One instance globally                    |
-| 2   | Factory Method          | Creational | Delegate instantiation to factory        |
-| 3   | Abstract Factory        | Creational | Create families of related objects       |
-| 4   | Builder                 | Creational | Step-by-step complex object construction |
-| 5   | Prototype               | Creational | Clone existing objects                   |
-| 6   | Adapter                 | Structural | Make incompatible interfaces compatible  |
-| 7   | Bridge                  | Structural | Decouple abstraction from implementation |
-| 8   | Composite               | Structural | Uniform tree structures                  |
-| 9   | Decorator               | Structural | Dynamically add behavior                 |
-| 10  | Facade                  | Structural | Simplify complex subsystem               |
-| 11  | Flyweight               | Structural | Share fine-grained objects               |
-| 12  | Proxy                   | Structural | Control object access                    |
-| 13  | Chain of Responsibility | Behavioral | Pass request along handler chain         |
-| 14  | Command                 | Behavioral | Encapsulate requests as objects          |
-| 15  | Iterator                | Behavioral | Sequential access to collection          |
-| 16  | Mediator                | Behavioral | Centralize object communication          |
-| 17  | Memento                 | Behavioral | Capture and restore object state         |
-| 18  | Observer                | Behavioral | Notify dependents of state changes       |
-| 19  | State                   | Behavioral | Change behavior with state               |
-| 20  | Strategy                | Behavioral | Swap algorithms at runtime               |
-| 21  | Template Method         | Behavioral | Define algorithm skeleton                |
-| 22  | Visitor                 | Behavioral | Add operations without modifying classes |
-| 23  | Interpreter             | Behavioral | Evaluate grammar/expressions             |
+| # | Pattern | In one line | You need it when... |
+|---|---|---|---|
+| | **Creational** | | |
+| 1 | [Singleton](#1-singleton) | one instance for everyone | two instances would be wrong |
+| 2 | [Factory Method](#2-factory-method) | a subclass decides what is created | the steps are shared, the class after `new` is not |
+| 3 | [Abstract Factory](#3-abstract-factory) | one factory for a matching family | products must fit together |
+| 4 | [Builder](#4-builder) | named values, then `build()` | a constructor has too many parameters |
+| 5 | [Prototype](#5-prototype) | copy an existing object | you need a similar object without knowing its class |
+| | **Structural** | | |
+| 6 | [Adapter](#6-adapter) | translate one interface into another | useful code has the wrong methods |
+| 7 | [Bridge](#7-bridge) | separate *what* from *how* | two things vary and the classes multiply |
+| 8 | [Composite](#8-composite) | treat a group like a single item | your data is a tree |
+| 9 | [Decorator](#9-decorator) | wrap to add behaviour | extras can be combined freely |
+| 10 | [Facade](#10-facade) | one simple door to many classes | every caller repeats the same steps |
+| 11 | [Flyweight](#11-flyweight) | share what is equal | huge numbers of similar objects fill the memory |
+| 12 | [Proxy](#12-proxy) | a stand-in that controls access | loading, caching or permissions should stay invisible |
+| | **Behavioral** | | |
+| 13 | [Chain of Responsibility](#13-chain-of-responsibility) | pass it on until someone handles it | the sender shouldn't pick the handler |
+| 14 | [Command](#14-command) | an action as an object | you need undo, a queue or a log |
+| 15 | [Iterator](#15-iterator) | step through without seeing the storage | you write your own collection |
+| 16 | [Mediator](#16-mediator) | everyone talks to the middle | many objects refer to each other |
+| 17 | [Memento](#17-memento) | a sealed snapshot | you must go back to an earlier state |
+| 18 | [Observer](#18-observer) | sign up and be told | one change interests many |
+| 19 | [State](#19-state) | one class per state | the same status `if` is in every method |
+| 20 | [Strategy](#20-strategy) | interchangeable ways to do one job | a `switch` picks the algorithm |
+| 21 | [Template Method](#21-template-method) | fixed steps, some left open | classes copy the same procedure |
+| 22 | [Visitor](#22-visitor) | one class per operation | new operations keep coming, new types don't |
+| 23 | [Interpreter](#23-interpreter) | a rule as a tree of objects | small rules are combined at runtime |
 
 ---
 
-<a id="running-the-examples"></a>
-## <span style="color:hsl(245,80%,58%)"><a name="h-00-running-the-examples"><img src="images/icons/heading/README/00-running-the-examples.svg" height="36" align="middle" alt="Running the Examples"></a></span>
+<a id="gof--spring-boot--spring-cloud-mapping"></a>
+## <span style="color:hsl(198,80%,58%)"><a name="h-00-gof-spring-boot-spring-cloud-mapping"><img src="images/icons/heading/README/00-gof-spring-boot-spring-cloud-mapping.svg" height="36" align="middle" alt="GoF → Spring Boot / Spring Cloud Mapping"></a></span>
 
-Each pattern class has a static `demo()` method. You can invoke them from `GangOfFourApplication`:
+Where you have already used these patterns in Spring, perhaps without noticing:
 
-```java
-// Example: run specific demos
-DatabaseConnection.demo();
-NotificationFactory.demo();
-Pizza.demo();
-// etc.
-```
-
-Or run the Spring Boot app:
-```bash
-./mvnw spring-boot:run
-```
-
-Compile and run tests:
-```bash
-./mvnw test
-```
+| Pattern | In Spring and Spring Cloud |
+|---|---|
+| Singleton | the default scope of every [`@Bean`][Bean] and [`@Component`][Component], one per [`ApplicationContext`][ApplicationContext] |
+| Factory Method | `@Bean` methods behind [`BeanFactory`][BeanFactory]; `AbstractFactoryBean.createInstance()` |
+| Builder | [`UriComponentsBuilder`][UriComponentsBuilder], [`RestClient.Builder`][RestClient], [`WebClient.Builder`][WebClient], [`RestTemplateBuilder`][RestTemplateBuilder], [`SpringApplicationBuilder`][SpringApplicationBuilder], [`AuthenticationManagerBuilder`][AuthenticationManagerBuilder] |
+| Prototype | same goal as [`@Scope("prototype")`][Scope], but Spring builds new objects instead of copying |
+| Adapter | `HandlerAdapter` in Spring MVC; more loosely [`JdbcTemplate`][JdbcTemplate], [`MongoTemplate`][MongoTemplate], [`RedisTemplate`][RedisTemplate], [`KafkaTemplate`][KafkaTemplate], [`AmqpTemplate`][AmqpTemplate] |
+| Composite | [`CompositePropertySource`][CompositePropertySource] |
+| Decorator | Resilience4j's [`@Retry`][Retry], [`@CircuitBreaker`][CircuitBreaker], [`@RateLimiter`][RateLimiter] and [`@Bulkhead`][Bulkhead] |
+| Proxy | Spring AOP: [`@Transactional`][Transactional], [`@Async`][Async], [`@Cacheable`][Cacheable], [`@Secured`][Secured]; the client that OpenFeign generates from an interface is a remote proxy |
+| Chain of Responsibility | the Spring Security filter chain, Spring Cloud Gateway filters, the servlet [`Filter`][Filter] chain |
+| Observer | [`ApplicationEvent`][ApplicationEvent] with [`@EventListener`][EventListener] or [`ApplicationListener`][ApplicationListener]; Spring Cloud Bus between instances |
+| State | Spring Statemachine, whose open-source line has ended (as of 2026) |
+| Strategy | [`@ConditionalOnProperty`][ConditionalOnProperty] and [`@Profile`][Profile] at startup; an injected `List` of implementations at runtime; Spring Security's authentication providers |
+| Template Method | `OncePerRequestFilter`; with callbacks: `JdbcTemplate`, [`RestTemplate`][RestTemplate], [`TransactionTemplate`][TransactionTemplate], [`JmsTemplate`][JmsTemplate] |
 
 <!-- Library classes mentioned above, linked to their source at the versions this project builds with. -->
 
@@ -2326,14 +1634,11 @@ Compile and run tests:
 [ApplicationContext]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-context/src/main/java/org/springframework/context/ApplicationContext.java
 [ApplicationEvent]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-context/src/main/java/org/springframework/context/ApplicationEvent.java
 [ApplicationListener]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-context/src/main/java/org/springframework/context/ApplicationListener.java
-[ArrayList]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/ArrayList.java
-[Aspect]: https://github.com/eclipse-aspectj/aspectj/blob/V1_9_25_1/runtime/src/main/java/org/aspectj/lang/annotation/Aspect.java
 [Async]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-context/src/main/java/org/springframework/scheduling/annotation/Async.java
 [AuthenticationManagerBuilder]: https://github.com/spring-projects/spring-security/blob/7.1.1/config/src/main/java/org/springframework/security/config/annotation/authentication/builders/AuthenticationManagerBuilder.java
 [Autowired]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-beans/src/main/java/org/springframework/beans/factory/annotation/Autowired.java
 [Bean]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-context/src/main/java/org/springframework/context/annotation/Bean.java
 [BeanFactory]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-beans/src/main/java/org/springframework/beans/factory/BeanFactory.java
-[BufferedReader]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/io/BufferedReader.java
 [Bulkhead]: https://github.com/resilience4j/resilience4j/blob/v2.3.0/resilience4j-annotations/src/main/java/io/github/resilience4j/bulkhead/annotation/Bulkhead.java
 [Cacheable]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-context/src/main/java/org/springframework/cache/annotation/Cacheable.java
 [CircuitBreaker]: https://github.com/resilience4j/resilience4j/blob/v2.3.0/resilience4j-annotations/src/main/java/io/github/resilience4j/circuitbreaker/annotation/CircuitBreaker.java
@@ -2341,22 +1646,15 @@ Compile and run tests:
 [CloneNotSupportedException]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/lang/CloneNotSupportedException.java
 [Component]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-context/src/main/java/org/springframework/stereotype/Component.java
 [CompositePropertySource]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-core/src/main/java/org/springframework/core/env/CompositePropertySource.java
-[Conditional]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-context/src/main/java/org/springframework/context/annotation/Conditional.java
 [ConditionalOnProperty]: https://github.com/spring-projects/spring-boot/blob/v4.1.1/core/spring-boot-autoconfigure/src/main/java/org/springframework/boot/autoconfigure/condition/ConditionalOnProperty.java
-[Deque]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/Deque.java
-[Enum]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/lang/Enum.java
 [Environment]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-core/src/main/java/org/springframework/core/env/Environment.java
 [EventListener]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-context/src/main/java/org/springframework/context/event/EventListener.java
-[ExceptionInInitializerError]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/lang/ExceptionInInitializerError.java
-[FileReader]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/io/FileReader.java
 [Filter]: https://github.com/apache/tomcat/blob/11.0.24/java/jakarta/servlet/Filter.java
 [IllegalArgumentException]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/lang/IllegalArgumentException.java
-[IllegalStateException]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/lang/IllegalStateException.java
 [Iterable]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/lang/Iterable.java
 [JdbcTemplate]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-jdbc/src/main/java/org/springframework/jdbc/core/JdbcTemplate.java
 [JmsTemplate]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-jms/src/main/java/org/springframework/jms/core/JmsTemplate.java
 [KafkaTemplate]: https://github.com/spring-projects/spring-kafka/blob/v4.1.1/spring-kafka/src/main/java/org/springframework/kafka/core/KafkaTemplate.java
-[List]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/List.java
 [MongoTemplate]: https://github.com/spring-projects/spring-data-mongodb/blob/5.1.1/spring-data-mongodb/src/main/java/org/springframework/data/mongodb/core/MongoTemplate.java
 [Object]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/lang/Object.java
 [Profile]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-context/src/main/java/org/springframework/context/annotation/Profile.java
@@ -2370,7 +1668,6 @@ Compile and run tests:
 [Scope]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-context/src/main/java/org/springframework/context/annotation/Scope.java
 [Secured]: https://github.com/spring-projects/spring-security/blob/7.1.1/core/src/main/java/org/springframework/security/access/annotation/Secured.java
 [Serializable]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/io/Serializable.java
-[Service]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-context/src/main/java/org/springframework/stereotype/Service.java
 [SpringApplicationBuilder]: https://github.com/spring-projects/spring-boot/blob/v4.1.1/core/spring-boot/src/main/java/org/springframework/boot/builder/SpringApplicationBuilder.java
 [Transactional]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-tx/src/main/java/org/springframework/transaction/annotation/Transactional.java
 [TransactionTemplate]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-tx/src/main/java/org/springframework/transaction/support/TransactionTemplate.java

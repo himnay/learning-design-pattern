@@ -9,10 +9,9 @@ public class ShapeRegistry {
 
     /** Registers. */
     public void register(String key, Shape shape) {
-        cache.put(key, shape);
+        cache.put(key, shape.clone()); // the caller keeps its own object and cannot change the prototype
     }
 
-    /** Returns the get. */
     public Shape get(String key) {
         Shape prototype = cache.get(key);
         if (prototype == null) throw new IllegalArgumentException("No prototype for key: " + key);
@@ -30,8 +29,8 @@ public class ShapeRegistry {
         Shape c2 = registry.get("red-circle");
         c2.setColor("Green");
 
-        System.out.println("Original: " + c1);
-        System.out.println("Clone (modified): " + c2);
+        System.out.println("Copy 1: " + c1);
+        System.out.println("Copy 2 (recoloured): " + c2);
         System.out.println("Same instance? " + (c1 == c2));
 
         Shape r1 = registry.get("blue-rectangle");

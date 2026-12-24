@@ -47,7 +47,6 @@ public class ChaosController {
                 "downstreamInvocations", flakyQuoteClient.invocationCount());
     }
 
-    /** Returns the bad fail rate. */
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Map<String, String>> badFailRate(IllegalArgumentException e) {
         return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));

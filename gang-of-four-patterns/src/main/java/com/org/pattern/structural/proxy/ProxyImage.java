@@ -27,7 +27,7 @@ public class ProxyImage implements Image {
         System.out.println("=== Proxy Pattern Demo ===");
         Image image = new ProxyImage("photo.jpg");
 
-        System.out.println("Image object created, but not yet loaded.");
+        System.out.println("Created, but not loaded: " + image.getFileName());
         System.out.println("First display call:");
         image.display();
 

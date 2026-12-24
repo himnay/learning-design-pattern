@@ -5,5 +5,4 @@ package com.org.pattern.creational.factorymethod;
  */
 public interface Notification {
     void send(String recipient, String message);
-    String getType();
 }

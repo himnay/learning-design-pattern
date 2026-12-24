@@ -9,7 +9,8 @@ package com.org.pattern.creational.singleton;
  *   Singleton second = (Singleton) ctors[0].newInstance(); // breaks naive singleton
  *
  * Fix: Guard inside the private constructor — throw if an instance already exists.
- *   Works on first call, throws on any subsequent reflective call.
+ *   Limit: the guard only sees an instance that getInstance() has stored. A reflective call made
+ *   before the first getInstance() still succeeds. HolderSingleton and SingletonEnum have no such gap.
  */
 public class ReflectionSafeSingleton {
 

@@ -6,9 +6,4 @@ public class EmailNotification implements Notification {
     public void send(String recipient, String message) {
         System.out.println("Email to [" + recipient + "]: " + message);
     }
-
-    @Override
-    public String getType() {
-        return "EMAIL";
-    }
 }

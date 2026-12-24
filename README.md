@@ -1,98 +1,80 @@
 # <span style="color:hsl(0,80%,58%)">Learning Design Patterns</span>
 
+Software design patterns, learned by building them in Java and Spring Boot. A design pattern is a solution to a design problem that comes up again and again, with a name that people can use when they talk about it.
+
 <a id="table-of-contents"></a>
 ## <span style="color:hsl(138,80%,58%)"><a name="h-00-table-of-contents"><img src="images/icons/heading/README/00-table-of-contents.svg" height="36" align="middle" alt="Table of contents"></a></span>
 
 1. 🏗️ [Layout & modules](#layout--modules)
 2. 🧩 [Why two categories of patterns](#why-two-categories-of-patterns)
 3. 🚀 [Getting started](#getting-started)
-4. 🧩 Module deep-dives: [gang-of-four-patterns](gang-of-four-patterns/README.md) · [microservice-patterns](microservice-patterns/README.md)
 
 ---
 
 <a id="layout--modules"></a>
 ## <span style="color:hsl(275,80%,58%)">1. 🏗️ <a name="h-01-layout-modules"><img src="images/icons/heading/README/01-layout-modules.svg" height="36" align="middle" alt="Layout &amp; modules"></a></span>
 
-A Java / Spring Boot repository for studying software design patterns by implementing them, not just reading about them. It is organized as **two independent Maven projects** living side by side in one git repository (there is no aggregator/reactor `pom.xml` at the root — each module is built and run on its own):
+There are two separate Maven projects in this repository. There is no `pom.xml` at the root, so you build and run each one from its own folder.
 
-```
-learning-design-pattern/
-├── gang-of-four-patterns/     Classic GoF patterns — Java 27, Spring Boot 4.1.1
-└── microservice-patterns/     Distributed-systems patterns — Java 27, Spring Boot 4.1.1
-```
+| Project | What is in it | Status |
+|---|---|---|
+| [`gang-of-four-patterns`](gang-of-four-patterns/README.md) | the **23 classic patterns**, each with the problem it solves, a small Java example you can run, when to leave it alone, and where Spring uses it | **Implemented** |
+| [`microservice-patterns`](microservice-patterns/README.md) | patterns for systems of several services. **Circuit Breaker** and **API Gateway** are services you can run; Service Discovery, Saga and Externalized Configuration are described | **Partly implemented** |
 
-| Module                                                     | What it is                                                                                                                                                                                                                                           | Status                                                     |
-|------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------|
-| [`gang-of-four-patterns`](gang-of-four-patterns/README.md) | All **23 classic Gang of Four patterns** (creational, structural, behavioral), each with a runnable Java implementation, and a "Spring Boot in Practice" note showing where the same pattern is already at work inside the Spring/Spring Cloud stack | **Implemented** — see module README for the full reference |
-| [`microservice-patterns`](microservice-patterns/README.md) | Distributed-systems patterns, each its own runnable service: **Circuit Breaker** (Resilience4j) and **API Gateway** (Spring Cloud Gateway) implemented; Service Discovery, Saga, Externalized Configuration documented as roadmap                    | **Partially implemented** — see module README              |
+Both use Java 27 and Spring Boot 4.1.1 (as of 2026).
 
 ---
 
 <a id="why-two-categories-of-patterns"></a>
 ## <span style="color:hsl(53,80%,50%)">2. 🧩 <a name="h-02-why-two-categories-of-patterns"><img src="images/icons/heading/README/02-why-two-categories-of-patterns.svg" height="36" align="middle" alt="Why two categories of patterns"></a></span>
 
-Design patterns are usually taught as one flat list, but they solve problems at two different scales, which is why this repository keeps them in separate modules:
+The two groups solve problems of different sizes:
 
-<ul>
+- **Gang of Four patterns** are about objects inside *one program*: how they are created, combined, and work together. They come from the book *Design Patterns: Elements of Reusable Object-Oriented Software* (1994) by Gamma, Helm, Johnson and Vlissides, the "Gang of Four".
+- **Microservice patterns** are about *several programs* that call each other over a network. There, a call can fail or hang, the other side can move, and one transaction can't cover two databases.
 
-- **Gang of Four patterns** (`gang-of-four-patterns`) solve **object-level** design problems inside a single process: how objects are created, how they're composed into larger structures, and how they communicate. These are the patterns from the original 1994 *Design Patterns: Elements of Reusable Object-Oriented Software* book by Gamma, Helm, Johnson, and Vlissides.
-- **Microservice patterns** (`microservice-patterns`) solve **system-level** design problems that only appear once a single application is split into multiple independently deployable services communicating over a network: how a caller finds a service instance, how a slow dependency is prevented from cascading into an outage, how a business transaction that spans several databases stays consistent.
-
-</ul>
-
-A useful way to see the connection: several microservice patterns are literally a GoF pattern applied across a network boundary instead of within one JVM. For example, Chain of Responsibility inside one service (a servlet filter chain) becomes an API Gateway's filter pipeline across services; the Observer pattern inside one service ([`ApplicationEventPublisher`][ApplicationEventPublisher]/[`@EventListener`][EventListener]) becomes a choreography-style Saga across services, mediated by a message broker instead of an in-process publisher. The `gang-of-four-patterns` README calls these connections out explicitly wherever the code demonstrates them.
+Several microservice patterns are a classic pattern applied across the network:
 
 ```mermaid
-flowchart TB
-    subgraph GoF["gang-of-four-patterns — object-level design (implemented)"]
-        direction LR
-        Creational[Creational: Singleton, Factory Method,\nAbstract Factory, Builder, Prototype]
-        Structural[Structural: Adapter, Bridge, Composite,\nDecorator, Facade, Flyweight, Proxy]
-        Behavioral[Behavioral: Chain of Responsibility, Command,\nIterator, Mediator, Memento, Observer,\nState, Strategy, Template Method, Visitor, Interpreter]
+flowchart LR
+    subgraph GoF["Inside one program"]
+        Decorator
+        CoR["Chain of Responsibility"]
+        Observer
     end
-    subgraph MSP["microservice-patterns — system-level design (roadmap)"]
-        direction LR
-        CB[Circuit Breaker]
-        GW[API Gateway]
-        SD[Service Discovery]
-        SG[Saga]
-        EC[Externalized Config]
+    subgraph MSP["Between services"]
+        CB["Circuit Breaker"]
+        GW["API Gateway"]
+        SG["Saga (choreography)"]
     end
-    Structural -.->|Decorator becomes| CB
-    Behavioral -.->|Chain of Responsibility becomes| GW
-    Behavioral -.->|Observer becomes| SG
-    Structural -.->|Composite becomes| EC
+    Decorator -->|"wraps a remote call"| CB
+    CoR -->|"filters in front of all services"| GW
+    Observer -->|"events through a message broker"| SG
 ```
+
+So if you are new to the topic, start with the classic patterns.
 
 ---
 
 <a id="getting-started"></a>
 ## <span style="color:hsl(190,80%,58%)">3. 🚀 <a name="h-03-getting-started"><img src="images/icons/heading/README/03-getting-started.svg" height="36" align="middle" alt="Getting started"></a></span>
 
-Each module is a self-contained Spring Boot / Maven project with its own wrapper. From the module directory:
+You need JDK 27. For the classic patterns, run the tests and then any example:
 
 ```bash
-# Gang of Four patterns
 cd gang-of-four-patterns
-./mvnw test               # compile and run tests
-./mvnw spring-boot:run     # run the Spring Boot application
-
-# Microservice patterns (currently a skeleton — see module README)
-cd microservice-patterns
 ./mvnw test
-./mvnw spring-boot:run
+echo 'com.org.pattern.behavioral.strategy.Sorter.demo()' | jshell --class-path target/classes -s -
 ```
 
-For the full pattern-by-pattern reference — intent, problem statement, exact classes involved, key code, Mermaid diagrams, and demo output — see:
+The [pattern README](gang-of-four-patterns/README.md#running-the-examples) names the class to run for each pattern.
 
-<ul>
+For the microservice patterns, run the tests from the parent folder, but start each service from its own:
 
-- **[`gang-of-four-patterns/README.md`](gang-of-four-patterns/README.md)** — all 23 GoF patterns, in depth
-- **[`microservice-patterns/README.md`](microservice-patterns/README.md)** — current status and pattern roadmap for the microservices module
+```bash
+cd microservice-patterns
+./mvnw test
+cd circuit-breaker-service && ../mvnw spring-boot:run     # port 8081
+```
 
-</ul>
-
-<!-- Library classes mentioned above, linked to their source at the versions this project builds with. -->
-
-[ApplicationEventPublisher]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-context/src/main/java/org/springframework/context/ApplicationEventPublisher.java
-[EventListener]: https://github.com/spring-projects/spring-framework/blob/v7.0.9/spring-context/src/main/java/org/springframework/context/event/EventListener.java
+[Running both services together](microservice-patterns/README.md#running-both-services-together) shows what to try next.

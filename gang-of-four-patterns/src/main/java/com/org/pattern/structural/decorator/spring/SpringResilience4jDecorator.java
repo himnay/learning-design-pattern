@@ -7,15 +7,18 @@ package com.org.pattern.structural.decorator.spring;
  * fault-tolerance behaviours — without modifying the service itself.
  *
  * Each resilience concern (circuit breaker, retry, rate limiter, bulkhead,
- * time limiter) is an independent decorator. They can be stacked in any order.
+ * time limiter) is an independent decorator. Any order compiles, but the order changes the
+ * behaviour. Resilience4j's default is Retry( CircuitBreaker( RateLimiter( TimeLimiter( Bulkhead( call ))))),
+ * whatever order the annotations are written in. This demo stacks the two outermost the same way,
+ * so the breaker sees every attempt.
  *
  * This is also how Java I/O works:
  *   new BufferedReader(new InputStreamReader(new FileInputStream("file.txt")))
  *   → each wrapper adds a behaviour without changing the inner stream
  *
  * Spring annotations (using resilience4j-spring-boot3):
- *   @CircuitBreaker(name="inventory", fallbackMethod="fallback")
- *   @Retry(name="inventory", fallbackMethod="fallback")
+ *   @Retry(name="inventory", fallbackMethod="fallback")   ← fallback on the outermost decorator only
+ *   @CircuitBreaker(name="inventory")
  *   @RateLimiter(name="inventory")
  *   @Bulkhead(name="inventory")
  *   @TimeLimiter(name="inventory")
@@ -96,63 +99,36 @@ class CircuitBreakerDecorator implements InventoryService {
     }
 }
 
-// ── Decorator 3 — Rate Limiter ────────────────────────────────────────────────
-class RateLimiterDecorator implements InventoryService {
-
-    private final InventoryService delegate;
-    private final int maxCallsPerSecond;
-    private int callsThisSecond = 0;
-
-    RateLimiterDecorator(InventoryService delegate, int maxCallsPerSecond) {
-        this.delegate = delegate;
-        this.maxCallsPerSecond = maxCallsPerSecond;
-    }
-
-    @Override
-    public String checkStock(String productId) {
-        if (callsThisSecond >= maxCallsPerSecond) {
-            throw new RuntimeException("[RateLimiter] rate limit exceeded");
-        }
-        callsThisSecond++;
-        System.out.println("[RateLimiter] call #" + callsThisSecond + " permitted");
-        return delegate.checkStock(productId);
-    }
-}
-
 public class SpringResilience4jDecorator {
 
     /** Demoes. */
     public static void demo() {
         System.out.println("=== Spring Decorator Pattern — Resilience4j Demo ===");
 
-        // Stack decorators: RateLimiter → CircuitBreaker → Retry → Real service
-        // Each layer adds a concern without modifying the next layer
-        InventoryService service = new RateLimiterDecorator(
-                new CircuitBreakerDecorator(
-                        new RetryDecorator(
-                                new RealInventoryService(), 2)),
-                5);
+        // Retry → CircuitBreaker → real service: each layer only knows the InventoryService inside it
+        InventoryService service = new RetryDecorator(
+                new CircuitBreakerDecorator(new RealInventoryService()), 2);
 
         System.out.println("-- Normal call --");
         System.out.println("Result: " + service.checkStock("PROD-001"));
 
-        System.out.println("\n-- Failing call (triggers retry + circuit breaker) --");
+        System.out.println("\n-- Failing call: both attempts fail, which opens the breaker --");
         try {
             service.checkStock("FAIL-001");
         } catch (RuntimeException e) {
             System.out.println("Final error: " + e.getMessage());
         }
 
+        System.out.println("\n-- Next call: the breaker answers, the real service is not called --");
+        System.out.println("Result: " + service.checkStock("PROD-001"));
+
         System.out.println("""
 
             Spring Boot equivalent using annotations (resilience4j-spring-boot3):
-              /** Checks stock. */
-              @Retry(name="inventory")
-              @RateLimiter(name="inventory")
-              @CircuitBreaker(name="inventory", fallbackMethod="stockFallback")
+              @Retry(name="inventory", fallbackMethod="stockFallback")
+              @CircuitBreaker(name="inventory")
               public String checkStock(String productId) { ... }
 
-              /** Returns the stock fallback. */
               public String stockFallback(String productId, Exception e) {
                   return "FALLBACK:OUT_OF_STOCK";
               }

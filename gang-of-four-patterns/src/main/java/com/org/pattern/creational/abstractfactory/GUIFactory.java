@@ -1,6 +1,6 @@
 package com.org.pattern.creational.abstractfactory;
 
-interface GUIFactory {
+public interface GUIFactory {
     Button createButton();
     Checkbox createCheckbox();
 }

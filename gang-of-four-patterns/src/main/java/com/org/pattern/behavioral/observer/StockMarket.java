@@ -1,13 +1,14 @@
 package com.org.pattern.behavioral.observer;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class StockMarket {
 
     private final String symbol;
     private double price;
-    private final List<StockObserver> observers = new ArrayList<>();
+    // copy-on-write: an observer may subscribe or unsubscribe while it is being notified
+    private final List<StockObserver> observers = new CopyOnWriteArrayList<>();
 
     public StockMarket(String symbol, double initialPrice) {
         this.symbol = symbol;

@@ -8,7 +8,7 @@ package com.org.pattern.behavioral.state.spring;
  *
  * Real-world use case: Order lifecycle management
  *   PENDING → PAID → PROCESSING → SHIPPED → DELIVERED
- *                  ↘ CANCELLED
+ *   PENDING and PAID can also go to CANCELLED
  *
  * Spring State Machine provides:
  *   - State enum definition
@@ -155,12 +155,17 @@ public class SpringStateMachineDemo {
                           .and()
                           .withExternal().source(PROCESSING).target(SHIPPED).event(SHIP)
                           .and()
-                          .withExternal().source(SHIPPED).target(DELIVERED).event(DELIVER);
+                          .withExternal().source(SHIPPED).target(DELIVERED).event(DELIVER)
+                          .and()
+                          .withExternal().source(PENDING).target(CANCELLED).event(CANCEL)
+                          .and()
+                          .withExternal().source(PAID).target(CANCELLED).event(CANCEL);
                   }
               }
 
-              // Usage
+              // SHIP is only accepted in PROCESSING, so all three events are needed to get to SHIPPED
               stateMachine.sendEvent(OrderEvent.PAY);
+              stateMachine.sendEvent(OrderEvent.START_PROCESSING);
               stateMachine.sendEvent(OrderEvent.SHIP);
             """);
     }

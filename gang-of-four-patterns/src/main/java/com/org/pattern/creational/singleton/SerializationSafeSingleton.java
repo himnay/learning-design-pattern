@@ -41,10 +41,10 @@ public final class SerializationSafeSingleton implements Serializable {
     }
 
     // Without this method, deserialization creates a brand-new instance.
-    // readResolve() intercepts and returns the existing singleton.
+    // getInstance() rather than the field: in a fresh JVM the field is still null.
     @Serial
     protected Object readResolve() {
-        return instance;
+        return getInstance();
     }
 
     /** Demoes. */

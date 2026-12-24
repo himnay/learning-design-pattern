@@ -6,7 +6,6 @@ package com.org.pattern.structural.facade;
  * Real-world analogy: A home theater system with many components simplified through one remote.
  */
 public class DVDPlayer {
-    /** Handles the event. */
     public void on() { System.out.println("DVD Player: ON"); }
     /** Handles play. */
     public void play(String movie) { System.out.println("DVD Player: Playing '" + movie + "'"); }

@@ -1,7 +1,9 @@
 package com.org.pattern.behavioral.iterator;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 /**
  * Iterator — provides a way to sequentially access elements without exposing the underlying collection.
@@ -18,15 +20,26 @@ public class BookCollection implements Iterable<Book> {
     }
 
     @Override
-    public java.util.Iterator<Book> iterator() {
+    public Iterator<Book> iterator() {
         return books.iterator();
     }
 
-    /** Reverses iterator. */
-    public java.util.Iterator<Book> reverseIterator() {
-        List<Book> reversed = new ArrayList<>(books);
-        java.util.Collections.reverse(reversed);
-        return reversed.iterator();
+    /** The iterator holds the position, so any number of traversals can run at the same time. */
+    public Iterator<Book> reverseIterator() {
+        return new Iterator<>() {
+            private int next = books.size() - 1;
+
+            @Override
+            public boolean hasNext() {
+                return next >= 0;
+            }
+
+            @Override
+            public Book next() {
+                if (!hasNext()) throw new NoSuchElementException();
+                return books.get(next--);
+            }
+        };
     }
 
     /** Demoes. */
