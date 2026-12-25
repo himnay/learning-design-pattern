@@ -1,0 +1,5 @@
+flowchart TD
+    AND["canAccess<br/>AndExpression"] --> OR["hasRole<br/>OrExpression"]
+    AND --> ACTIVE["isActive<br/>TerminalExpression: ACTIVE"]
+    OR --> ADMIN["isAdmin<br/>TerminalExpression: ADMIN"]
+    OR --> MANAGER["isManager<br/>TerminalExpression: MANAGER"]

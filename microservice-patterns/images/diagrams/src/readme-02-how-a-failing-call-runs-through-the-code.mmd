@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant C as QuoteController
+    participant R as Retry
+    participant B as CircuitBreaker
+    participant F as FlakyQuoteClient
+    C->>R: getQuote()
+    R->>B: attempt 1
+    B->>F: fetchQuote()
+    F-->>B: DownstreamUnavailableException
+    B-->>R: failure, counted
+    R->>B: attempt 2, after 100 ms
+    B->>F: fetchQuote()
+    F-->>B: DownstreamUnavailableException
+    B-->>R: failure, counted
+    R-->>C: quoteFallback()
+    Note over B: at the 5th failed call: OPEN
+    C->>R: getQuote()
+    R->>B: attempt 1
+    B-->>R: CallNotPermittedException, no call made
+    R-->>C: quoteFallback()

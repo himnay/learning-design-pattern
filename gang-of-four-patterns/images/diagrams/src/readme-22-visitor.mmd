@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant Client
+    participant C as Circle
+    participant V as AreaCalculatorVisitor
+    Client->>C: accept(visitor)
+    Note over C: "I am a Circle"
+    C->>V: visit(this), the Circle version
+    V->>C: getRadius()
+    C-->>V: 5.0
+    Note over V: prints the area, 78.54

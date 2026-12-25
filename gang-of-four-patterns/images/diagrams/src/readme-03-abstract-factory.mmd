@@ -1,0 +1,16 @@
+classDiagram
+    class Application {
+        +render() void
+    }
+    class GUIFactory {
+        <<interface>>
+        +createButton() Button
+        +createCheckbox() Checkbox
+    }
+    Application ..> GUIFactory : asks for the products
+    GUIFactory <|.. WindowsFactory
+    GUIFactory <|.. MacFactory
+    WindowsFactory ..> WindowsButton : creates
+    WindowsFactory ..> WindowsCheckbox : creates
+    MacFactory ..> MacButton : creates
+    MacFactory ..> MacCheckbox : creates

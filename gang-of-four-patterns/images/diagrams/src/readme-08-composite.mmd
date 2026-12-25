@@ -1,0 +1,17 @@
+classDiagram
+    class FileSystemComponent {
+        <<interface>>
+        +getName() String
+        +getSize() long
+        +print(String indent) void
+    }
+    class File {
+        -long size
+    }
+    class Directory {
+        +add(FileSystemComponent) void
+        +remove(FileSystemComponent) void
+    }
+    FileSystemComponent <|.. File
+    FileSystemComponent <|.. Directory
+    Directory o--> FileSystemComponent : children

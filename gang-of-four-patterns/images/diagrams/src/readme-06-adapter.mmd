@@ -1,0 +1,16 @@
+classDiagram
+    class MediaPlayer {
+        <<interface>>
+        +play(audioType, fileName) void
+    }
+    class VlcPlayer {
+        +playVlc(fileName) void
+    }
+    class Mp4Player {
+        +playMp4(fileName) void
+    }
+    MediaPlayer <|.. AudioPlayer
+    MediaPlayer <|.. MediaAdapter
+    AudioPlayer --> MediaAdapter : other formats
+    MediaAdapter --> VlcPlayer : translates to
+    MediaAdapter --> Mp4Player : translates to

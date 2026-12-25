@@ -1,0 +1,25 @@
+classDiagram
+    class Shape {
+        <<abstract>>
+        #String color
+        #int x
+        #int y
+        #Shape(Shape source)
+        +clone()* Shape
+    }
+    class Circle {
+        -double radius
+        +clone() Circle
+    }
+    class Rectangle {
+        -double width
+        -double height
+        +clone() Rectangle
+    }
+    class ShapeRegistry {
+        +register(String key, Shape shape) void
+        +get(String key) Shape
+    }
+    Shape <|-- Circle
+    Shape <|-- Rectangle
+    ShapeRegistry o--> Shape : keeps prototypes

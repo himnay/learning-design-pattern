@@ -1,0 +1,13 @@
+flowchart LR
+    subgraph trees["Tree: one per tree, holds x and y"]
+        T1["(30, 63)"]
+        T2["(48, 84)"]
+        T3["(82, 2)"]
+    end
+    subgraph types["TreeType: shared"]
+        Oak["Oak, Green, rough"]
+        Pine["Pine, DarkGreen, smooth"]
+    end
+    T1 --> Oak
+    T2 --> Oak
+    T3 --> Pine

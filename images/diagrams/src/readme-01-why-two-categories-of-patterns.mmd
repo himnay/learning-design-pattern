@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph GoF["Inside one program"]
+        Decorator
+        CoR["Chain of Responsibility"]
+        Observer
+    end
+    subgraph MSP["Between services"]
+        CB["Circuit Breaker"]
+        GW["API Gateway"]
+        SG["Saga (choreography)"]
+    end
+    Decorator -->|"wraps a remote call"| CB
+    CoR -->|"filters in front of all services"| GW
+    Observer -->|"events through a message broker"| SG

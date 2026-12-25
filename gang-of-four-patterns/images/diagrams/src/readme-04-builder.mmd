@@ -1,0 +1,20 @@
+classDiagram
+    class Builder {
+        +size(String) Builder
+        +crust(String) Builder
+        +sauce(String) Builder
+        +toppings(List~String~) Builder
+        +extraCheese(boolean) Builder
+        +glutenFree(boolean) Builder
+        +build() Pizza
+    }
+    class Pizza {
+        -String size
+        -String crust
+        -String sauce
+        -List~String~ toppings
+        -boolean extraCheese
+        -boolean glutenFree
+        -Pizza(Builder)
+    }
+    Builder ..> Pizza : build() creates

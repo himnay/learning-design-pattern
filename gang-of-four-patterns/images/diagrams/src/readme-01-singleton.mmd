@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant A as Thread A
+    participant S as unguarded getInstance()
+    participant B as Thread B
+    A->>S: instance == null?
+    S-->>A: yes
+    B->>S: instance == null?
+    S-->>B: yes
+    A->>S: instance = new (object 1)
+    B->>S: instance = new (object 2)
+    Note over A,B: two "single" instances

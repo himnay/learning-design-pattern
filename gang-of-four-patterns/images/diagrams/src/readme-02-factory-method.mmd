@@ -1,0 +1,29 @@
+classDiagram
+    class Notifier {
+        <<abstract>>
+        +notifyUser(recipient, message) void
+        #createNotification()* Notification
+    }
+    class EmailNotifier {
+        #createNotification() Notification
+    }
+    class SmsNotifier {
+        #createNotification() Notification
+    }
+    class Notification {
+        <<interface>>
+        +send(recipient, message) void
+    }
+    Notifier <|-- EmailNotifier
+    Notifier <|-- SmsNotifier
+    Notifier ..> Notification : uses
+    Notification <|.. EmailNotification
+    Notification <|.. SmsNotification
+    EmailNotifier ..> EmailNotification : creates
+    SmsNotifier ..> SmsNotification : creates
+    class PushNotifier {
+        #createNotification() Notification
+    }
+    Notifier <|-- PushNotifier
+    Notification <|.. PushNotification
+    PushNotifier ..> PushNotification : creates

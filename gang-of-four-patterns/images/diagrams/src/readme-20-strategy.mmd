@@ -1,0 +1,15 @@
+classDiagram
+    class Sorter {
+        -SortStrategy strategy
+        +setStrategy(SortStrategy) void
+        +sort(int[] array) void
+    }
+    class SortStrategy {
+        <<interface>>
+        +sort(int[] array) void
+        +getName() String
+    }
+    Sorter o--> SortStrategy : delegates to
+    SortStrategy <|.. BubbleSortStrategy
+    SortStrategy <|.. QuickSortStrategy
+    SortStrategy <|.. MergeSortStrategy

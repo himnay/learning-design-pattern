@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant Client
+    participant R as RemoteControl
+    participant C as LightOnCommand
+    participant L as Light
+    Client->>R: press(command)
+    R->>C: execute()
+    C->>L: turnOn()
+    Note over R: history.push(command)
+    Client->>R: undoLast()
+    Note over R: history.pop()
+    R->>C: undo()
+    C->>L: turnOff()

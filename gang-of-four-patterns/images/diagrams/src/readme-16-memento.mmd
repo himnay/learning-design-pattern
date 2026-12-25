@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant Client
+    participant E as TextEditor
+    participant H as EditorHistory
+    Client->>E: type("Hello")
+    Client->>E: save()
+    E-->>Client: memento
+    Client->>H: push(memento)
+    Client->>E: type(", World")
+    Client->>H: pop()
+    H-->>Client: memento
+    Client->>E: restore(memento)
+    Note over E: content is "Hello" again

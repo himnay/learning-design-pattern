@@ -1,0 +1,20 @@
+classDiagram
+    class DataMiner {
+        <<abstract>>
+        +mine(String path) void
+        #extractData(String path)* String
+        #parseData(String rawData)* String
+        #analyzeData(String data) String
+        #sendReport(String analysis) void
+    }
+    class CsvDataMiner {
+        #extractData(String path) String
+        #parseData(String rawData) String
+    }
+    class PdfDataMiner {
+        #extractData(String path) String
+        #parseData(String rawData) String
+        #sendReport(String analysis) void
+    }
+    DataMiner <|-- CsvDataMiner
+    DataMiner <|-- PdfDataMiner

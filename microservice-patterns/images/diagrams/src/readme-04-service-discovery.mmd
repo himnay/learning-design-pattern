@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant CB as circuit-breaker-service
+    participant Registry as Eureka
+    participant GW as gateway-service
+    CB->>Registry: register: my address is host:8081
+    loop heartbeat
+        CB->>Registry: still alive
+    end
+    GW->>Registry: where is circuit-breaker-service?
+    Registry-->>GW: host:8081, host:8091
+    GW->>CB: GET /api/quotes, to one of them

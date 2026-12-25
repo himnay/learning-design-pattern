@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant Client
+    participant L1 as Level1Support
+    participant L2 as Level2Support
+    participant L3 as Level3Support
+    Client->>L1: handle(ticket)
+    Note over L1: severity 3 is above 1
+    L1->>L2: escalate: handle(ticket)
+    Note over L2: severity 3 is above 2
+    L2->>L3: escalate: handle(ticket)
+    Note over L3: resolves the ticket

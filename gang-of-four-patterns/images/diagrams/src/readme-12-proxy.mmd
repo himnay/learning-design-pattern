@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant Client
+    participant P as ProxyImage
+    participant R as RealImage
+    Client->>P: getFileName()
+    P-->>Client: photo.jpg (nothing loaded)
+    Client->>P: display()
+    P->>R: new RealImage("photo.jpg")
+    Note over R: loads from disk
+    P->>R: display()
+    Client->>P: display()
+    P->>R: display()
+    Note over P,R: second call: no loading

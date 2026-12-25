@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant Client
+    participant M as StockMarket
+    participant A as Alice (StockTrader)
+    participant B as Bob (StockTrader)
+    Client->>M: subscribe(alice)
+    Client->>M: subscribe(bob)
+    Client->>M: setPrice(183.50)
+    M->>A: onPriceChanged("AAPL", 183.50, +3.50)
+    M->>B: onPriceChanged("AAPL", 183.50, +3.50)
+    Client->>M: unsubscribe(bob)
+    Client->>M: setPrice(190.00)
+    M->>A: onPriceChanged("AAPL", 190.00, +6.50)

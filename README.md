@@ -35,22 +35,7 @@ The two groups solve problems of different sizes:
 
 Several microservice patterns are a classic pattern applied across the network:
 
-```mermaid
-flowchart LR
-    subgraph GoF["Inside one program"]
-        Decorator
-        CoR["Chain of Responsibility"]
-        Observer
-    end
-    subgraph MSP["Between services"]
-        CB["Circuit Breaker"]
-        GW["API Gateway"]
-        SG["Saga (choreography)"]
-    end
-    Decorator -->|"wraps a remote call"| CB
-    CoR -->|"filters in front of all services"| GW
-    Observer -->|"events through a message broker"| SG
-```
+<img src="images/diagrams/readme-01-why-two-categories-of-patterns.jpg" width="855" alt="Why two categories of patterns">
 
 So if you are new to the topic, start with the classic patterns.
 

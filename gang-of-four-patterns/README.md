@@ -75,19 +75,7 @@ Calling `new SomeClass()` ties the caller to that class and to the way it is bui
 
 **The problem.** Some things must exist only once, such as a connection pool or an ID generator. If every caller writes `new`, you get many. A "create it if it isn't there yet" check looks like the answer, but it fails as soon as two threads arrive together:
 
-```mermaid
-sequenceDiagram
-    participant A as Thread A
-    participant S as unguarded getInstance()
-    participant B as Thread B
-    A->>S: instance == null?
-    S-->>A: yes
-    B->>S: instance == null?
-    S-->>B: yes
-    A->>S: instance = new (object 1)
-    B->>S: instance = new (object 2)
-    Note over A,B: two "single" instances
-```
+<img src="images/diagrams/readme-01-singleton.jpg" width="832" alt="Singleton">
 
 **The idea.** Make the constructor private and give the class one static method that returns the instance. What is left is to make the first creation safe.
 
@@ -210,31 +198,7 @@ The promise is different, though: one instance **per bean definition per contain
 | Creator, holds the steps | `Notifier` |
 | Concrete creators | `EmailNotifier`, `SmsNotifier`, `PushNotifier` |
 
-```mermaid
-classDiagram
-    class Notifier {
-        <<abstract>>
-        +notifyUser(recipient, message) void
-        #createNotification()* Notification
-    }
-    class EmailNotifier {
-        #createNotification() Notification
-    }
-    class SmsNotifier {
-        #createNotification() Notification
-    }
-    class Notification {
-        <<interface>>
-        +send(recipient, message) void
-    }
-    Notifier <|-- EmailNotifier
-    Notifier <|-- SmsNotifier
-    Notifier ..> Notification : uses
-    Notification <|.. EmailNotification
-    Notification <|.. SmsNotification
-    EmailNotifier ..> EmailNotification : creates
-    SmsNotifier ..> SmsNotification : creates
-```
+<img src="images/diagrams/readme-02-factory-method.jpg" width="1000" alt="Factory Method">
 
 (The push classes look the same.)
 
@@ -298,24 +262,7 @@ Spring Boot can make the same choice from configuration, with [`@ConditionalOnPr
 | Concrete products | `WindowsButton`, `WindowsCheckbox`, `MacButton`, `MacCheckbox` |
 | Client | `Application` |
 
-```mermaid
-classDiagram
-    class Application {
-        +render() void
-    }
-    class GUIFactory {
-        <<interface>>
-        +createButton() Button
-        +createCheckbox() Checkbox
-    }
-    Application ..> GUIFactory : asks for the products
-    GUIFactory <|.. WindowsFactory
-    GUIFactory <|.. MacFactory
-    WindowsFactory ..> WindowsButton : creates
-    WindowsFactory ..> WindowsCheckbox : creates
-    MacFactory ..> MacButton : creates
-    MacFactory ..> MacCheckbox : creates
-```
+<img src="images/diagrams/readme-03-abstract-factory.jpg" width="761" alt="Abstract Factory">
 
 The client names only interfaces:
 
@@ -344,28 +291,7 @@ new Application(new MacFactory()).render();   // everything in macOS style
 
 **Code:** [`creational/builder`](src/main/java/com/org/pattern/creational/builder) · demo: `Pizza.demo()`
 
-```mermaid
-classDiagram
-    class Builder {
-        +size(String) Builder
-        +crust(String) Builder
-        +sauce(String) Builder
-        +toppings(List~String~) Builder
-        +extraCheese(boolean) Builder
-        +glutenFree(boolean) Builder
-        +build() Pizza
-    }
-    class Pizza {
-        -String size
-        -String crust
-        -String sauce
-        -List~String~ toppings
-        -boolean extraCheese
-        -boolean glutenFree
-        -Pizza(Builder)
-    }
-    Builder ..> Pizza : build() creates
-```
+<img src="images/diagrams/readme-04-builder.jpg" width="363" alt="Builder">
 
 `Builder` is a static class nested in `Pizza`, so it can call the private constructor:
 
@@ -418,33 +344,7 @@ Others are [`WebClient.Builder`][WebClient], [`RestTemplateBuilder`][RestTemplat
 | Concrete prototypes | `Circle`, `Rectangle` |
 | Registry of ready-made prototypes | `ShapeRegistry` |
 
-```mermaid
-classDiagram
-    class Shape {
-        <<abstract>>
-        #String color
-        #int x
-        #int y
-        #Shape(Shape source)
-        +clone()* Shape
-    }
-    class Circle {
-        -double radius
-        +clone() Circle
-    }
-    class Rectangle {
-        -double width
-        -double height
-        +clone() Rectangle
-    }
-    class ShapeRegistry {
-        +register(String key, Shape shape) void
-        +get(String key) Shape
-    }
-    Shape <|-- Circle
-    Shape <|-- Rectangle
-    ShapeRegistry o--> Shape : keeps prototypes
-```
+<img src="images/diagrams/readme-05-prototype.jpg" width="478" alt="Prototype">
 
 Each class copies its own fields in a **copy constructor**, and `clone()` just calls it:
 
@@ -511,24 +411,7 @@ The seven structural patterns answer one question: how do you combine objects in
 | Adapter | `MediaAdapter` |
 | Client | `AudioPlayer`, plays MP3 itself and hands the rest to the adapter |
 
-```mermaid
-classDiagram
-    class MediaPlayer {
-        <<interface>>
-        +play(audioType, fileName) void
-    }
-    class VlcPlayer {
-        +playVlc(fileName) void
-    }
-    class Mp4Player {
-        +playMp4(fileName) void
-    }
-    MediaPlayer <|.. AudioPlayer
-    MediaPlayer <|.. MediaAdapter
-    AudioPlayer --> MediaAdapter : other formats
-    MediaAdapter --> VlcPlayer : translates to
-    MediaAdapter --> Mp4Player : translates to
-```
+<img src="images/diagrams/readme-06-adapter.jpg" width="615" alt="Adapter">
 
 ```java
 public class MediaAdapter implements MediaPlayer {
@@ -580,25 +463,7 @@ return jdbc.query("SELECT id, name, price FROM product WHERE price < ?", mapper,
 | Implementor, how it is drawn | `DrawingAPI` |
 | Concrete implementors | `SvgDrawingAPI`, `CanvasDrawingAPI` |
 
-```mermaid
-classDiagram
-    class Shape {
-        <<abstract>>
-        #DrawingAPI drawingAPI
-        +draw()* void
-        +resize(double factor)* void
-    }
-    class DrawingAPI {
-        <<interface>>
-        +drawCircle(x, y, radius) void
-        +drawRectangle(x, y, width, height) void
-    }
-    Shape o--> DrawingAPI : the bridge
-    Shape <|-- CircleShape
-    Shape <|-- RectangleShape
-    DrawingAPI <|.. SvgDrawingAPI
-    DrawingAPI <|.. CanvasDrawingAPI
-```
+<img src="images/diagrams/readme-07-bridge.jpg" width="651" alt="Bridge">
 
 Any shape works with any API:
 
@@ -638,25 +503,7 @@ A third output format is one new class, not one per shape. A new shape is one ne
 | Leaf, has no children | `File` |
 | Composite, holds children | `Directory` |
 
-```mermaid
-classDiagram
-    class FileSystemComponent {
-        <<interface>>
-        +getName() String
-        +getSize() long
-        +print(String indent) void
-    }
-    class File {
-        -long size
-    }
-    class Directory {
-        +add(FileSystemComponent) void
-        +remove(FileSystemComponent) void
-    }
-    FileSystemComponent <|.. File
-    FileSystemComponent <|.. Directory
-    Directory o--> FileSystemComponent : children
-```
+<img src="images/diagrams/readme-08-composite.jpg" width="436" alt="Composite">
 
 `Directory` never checks what a child is:
 
@@ -710,24 +557,7 @@ Spring's [`Environment`][Environment] searches its own list by the same rule. Th
 | Decorator, holds a `Coffee` and passes calls on | `CoffeeDecorator` |
 | Concrete decorators | `MilkDecorator`, `SugarDecorator`, `VanillaDecorator` |
 
-```mermaid
-classDiagram
-    class Coffee {
-        <<interface>>
-        +getDescription() String
-        +getCost() double
-    }
-    class CoffeeDecorator {
-        <<abstract>>
-        #Coffee decoratedCoffee
-    }
-    Coffee <|.. SimpleCoffee
-    Coffee <|.. CoffeeDecorator
-    CoffeeDecorator o--> Coffee : wraps
-    CoffeeDecorator <|-- MilkDecorator
-    CoffeeDecorator <|-- SugarDecorator
-    CoffeeDecorator <|-- VanillaDecorator
-```
+<img src="images/diagrams/readme-09-decorator.jpg" width="597" alt="Decorator">
 
 ```java
 public class MilkDecorator extends CoffeeDecorator {
@@ -786,14 +616,7 @@ On [`@CircuitBreaker`][CircuitBreaker], the fallback would answer the first fail
 | Facade | `HomeTheaterFacade` |
 | Subsystem | `DVDPlayer`, `Projector`, `SoundSystem`, `Lights` |
 
-```mermaid
-flowchart LR
-    Client -->|"watchMovie()<br/>endMovie()"| HomeTheaterFacade
-    HomeTheaterFacade --> Lights
-    HomeTheaterFacade --> Projector
-    HomeTheaterFacade --> SoundSystem
-    HomeTheaterFacade --> DVDPlayer
-```
+<img src="images/diagrams/readme-10-facade.jpg" width="811" alt="Facade">
 
 ```java
 public void watchMovie(String movie) {
@@ -831,21 +654,7 @@ The devices don't know about the facade. A caller who needs fine control can sti
 | Flyweight factory, makes sure equal types are shared | `TreeFactory` |
 | Client | `Forest` |
 
-```mermaid
-flowchart LR
-    subgraph trees["Tree: one per tree, holds x and y"]
-        T1["(30, 63)"]
-        T2["(48, 84)"]
-        T3["(82, 2)"]
-    end
-    subgraph types["TreeType: shared"]
-        Oak["Oak, Green, rough"]
-        Pine["Pine, DarkGreen, smooth"]
-    end
-    T1 --> Oak
-    T2 --> Oak
-    T3 --> Pine
-```
+<img src="images/diagrams/readme-11-flyweight.jpg" width="708" alt="Flyweight">
 
 The factory returns an existing object if there is one:
 
@@ -879,21 +688,7 @@ The shared object must be **immutable**, as `TreeType` is. If one tree could cha
 | Real subject, slow to create | `RealImage` |
 | Proxy | `ProxyImage` |
 
-```mermaid
-sequenceDiagram
-    participant Client
-    participant P as ProxyImage
-    participant R as RealImage
-    Client->>P: getFileName()
-    P-->>Client: photo.jpg (nothing loaded)
-    Client->>P: display()
-    P->>R: new RealImage("photo.jpg")
-    Note over R: loads from disk
-    P->>R: display()
-    Client->>P: display()
-    P->>R: display()
-    Note over P,R: second call: no loading
-```
+<img src="images/diagrams/readme-12-proxy.jpg" width="875" alt="Proxy">
 
 ```java
 @Override
@@ -963,19 +758,7 @@ The eleven behavioral patterns are about who does what, and who tells whom. Most
 
 This is a ticket of severity 3 on its way through the chain:
 
-```mermaid
-sequenceDiagram
-    participant Client
-    participant L1 as Level1Support
-    participant L2 as Level2Support
-    participant L3 as Level3Support
-    Client->>L1: handle(ticket)
-    Note over L1: severity 3 is above 1
-    L1->>L2: escalate: handle(ticket)
-    Note over L2: severity 3 is above 2
-    L2->>L3: escalate: handle(ticket)
-    Note over L3: resolves the ticket
-```
+<img src="images/diagrams/readme-13-chain-of-responsibility.jpg" width="1000" alt="Chain of Responsibility">
 
 ```java
 l1.setNext(l2).setNext(l3);   // setNext returns the next handler, so calls chain
@@ -1023,21 +806,7 @@ This demo filter only looks for the word `Bearer` and accepts any token. A real 
 | Invoker, runs commands and keeps the history | `RemoteControl` |
 | Receiver, does the work | `Light` |
 
-```mermaid
-sequenceDiagram
-    participant Client
-    participant R as RemoteControl
-    participant C as LightOnCommand
-    participant L as Light
-    Client->>R: press(command)
-    R->>C: execute()
-    C->>L: turnOn()
-    Note over R: history.push(command)
-    Client->>R: undoLast()
-    Note over R: history.pop()
-    R->>C: undo()
-    C->>L: turnOff()
-```
+<img src="images/diagrams/readme-14-command.jpg" width="941" alt="Command">
 
 ```java
 public void press(Command command) {
@@ -1126,17 +895,7 @@ for (Book book : library) { ... }
 | Colleague | `ChatUser` |
 | Concrete colleague | `ConcreteUser` |
 
-```mermaid
-sequenceDiagram
-    participant Alice as Alice (ConcreteUser)
-    participant Room as ChatRoom
-    participant Bob as Bob (ConcreteUser)
-    participant Carol as Carol (ConcreteUser)
-    Note over Alice: send("Hello everyone!")
-    Alice->>Room: sendMessage("Hello everyone!", alice)
-    Room->>Bob: receive("Hello everyone!", "Alice")
-    Room->>Carol: receive("Hello everyone!", "Alice")
-```
+<img src="images/diagrams/readme-15-mediator.jpg" width="1000" alt="Mediator">
 
 ```java
 @Override
@@ -1169,21 +928,7 @@ Rules about the conversation, such as muting a user, now have one obvious place.
 | Memento, the snapshot | `TextEditor.EditorMemento` |
 | Caretaker, stores snapshots | `EditorHistory` |
 
-```mermaid
-sequenceDiagram
-    participant Client
-    participant E as TextEditor
-    participant H as EditorHistory
-    Client->>E: type("Hello")
-    Client->>E: save()
-    E-->>Client: memento
-    Client->>H: push(memento)
-    Client->>E: type(", World")
-    Client->>H: pop()
-    H-->>Client: memento
-    Client->>E: restore(memento)
-    Note over E: content is "Hello" again
-```
+<img src="images/diagrams/readme-16-memento.jpg" width="729" alt="Memento">
 
 The snapshot is a nested class whose members are all private. In Java the enclosing class may read them, and nobody else:
 
@@ -1227,21 +972,7 @@ public static final class EditorMemento {
 | Observer | `StockObserver` |
 | Concrete observer | `StockTrader` |
 
-```mermaid
-sequenceDiagram
-    participant Client
-    participant M as StockMarket
-    participant A as Alice (StockTrader)
-    participant B as Bob (StockTrader)
-    Client->>M: subscribe(alice)
-    Client->>M: subscribe(bob)
-    Client->>M: setPrice(183.50)
-    M->>A: onPriceChanged("AAPL", 183.50, +3.50)
-    M->>B: onPriceChanged("AAPL", 183.50, +3.50)
-    Client->>M: unsubscribe(bob)
-    Client->>M: setPrice(190.00)
-    M->>A: onPriceChanged("AAPL", 190.00, +6.50)
-```
+<img src="images/diagrams/readme-17-observer.jpg" width="1000" alt="Observer">
 
 ```java
 public void setPrice(double newPrice) {
@@ -1292,14 +1023,7 @@ Events stay inside one application. Spring Cloud Bus sends them to other instanc
 | State | `TrafficLightState` |
 | Concrete states | `RedState`, `GreenState`, `YellowState` |
 
-```mermaid
-stateDiagram-v2
-    direction LR
-    [*] --> RedState
-    RedState --> GreenState: change()
-    GreenState --> YellowState: change()
-    YellowState --> RedState: change()
-```
+<img src="images/diagrams/readme-18-state.jpg" width="840" alt="State">
 
 ```java
 // TrafficLight: no colours, no conditions
@@ -1321,17 +1045,7 @@ public void handle(TrafficLight light) {
 
 **In Spring** ([`SpringStateMachineDemo`](src/main/java/com/org/pattern/behavioral/state/spring/SpringStateMachineDemo.java)). The example runs an order through its life with hand-written state classes:
 
-```mermaid
-stateDiagram-v2
-    direction LR
-    [*] --> PENDING
-    PENDING --> PAID: PAY
-    PAID --> PROCESSING: START_PROCESSING
-    PROCESSING --> SHIPPED: SHIP
-    SHIPPED --> DELIVERED: DELIVER
-    PENDING --> CANCELLED: CANCEL
-    PAID --> CANCELLED: CANCEL
-```
+<img src="images/diagrams/readme-19-state.jpg" width="1000" alt="State">
 
 An event that a state doesn't accept leaves the order where it is. `SHIP` in `PAID`, for example, only prints `[PAID] invalid event: SHIP`.
 
@@ -1362,23 +1076,7 @@ It is not a dependency here, and think before you add it: its open-source line e
 | Strategy | `SortStrategy` |
 | Concrete strategies | `BubbleSortStrategy`, `QuickSortStrategy`, `MergeSortStrategy` |
 
-```mermaid
-classDiagram
-    class Sorter {
-        -SortStrategy strategy
-        +setStrategy(SortStrategy) void
-        +sort(int[] array) void
-    }
-    class SortStrategy {
-        <<interface>>
-        +sort(int[] array) void
-        +getName() String
-    }
-    Sorter o--> SortStrategy : delegates to
-    SortStrategy <|.. BubbleSortStrategy
-    SortStrategy <|.. QuickSortStrategy
-    SortStrategy <|.. MergeSortStrategy
-```
+<img src="images/diagrams/readme-20-strategy.jpg" width="677" alt="Strategy">
 
 ```java
 Sorter sorter = new Sorter(new BubbleSortStrategy());
@@ -1428,28 +1126,7 @@ public String processPayment(String type, double amount) {
 | Abstract class with the template method `mine()` | `DataMiner` |
 | Concrete classes | `CsvDataMiner`, `PdfDataMiner` |
 
-```mermaid
-classDiagram
-    class DataMiner {
-        <<abstract>>
-        +mine(String path) void
-        #extractData(String path)* String
-        #parseData(String rawData)* String
-        #analyzeData(String data) String
-        #sendReport(String analysis) void
-    }
-    class CsvDataMiner {
-        #extractData(String path) String
-        #parseData(String rawData) String
-    }
-    class PdfDataMiner {
-        #extractData(String path) String
-        #parseData(String rawData) String
-        #sendReport(String analysis) void
-    }
-    DataMiner <|-- CsvDataMiner
-    DataMiner <|-- PdfDataMiner
-```
+<img src="images/diagrams/readme-21-template-method.jpg" width="804" alt="Template Method">
 
 ```java
 public final void mine(String path) {          // final: nobody changes the order
@@ -1496,18 +1173,7 @@ List<String> orders = jdbc.query(
 | Element | `VisitableShape` |
 | Concrete elements | `Circle`, `Rectangle`, `Triangle` |
 
-```mermaid
-sequenceDiagram
-    participant Client
-    participant C as Circle
-    participant V as AreaCalculatorVisitor
-    Client->>C: accept(visitor)
-    Note over C: "I am a Circle"
-    C->>V: visit(this), the Circle version
-    V->>C: getRadius()
-    C-->>V: 5.0
-    Note over V: prints the area, 78.54
-```
+<img src="images/diagrams/readme-22-visitor.jpg" width="812" alt="Visitor">
 
 Why the detour through `accept`? The client only has a `VisitableShape`, and Java picks an overloaded method by the type the *compiler* sees, so `visitor.visit(shape)` wouldn't even compile. Inside `Circle`, the type of `this` is known:
 
@@ -1544,13 +1210,7 @@ Since Java 21 there is often a simpler way. Make the interface `sealed` and writ
 | Terminal expression, a leaf: is this word present? | `TerminalExpression` |
 | Non-terminal expressions, combine two others | `AndExpression`, `OrExpression` |
 
-```mermaid
-flowchart TD
-    AND["canAccess<br/>AndExpression"] --> OR["hasRole<br/>OrExpression"]
-    AND --> ACTIVE["isActive<br/>TerminalExpression: ACTIVE"]
-    OR --> ADMIN["isAdmin<br/>TerminalExpression: ADMIN"]
-    OR --> MANAGER["isManager<br/>TerminalExpression: MANAGER"]
-```
+<img src="images/diagrams/readme-23-interpreter.jpg" width="692" alt="Interpreter">
 
 ```java
 Expression hasRole   = new OrExpression(isAdmin, isManager);

@@ -1,0 +1,17 @@
+classDiagram
+    class Shape {
+        <<abstract>>
+        #DrawingAPI drawingAPI
+        +draw()* void
+        +resize(double factor)* void
+    }
+    class DrawingAPI {
+        <<interface>>
+        +drawCircle(x, y, radius) void
+        +drawRectangle(x, y, width, height) void
+    }
+    Shape o--> DrawingAPI : the bridge
+    Shape <|-- CircleShape
+    Shape <|-- RectangleShape
+    DrawingAPI <|.. SvgDrawingAPI
+    DrawingAPI <|.. CanvasDrawingAPI

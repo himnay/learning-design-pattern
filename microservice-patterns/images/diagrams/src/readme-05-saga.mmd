@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant Order as order-service
+    participant Payment as payment-service
+    participant Inventory as inventory-service
+    Order->>Payment: DebitPayment
+    Payment-->>Order: PaymentDebited
+    Order->>Inventory: ReserveStock
+    Inventory-->>Order: StockReservationFailed
+    Note over Order: undo what was done
+    Order->>Payment: RefundPayment
+    Payment-->>Order: PaymentRefunded

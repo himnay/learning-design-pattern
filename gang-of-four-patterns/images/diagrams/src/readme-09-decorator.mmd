@@ -1,0 +1,16 @@
+classDiagram
+    class Coffee {
+        <<interface>>
+        +getDescription() String
+        +getCost() double
+    }
+    class CoffeeDecorator {
+        <<abstract>>
+        #Coffee decoratedCoffee
+    }
+    Coffee <|.. SimpleCoffee
+    Coffee <|.. CoffeeDecorator
+    CoffeeDecorator o--> Coffee : wraps
+    CoffeeDecorator <|-- MilkDecorator
+    CoffeeDecorator <|-- SugarDecorator
+    CoffeeDecorator <|-- VanillaDecorator

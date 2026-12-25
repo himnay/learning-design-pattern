@@ -36,15 +36,7 @@ The two services work together: the gateway forwards `/quotes` to the circuit br
 
 **The idea.** Put a switch in front of the call to C, like the fuse in a house. It counts how many calls fail. When too many do, it opens: calls to C are refused at once, and the caller gets a **fallback**, a prepared answer. After a pause, a few test calls find out whether C is well again.
 
-```mermaid
-stateDiagram-v2
-    direction LR
-    [*] --> CLOSED
-    CLOSED --> OPEN: at least 50% of calls failed
-    OPEN --> HALF_OPEN: after 5 s
-    HALF_OPEN --> CLOSED: 3 test calls, under 50% failed
-    HALF_OPEN --> OPEN: 3 test calls, at least 50% failed
-```
+<img src="images/diagrams/readme-01-circuit-breaker-circuit-breaker-service.jpg" width="1000" alt="Circuit Breaker — circuit-breaker-service">
 
 In this service the breaker looks at the last 10 calls, and makes no decision before it has seen 5. All these numbers are in `application.yaml`.
 
@@ -62,28 +54,7 @@ public Quote getQuote() {
 
 This is what happens while the quote source is down:
 
-```mermaid
-sequenceDiagram
-    participant C as QuoteController
-    participant R as Retry
-    participant B as CircuitBreaker
-    participant F as FlakyQuoteClient
-    C->>R: getQuote()
-    R->>B: attempt 1
-    B->>F: fetchQuote()
-    F-->>B: DownstreamUnavailableException
-    B-->>R: failure, counted
-    R->>B: attempt 2, after 100 ms
-    B->>F: fetchQuote()
-    F-->>B: DownstreamUnavailableException
-    B-->>R: failure, counted
-    R-->>C: quoteFallback()
-    Note over B: at the 5th failed call: OPEN
-    C->>R: getQuote()
-    R->>B: attempt 1
-    B-->>R: CallNotPermittedException, no call made
-    R-->>C: quoteFallback()
-```
+<img src="images/diagrams/readme-02-how-a-failing-call-runs-through-the-code.jpg" width="1000" alt="How a failing call runs through the code">
 
 Two details make this work:
 
@@ -134,12 +105,7 @@ curl -s -X POST 'localhost:8081/api/chaos?failRate=0'     # heal it; three good 
 
 **The idea.** Put one service in front as the only address clients know. It passes each request to the right service, and is the one place for what all requests have in common.
 
-```mermaid
-flowchart LR
-    Client -->|"GET /quotes"| GW["gateway-service :8080"]
-    GW -->|"GET /api/quotes"| CB["circuit-breaker-service :8081"]
-    GW -.->|"no connection, over 1 s,<br/>or breaker open"| FB["GatewayFallbackController<br/>/fallback/quotes"]
-```
+<img src="images/diagrams/readme-03-api-gateway-gateway-service.jpg" width="1000" alt="API Gateway — gateway-service">
 
 One route in `application.yaml` describes this:
 
@@ -200,19 +166,7 @@ In the first case the gateway receives a normal `200` and counts a success. An e
 
 **The idea.** Each instance registers its address with a **registry** when it starts, and keeps sending a sign of life. Callers ask the registry for a service by *name* and get the addresses that work now.
 
-```mermaid
-sequenceDiagram
-    participant CB as circuit-breaker-service
-    participant Registry as Eureka
-    participant GW as gateway-service
-    CB->>Registry: register: my address is host:8081
-    loop heartbeat
-        CB->>Registry: still alive
-    end
-    GW->>Registry: where is circuit-breaker-service?
-    Registry-->>GW: host:8081, host:8091
-    GW->>CB: GET /api/quotes, to one of them
-```
+<img src="images/diagrams/readme-04-service-discovery.jpg" width="967" alt="Service Discovery">
 
 **The plan.** A `service-registry` module with `spring-cloud-starter-netflix-eureka-server` and [`@EnableEurekaServer`][EnableEurekaServer]. Both services get the Eureka client, and the route's address becomes `lb://circuit-breaker-service`, where `lb` stands for load-balanced.
 
@@ -237,19 +191,7 @@ sequenceDiagram
 
 Here the stock is missing, and the payment is given back:
 
-```mermaid
-sequenceDiagram
-    participant Order as order-service
-    participant Payment as payment-service
-    participant Inventory as inventory-service
-    Order->>Payment: DebitPayment
-    Payment-->>Order: PaymentDebited
-    Order->>Inventory: ReserveStock
-    Inventory-->>Order: StockReservationFailed
-    Note over Order: undo what was done
-    Order->>Payment: RefundPayment
-    Payment-->>Order: PaymentRefunded
-```
+<img src="images/diagrams/readme-05-saga.jpg" width="745" alt="Saga">
 
 **The plan.** One of two styles:
 

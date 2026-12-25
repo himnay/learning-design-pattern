@@ -1,0 +1,6 @@
+stateDiagram-v2
+    direction LR
+    [*] --> RedState
+    RedState --> GreenState: change()
+    GreenState --> YellowState: change()
+    YellowState --> RedState: change()

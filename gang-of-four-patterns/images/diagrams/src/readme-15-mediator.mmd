@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant Alice as Alice (ConcreteUser)
+    participant Room as ChatRoom
+    participant Bob as Bob (ConcreteUser)
+    participant Carol as Carol (ConcreteUser)
+    Note over Alice: send("Hello everyone!")
+    Alice->>Room: sendMessage("Hello everyone!", alice)
+    Room->>Bob: receive("Hello everyone!", "Alice")
+    Room->>Carol: receive("Hello everyone!", "Alice")
