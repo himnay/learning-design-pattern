@@ -1,6 +1,6 @@
 flowchart LR
-    Client -->|"watchMovie()<br/>endMovie()"| HomeTheaterFacade
-    HomeTheaterFacade --> Lights
-    HomeTheaterFacade --> Projector
-    HomeTheaterFacade --> SoundSystem
-    HomeTheaterFacade --> DVDPlayer
+    Client -->|"1. watchMovie()<br/>endMovie()"| HomeTheaterFacade
+    HomeTheaterFacade -->|"2"| Lights
+    HomeTheaterFacade -->|"2"| Projector
+    HomeTheaterFacade -->|"2"| SoundSystem
+    HomeTheaterFacade -->|"2"| DVDPlayer

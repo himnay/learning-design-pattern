@@ -1,4 +1,4 @@
 flowchart LR
-    Client -->|"GET /quotes"| GW["gateway-service :8080"]
-    GW -->|"GET /api/quotes"| CB["circuit-breaker-service :8081"]
-    GW -.->|"no connection, over 1 s,<br/>or breaker open"| FB["GatewayFallbackController<br/>/fallback/quotes"]
+    Client -->|"1. GET /quotes"| GW["gateway-service :8080"]
+    GW -->|"2. GET /api/quotes"| CB["circuit-breaker-service :8081"]
+    GW -.->|"2. no connection, over 1 s,<br/>or breaker open"| FB["GatewayFallbackController<br/>/fallback/quotes"]

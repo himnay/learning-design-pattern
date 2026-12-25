@@ -616,7 +616,7 @@ On [`@CircuitBreaker`][CircuitBreaker], the fallback would answer the first fail
 | Facade | `HomeTheaterFacade` |
 | Subsystem | `DVDPlayer`, `Projector`, `SoundSystem`, `Lights` |
 
-<img src="images/diagrams/readme-10-facade.jpg" width="811" alt="Facade">
+<img src="images/diagrams/readme-10-facade.jpg" width="887" alt="Facade">
 
 ```java
 public void watchMovie(String movie) {
